@@ -75,6 +75,19 @@
             \bottomrule
         \end{tabular}
     \end{table}
+    Calculating $l_2$-norm of each vector we get:
+    \begin{align*}
+        \|w_1\| &= \sqrt{4 + 3 \cdot 1} = \sqrt{7}\\
+        \|w_2\| &= \sqrt{4 \cdot 1} = 2 \\
+        \|w_3\| &= \sqrt{9 + 4 + 4 \cdot 1} = \sqrt{17}
+    \end{align*}
+
+    Calculating cosine similarities:
+    \begin{align*}
+        \cos(\theta_{1,2}) &= \frac{0}{\sqrt{7}\cdot2} = 0 \\
+        \cos(\theta_{1,3}) &= \frac{6+1}{\sqrt{7} \cdot \sqrt{17}} \approx 0.64 \\
+        \cos(\theta_{2,3}) &= \frac{1+1}{2 \cdot \sqrt{17}} \approx 0.24
+    \end{align*}
 
 
 
