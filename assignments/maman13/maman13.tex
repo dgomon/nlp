@@ -44,7 +44,20 @@
     \end{table}
 
     \subsection*{b}
-    TODO
+    Define: $w_1$ = ``cat'', $w_2$ = ``dog'', $w_3$ = ``the''.
+    Calculating $l_2$-norm of each vector we get:
+    \begin{align*}
+        \|w_1\| &= \sqrt{9 + 4 + 5\cdot1} = 3\sqrt{2} \\
+        \|w_2\| &= \sqrt{4 + 6\cdot1} = \sqrt{10} \\
+        \|w_3\| &= \sqrt{9 + 6\cdot1 + 4 + 9 + 4 + 4} = 6
+    \end{align*}
+    Calculating cosine similarities:
+    \begin{align*}
+        \cos(\theta_{1,2}) &= \frac{\sqrt{3 \cdot 2 + 1 + 1}}{3\sqrt{2}\cdot \sqrt{10}} = \frac{\sqrt{10}}{15} \approx 0.21 \\
+        \cos(\theta_{1,3}) &= \frac{\sqrt{2 \cdot 3 + 1 + 1 + 2}}{3\sqrt{2}\cdot 6} = \frac{5\sqrt{2}}{18} \approx 0.39 \\
+        \cos(\theta_{2,3}) &= \frac{\sqrt{2 + 1 + 1 + 1}}{3\sqrt{10}\sqrt{6}} = \frac{\sqrt{2}}{12} \approx 0.11 \\
+    \end{align*}
+
 
     \subsection*{c}
     \begin{table}[htbp]
