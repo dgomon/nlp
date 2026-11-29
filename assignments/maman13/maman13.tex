@@ -25,75 +25,83 @@
 \begin{document}
     \maketitle
 
-    \section*{Question 1}
+%    \section*{Question 1}
+%    \subsection*{a}
+%    \begin{table}[htbp]
+%        \centering
+%        \caption{co-occurrence vectors $\pm 2$ (words with 0 counts were omitted)}
+%        \label{tab:q1a}
+%        \setlength{\tabcolsep}{3pt} % Default is 6pt; adjust to 2pt-4pt as needed
+%        \begin{tabular}{@{} l l l l l l l l l l l l l l l l @{}}
+%            \toprule
+%            & the & small & quietly & eats & hungry & often & likes & friendly & usually & playful & sometimes & cat & dog & mouse & little \\
+%            \midrule
+%            cat & 3 & 2 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+%            dog & 2 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+%            the & 0 & 3 & 0 & 0 & 1 & 1 & 2 & 1 & 0 & 1 & 1 & 3 & 2 & 2 & 1 \\
+%            \bottomrule
+%        \end{tabular}
+%    \end{table}
+%
+%    \subsection*{b}
+%    Define: $w_1$ = ``cat'', $w_2$ = ``dog'', $w_3$ = ``the''.
+%    Calculating $l_2$-norm of each vector we get:
+%    \begin{align*}
+%        \|w_1\| &= \sqrt{9 + 4 + 5\cdot1} = 3\sqrt{2} \\
+%        \|w_2\| &= \sqrt{4 + 6\cdot1} = \sqrt{10} \\
+%        \|w_3\| &= \sqrt{9 + 6\cdot1 + 4 + 9 + 4 + 4} = 6
+%    \end{align*}
+%    Calculating cosine similarities:
+%    \begin{align*}
+%        \cos(\theta_{1,2}) &= \frac{3 \cdot 2 + 1 + 1}{3\sqrt{2}\cdot \sqrt{10}} = \frac{8}{6\sqrt{5}} \approx 0.6 \\
+%        \cos(\theta_{1,3}) &= \frac{2 \cdot 3 + 1 + 1 + 2}{3\sqrt{2}\cdot 6} = \frac{10}{18\sqrt{2}} \approx 0.39 \\
+%        \cos(\theta_{2,3}) &= \frac{2 + 1 + 1 + 1}{\sqrt{10}\cdot6} = \frac{5}{\sqrt{10}\cdot6} \approx 0.26 \\
+%    \end{align*}
+%    The pair (cat, dog) has the highest cosine similarity because their co-occurrence vectors share more similar distribution patterns.
+%    Both words frequently co-occur with the, eats, and likes, resulting in the smallest angle between their vectors and, consequently, the highest cosine similarity.
+%
+%
+%    \subsection*{c}
+%    \begin{table}[htbp]
+%        \centering
+%        \caption{co-occurrence vectors $\pm 1$}
+%        \label{tab:q1c}
+%        \setlength{\tabcolsep}{3pt} % Default is 6pt; adjust to 2pt-4pt as needed
+%        \begin{tabular}{@{} l l l l l l l l l l l l l l l l @{}}
+%            \toprule
+%            & the & small & quietly & eats & hungry & often & likes & friendly & usually & playful & sometimes & cat & dog & mouse & little \\
+%            \midrule
+%            cat & 0 & 2 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+%            dog & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+%            the & 0 & 3 & 0 & 0 & 1 & 0 & 2 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\
+%            \bottomrule
+%        \end{tabular}
+%    \end{table}
+%    Calculating $l_2$-norm of each vector we get:
+%    \begin{align*}
+%        \|w_1\| &= \sqrt{4 + 3 \cdot 1} = \sqrt{7}\\
+%        \|w_2\| &= \sqrt{4 \cdot 1} = 2 \\
+%        \|w_3\| &= \sqrt{9 + 4 + 4 \cdot 1} = \sqrt{17}
+%    \end{align*}
+%
+%    Calculating cosine similarities:
+%    \begin{align*}
+%        \cos(\theta_{1,2}) &= \frac{0}{\sqrt{7}\cdot2} = 0 \\
+%        \cos(\theta_{1,3}) &= \frac{6+1}{\sqrt{7} \cdot \sqrt{17}} \approx 0.64 \\
+%        \cos(\theta_{2,3}) &= \frac{1+1}{2 \cdot \sqrt{17}} \approx 0.24
+%    \end{align*}
+%    The pair (cat, the) has the highest cosine similarity because their co-occurrence vectors share more overlapping context words, particularly small and hungry.
+%    In contrast, (cat, dog) have no overlapping context words within the $\pm1$ window, resulting in zero cosine similarity.
+%    This change compared to the ±2 window demonstrates that reducing the context-window size can significantly affect word similarity, as it changes the contextual relationships captured by the co-occurrence vectors.
+
+    \section*{Question 2}
     \subsection*{a}
-    \begin{table}[htbp]
-        \centering
-        \caption{co-occurrence vectors $\pm 2$ (words with 0 counts were omitted)}
-        \label{tab:q1a}
-        \setlength{\tabcolsep}{3pt} % Default is 6pt; adjust to 2pt-4pt as needed
-        \begin{tabular}{@{} l l l l l l l l l l l l l l l l @{}}
-            \toprule
-            & the & small & quietly & eats & hungry & often & likes & friendly & usually & playful & sometimes & cat & dog & mouse & little \\
-            \midrule
-            cat & 3 & 2 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-            dog & 2 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
-            the & 0 & 3 & 0 & 0 & 1 & 1 & 2 & 1 & 0 & 1 & 1 & 3 & 2 & 2 & 1 \\
-            \bottomrule
-        \end{tabular}
-    \end{table}
-
-    \subsection*{b}
-    Define: $w_1$ = ``cat'', $w_2$ = ``dog'', $w_3$ = ``the''.
-    Calculating $l_2$-norm of each vector we get:
+    The loss value is:
     \begin{align*}
-        \|w_1\| &= \sqrt{9 + 4 + 5\cdot1} = 3\sqrt{2} \\
-        \|w_2\| &= \sqrt{4 + 6\cdot1} = \sqrt{10} \\
-        \|w_3\| &= \sqrt{9 + 6\cdot1 + 4 + 9 + 4 + 4} = 6
+        L(w, c_{pos}, c_{neg1}, c_{neg2}) &= -(\log\sigma(c_{pos}\cdot w) + \log\sigma(-c_{neg1}\cdot w) + \log\sigma(-c_{neg2}\cdot w)) \\
+            &= -(\log\frac{1}{1+e^{-1.5}} + \log\frac{1}{1+e^{0.8}} + \log\frac{1}{1+e^{-1.2}}) \\
+            &\approx 1.63
     \end{align*}
-    Calculating cosine similarities:
-    \begin{align*}
-        \cos(\theta_{1,2}) &= \frac{3 \cdot 2 + 1 + 1}{3\sqrt{2}\cdot \sqrt{10}} = \frac{8}{6\sqrt{5}} \approx 0.6 \\
-        \cos(\theta_{1,3}) &= \frac{2 \cdot 3 + 1 + 1 + 2}{3\sqrt{2}\cdot 6} = \frac{10}{18\sqrt{2}} \approx 0.39 \\
-        \cos(\theta_{2,3}) &= \frac{2 + 1 + 1 + 1}{\sqrt{10}\cdot6} = \frac{5}{\sqrt{10}\cdot6} \approx 0.26 \\
-    \end{align*}
-    The pair (cat, dog) has the highest cosine similarity because their co-occurrence vectors share more similar distribution patterns.
-    Both words frequently co-occur with the, eats, and likes, resulting in the smallest angle between their vectors and, consequently, the highest cosine similarity.
-
-
-    \subsection*{c}
-    \begin{table}[htbp]
-        \centering
-        \caption{co-occurrence vectors $\pm 1$}
-        \label{tab:q1c}
-        \setlength{\tabcolsep}{3pt} % Default is 6pt; adjust to 2pt-4pt as needed
-        \begin{tabular}{@{} l l l l l l l l l l l l l l l l @{}}
-            \toprule
-            & the & small & quietly & eats & hungry & often & likes & friendly & usually & playful & sometimes & cat & dog & mouse & little \\
-            \midrule
-            cat & 0 & 2 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-            dog & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
-            the & 0 & 3 & 0 & 0 & 1 & 0 & 2 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\
-            \bottomrule
-        \end{tabular}
-    \end{table}
-    Calculating $l_2$-norm of each vector we get:
-    \begin{align*}
-        \|w_1\| &= \sqrt{4 + 3 \cdot 1} = \sqrt{7}\\
-        \|w_2\| &= \sqrt{4 \cdot 1} = 2 \\
-        \|w_3\| &= \sqrt{9 + 4 + 4 \cdot 1} = \sqrt{17}
-    \end{align*}
-
-    Calculating cosine similarities:
-    \begin{align*}
-        \cos(\theta_{1,2}) &= \frac{0}{\sqrt{7}\cdot2} = 0 \\
-        \cos(\theta_{1,3}) &= \frac{6+1}{\sqrt{7} \cdot \sqrt{17}} \approx 0.64 \\
-        \cos(\theta_{2,3}) &= \frac{1+1}{2 \cdot \sqrt{17}} \approx 0.24
-    \end{align*}
-    The pair (cat, the) has the highest cosine similarity because their co-occurrence vectors share more overlapping context words, particularly small and hungry.
-    In contrast, (cat, dog) have no overlapping context words within the $\pm1$ window, resulting in zero cosine similarity.
-    This change compared to the ±2 window demonstrates that reducing the context-window size can significantly affect word similarity, as it changes the contextual relationships captured by the co-occurrence vectors.
-
 
 
 
