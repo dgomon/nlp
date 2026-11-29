@@ -19,7 +19,7 @@
 
 \title{Natural Language Processing \\ \large Maman 13}
 \author{Dmitri Gomon}
-\date{November 2026}
+\date{December 2026}
 \renewcommand{\theequation}{\arabic{equation}}
 
 \begin{document}
@@ -57,6 +57,8 @@
         \cos(\theta_{1,3}) &= \frac{2 \cdot 3 + 1 + 1 + 2}{3\sqrt{2}\cdot 6} = \frac{10}{18\sqrt{2}} \approx 0.39 \\
         \cos(\theta_{2,3}) &= \frac{2 + 1 + 1 + 1}{\sqrt{10}\cdot6} = \frac{5}{\sqrt{10}\cdot6} \approx 0.26 \\
     \end{align*}
+    The pair (cat, dog) has the highest cosine similarity because their co-occurrence vectors share more similar distribution patterns.
+    Both words frequently co-occur with the, eats, and likes, resulting in the smallest angle between their vectors and, consequently, the highest cosine similarity.
 
 
     \subsection*{c}
@@ -88,6 +90,11 @@
         \cos(\theta_{1,3}) &= \frac{6+1}{\sqrt{7} \cdot \sqrt{17}} \approx 0.64 \\
         \cos(\theta_{2,3}) &= \frac{1+1}{2 \cdot \sqrt{17}} \approx 0.24
     \end{align*}
+    The pair (cat, the) has the highest cosine similarity because their co-occurrence vectors share more overlapping context words, particularly small and hungry.
+    In contrast, (cat, dog) have no overlapping context words within the $\pm1$ window, resulting in zero cosine similarity.
+    This change compared to the ±2 window demonstrates that reducing the context-window size can significantly affect word similarity, as it changes the contextual relationships captured by the co-occurrence vectors.
+
+
 
 
 
