@@ -95,30 +95,44 @@
 %    This change compared to the ±2 window demonstrates that reducing the context-window size can significantly affect word similarity, as it changes the contextual relationships captured by the co-occurrence vectors.
 
     \section*{Question 2}
-    \subsection*{a}
-    The loss value is:
+%    \subsection*{a}
+%    The loss value is:
+%    \begin{align*}
+%        L(w, c_{pos}, c_{neg1}, c_{neg2}) &= -(\log\sigma(c_{pos}\cdot w) + \log\sigma(-c_{neg1}\cdot w) + \log\sigma(-c_{neg2}\cdot w)) \\
+%            &= -(\log\frac{1}{1+e^{-1.5}} + \log\frac{1}{1+e^{0.8}} + \log\frac{1}{1+e^{-1.2}}) \\
+%            &\approx 1.63
+%    \end{align*}
+
+%    \subsection*{b}
+%    $c_{neg_1}\cdot w > c_{neg_2}\cdot w$, thus $c_{neg_1}$ is more similar to $w$ than $c_{neg_2}$.
+%    The model's objective is to minimize similarity of negative words $c_{neg_i}$ to $w$, thus from model's perspective, $c_{neg_1}$ is more erroneous and thus \textbf{we expect contribution to error by $\mathbf{c_{neg_1}}$ to be larger}.
+%    Confirming by explicit calculations:\\
+%
+%    Contribution to error by word $c_{neg_i}$ is $-\log \sigma(-c_{neg_i} \cdot w)$. Calculating for $c_{neg_1}$:
+%    \begin{align*}
+%        -\log \sigma(-c_{neg_1} \cdot w) = -\log \frac{1}{1 + e^{-(-0.8)}} \approx \boxed{1.17}
+%    \end{align*}
+%
+%    Calculating for $c_{neg_2}$:
+%    \begin{align*}
+%        -\log \sigma(-c_{neg_2} \cdot w) = -\log \frac{1}{1 + e^{-1.2}} \approx 0.26
+%    \end{align*}
+
+    \subsection*{c}
+    The GD algorithm in each step reduces the loss function by increasing similarity between the positive context word $c_{pos}$ and the target word $w$ and decreasing similarity between each of the negative context words $c_{neg_i}$ and $w$. Therefore, in each step, the inner product $c_{pos} \cdot w$ increases, while $c_{neg_i} \cdot w$ decrease.\\
+
+    The update at step $t+1$ to the negative embedding $i$ is:
     \begin{align*}
-        L(w, c_{pos}, c_{neg1}, c_{neg2}) &= -(\log\sigma(c_{pos}\cdot w) + \log\sigma(-c_{neg1}\cdot w) + \log\sigma(-c_{neg2}\cdot w)) \\
-            &= -(\log\frac{1}{1+e^{-1.5}} + \log\frac{1}{1+e^{0.8}} + \log\frac{1}{1+e^{-1.2}}) \\
-            &\approx 1.63
+        c^{t+1}_{neg_i} = c^{t}_{neg_i} - \eta (\sigma(c^{t}_{neg_i} \cdot w^{t}))w^{t}
     \end{align*}
 
-    \subsection*{b}
-    $c_{neg_1}\cdot w > c_{neg_2}\cdot w$, thus $c_{neg_1}$ is more similar to $w$ than $c_{neg_2}$.
-    The model's objective is to minimize similarity of negative words $c_{neg_i}$ to $w$, thus from model's perspective, $c_{neg_1}$ is more erroneous and thus \textbf{we expect contribution to error by $\mathbf{c_{neg_1}}$ to be larger}.
-    Confirming by explicit calculations:\\
-
-    Contribution to error by word $c_{neg_i}$ is $-\log \sigma(-c_{neg_i} \cdot w)$. Calculating for $c_{neg_1}$:
+    Calculating terms $\eta (\sigma(c^{t}_{neg_i} \cdot w^{t}))$ for $i=1,2$ we get:
     \begin{align*}
-        -\log \sigma(-c_{neg_1} \cdot w) = -\log \frac{1}{1 + e^{-(-0.8)}} \approx \boxed{1.17}
+        \eta (\sigma(c^{t}_{neg_1} \cdot w^{t})) = \frac{1}{1 + e^{-0.8}} \approx 0.69 \\
+        \eta (\sigma(c^{t}_{neg_2} \cdot w^{t})) = \frac{1}{1 + e^{1.2}} \approx 0.23
     \end{align*}
 
-    Calculating for $c_{neg_2}$:
-    \begin{align*}
-        -\log \sigma(-c_{neg_2} \cdot w) = -\log \frac{1}{1 + e^{-1.2}} \approx 0.26
-    \end{align*}
-
-
+    Since $c_{neg_1}$ is more erroneous than $c_{neg_2} \cdot w$ (as established in last subparagraph), it gets a larger update.
 
 
 
