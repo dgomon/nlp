@@ -119,20 +119,21 @@
 %    \end{align*}
 
     \subsection*{c}
-    The GD algorithm in each step reduces the loss function by increasing similarity between the positive context word $c_{pos}$ and the target word $w$ and decreasing similarity between each of the negative context words $c_{neg_i}$ and $w$. Therefore, in each step, the inner product $c_{pos} \cdot w$ increases, while $c_{neg_i} \cdot w$ decrease.\\
+    The GD algorithm in each step reduces the loss function by increasing similarity between the positive context word $c_{pos}$ and the target word $w$ and decreasing the similarity between each of the negative context words $c_{neg_i}$ and $w$. Therefore, in each step, the inner product $c_{pos} \cdot w$ increases, while $c_{neg_i} \cdot w$ decreases.\\
 
-    The update at step $t+1$ to the negative embedding $i$ is:
+    The magnitude of the update to the negative embedding $c^{t}_{neg_i}$ is directly proportional to the partial derivative of the loss with respect to $c^{t}_{neg_i}$:
     \begin{align*}
         c^{t+1}_{neg_i} = c^{t}_{neg_i} - \eta (\sigma(c^{t}_{neg_i} \cdot w^{t}))w^{t}
     \end{align*}
 
-    Calculating terms $\eta (\sigma(c^{t}_{neg_i} \cdot w^{t}))$ for $i=1,2$ we get:
+    Calculating terms $\sigma(c^{t}_{neg_i} \cdot w^{t})$ for $i=1,2$ we get:
     \begin{align*}
-        \eta (\sigma(c^{t}_{neg_1} \cdot w^{t})) = \frac{1}{1 + e^{-0.8}} \approx 0.69 \\
-        \eta (\sigma(c^{t}_{neg_2} \cdot w^{t})) = \frac{1}{1 + e^{1.2}} \approx 0.23
+        \sigma(c^{t}_{neg_1} \cdot w^{t}) = \frac{1}{1 + e^{-0.8}} \approx 0.69 \\
+        \sigma(c^{t}_{neg_2} \cdot w^{t}) = \frac{1}{1 + e^{1.2}} \approx 0.23
     \end{align*}
 
-    Since $c_{neg_1}$ is more erroneous than $c_{neg_2} \cdot w$ (as established in last subparagraph), it gets a larger update.
+    As such, $\sigma(c^t_{neg_1} \cdot w^t) > \sigma(c^t_{neg_2} \cdot w^t)$ $(0.69 > 0.23)$.
+    Since $c_{neg_1}$ is more erroneous than $c_{neg_2}$ (as established in last subparagraph), it gets a larger update.
 
 
 
