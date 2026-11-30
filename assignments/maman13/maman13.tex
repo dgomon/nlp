@@ -118,23 +118,33 @@
 %        -\log \sigma(-c_{neg_2} \cdot w) = -\log \frac{1}{1 + e^{-1.2}} \approx 0.26
 %    \end{align*}
 
-    \subsection*{c}
-    The GD algorithm in each step reduces the loss function by increasing similarity between the positive context word $c_{pos}$ and the target word $w$ and decreasing the similarity between each of the negative context words $c_{neg_i}$ and $w$. Therefore, in each step, the inner product $c_{pos} \cdot w$ increases, while $c_{neg_i} \cdot w$ decreases.\\
+%    \subsection*{c}
+%    The GD algorithm in each step reduces the loss function by increasing similarity between the positive context word $c_{pos}$ and the target word $w$ and decreasing the similarity between each of the negative context words $c_{neg_i}$ and $w$. Therefore, in each step, the inner product $c_{pos} \cdot w$ increases, while $c_{neg_i} \cdot w$ decreases.\\
+%
+%    The magnitude of the update to the negative embedding $c^{t}_{neg_i}$ is directly proportional to the partial derivative of the loss $\frac{\partial L}{\partial c^t_{neg_i}} = \sigma(c^t_{neg_i} \cdot w^t)w^t$:
+%    \begin{align*}
+%        c^{t+1}_{neg_i} = c^{t}_{neg_i} - \eta (\sigma(c^{t}_{neg_i} \cdot w^{t}))w^{t}
+%    \end{align*}
+%
+%    Calculating terms $\sigma(c^{t}_{neg_i} \cdot w^{t})$ for $i=1,2$ we get:
+%    \begin{align*}
+%        \sigma(c^{t}_{neg_1} \cdot w^{t}) = \frac{1}{1 + e^{-0.8}} \approx 0.69 \\
+%        \sigma(c^{t}_{neg_2} \cdot w^{t}) = \frac{1}{1 + e^{1.2}} \approx 0.23
+%    \end{align*}
+%
+%    As such, $\sigma(c^t_{neg_1} \cdot w^t) > \sigma(c^t_{neg_2} \cdot w^t)$ $(0.69 > 0.23)$.
+%    Since $c_{neg_1}$ is more erroneous than $c_{neg_2}$ (as established in last subparagraph), it gets a larger update.
 
-    The magnitude of the update to the negative embedding $c^{t}_{neg_i}$ is directly proportional to the partial derivative of the loss $\frac{\partial L}{\partial c^t_{neg_i}} = \sigma(c^t_{neg_i} \cdot w^t)w^t$:
+    \subsection*{d}
+    Computing a probability distribution over the entire vocabulary $V$ at every training step using softmax is expensive:
     \begin{align*}
-        c^{t+1}_{neg_i} = c^{t}_{neg_i} - \eta (\sigma(c^{t}_{neg_i} \cdot w^{t}))w^{t}
+        P(c_{pos} \mid w) = \frac{e^{c_{pos} \cdot w}}{\sum_{c' \in V} e^{c' \cdot w}}
     \end{align*}
-
-    Calculating terms $\sigma(c^{t}_{neg_i} \cdot w^{t})$ for $i=1,2$ we get:
-    \begin{align*}
-        \sigma(c^{t}_{neg_1} \cdot w^{t}) = \frac{1}{1 + e^{-0.8}} \approx 0.69 \\
-        \sigma(c^{t}_{neg_2} \cdot w^{t}) = \frac{1}{1 + e^{1.2}} \approx 0.23
-    \end{align*}
-
-    As such, $\sigma(c^t_{neg_1} \cdot w^t) > \sigma(c^t_{neg_2} \cdot w^t)$ $(0.69 > 0.23)$.
-    Since $c_{neg_1}$ is more erroneous than $c_{neg_2}$ (as established in last subparagraph), it gets a larger update.
-
+    Processing each training example requires computing the inner product of $w$ with every word in $V$ and updating all $|V|$ context vectors.
+    If embedding dimension is $d$, then the cost per step is $O(|V|\cdot d)$, which is very expensive since $|V|$ tends to be very large.
+    \\
+    \\
+    If negative sampling is used instead, each step only computes dot products and updates embeddings for $k + 1$ context words (one positive and $k$ negative samples, where $k \ll |V|$), reducing the cost per step to $O(k \cdot d)$.
 
 
 %    \section*{AI Assistance Disclaimer}
