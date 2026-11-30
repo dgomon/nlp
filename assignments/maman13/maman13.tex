@@ -121,7 +121,7 @@
     \subsection*{c}
     The GD algorithm in each step reduces the loss function by increasing similarity between the positive context word $c_{pos}$ and the target word $w$ and decreasing the similarity between each of the negative context words $c_{neg_i}$ and $w$. Therefore, in each step, the inner product $c_{pos} \cdot w$ increases, while $c_{neg_i} \cdot w$ decreases.\\
 
-    The magnitude of the update to the negative embedding $c^{t}_{neg_i}$ is directly proportional to the partial derivative of the loss with respect to $c^{t}_{neg_i}$:
+    The magnitude of the update to the negative embedding $c^{t}_{neg_i}$ is directly proportional to the partial derivative of the loss $\frac{\partial L}{\partial c^t_{neg_i}} = \sigma(c^t_{neg_i} \cdot w^t)w^t$:
     \begin{align*}
         c^{t+1}_{neg_i} = c^{t}_{neg_i} - \eta (\sigma(c^{t}_{neg_i} \cdot w^{t}))w^{t}
     \end{align*}
