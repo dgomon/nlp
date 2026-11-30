@@ -103,6 +103,23 @@
             &\approx 1.63
     \end{align*}
 
+    \subsection*{b}
+    $c_{neg_1}\cdot w > c_{neg_2}\cdot w$, thus $c_{neg_1}$ is more similar to $w$ than $c_{neg_2}$.
+    The model's objective is to minimize similarity of negative words $c_{neg_i}$ to $w$, thus from model's perspective, $c_{neg_1}$ is more erroneous and thus \textbf{we expect contribution to error by $\mathbf{c_{neg_1}}$ to be larger}.
+    Confirming by explicit calculations:\\
+    \\
+    Contribution to error by word $c_{neg_i}$ is $-\log \sigma(-c_{neg_i}) \cdot w$.\\
+    \\
+    Calculating for $c_{neg_1}$:
+    \begin{align*}
+        -\log \sigma(-c_{neg_1}) \cdot w = -\log \frac{1}{1 + e^{-(-0.8)}}= 1.17
+    \end{align*}
+    Calculating for $c_{neg_2}$:
+    \begin{align*}
+        -\log \sigma(-c_{neg_2}) \cdot w = -\log \frac{1}{1 + e^{-1.2}}= 0.26
+    \end{align*}
+
+
 
 
 
