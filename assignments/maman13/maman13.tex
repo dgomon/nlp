@@ -94,7 +94,7 @@
 %    In contrast, (cat, dog) have no overlapping context words within the $\pm1$ window, resulting in zero cosine similarity.
 %    This change compared to the ±2 window demonstrates that reducing the context-window size can significantly affect word similarity, as it changes the contextual relationships captured by the co-occurrence vectors.
 
-    \section*{Question 2}
+%    \section*{Question 2}
 %    \subsection*{a}
 %    The loss value is:
 %    \begin{align*}
@@ -135,17 +135,49 @@
 %    As such, $\sigma(c^t_{neg_1} \cdot w^t) > \sigma(c^t_{neg_2} \cdot w^t)$ $(0.69 > 0.23)$.
 %    Since $c_{neg_1}$ is more erroneous than $c_{neg_2}$ (as established in last subparagraph), it gets a larger update.
 
-    \subsection*{d}
-    Computing a probability distribution over the entire vocabulary $V$ at every training step using softmax is expensive:
-    \begin{align*}
-        P(c_{pos} \mid w) = \frac{e^{c_{pos} \cdot w}}{\sum_{c' \in V} e^{c' \cdot w}}
-    \end{align*}
-    Processing each training example requires computing the inner product of $w$ with every word in $V$ and updating all $|V|$ context vectors.
-    If embedding dimension is $d$, then the cost per step is $O(|V|\cdot d)$, which is very expensive since $|V|$ tends to be very large.
-    \\
-    \\
-    If negative sampling is used instead, each step only computes dot products and updates embeddings for $k + 1$ context words (one positive and $k$ negative samples, where $k \ll |V|$), reducing the cost per step to $O(k \cdot d)$.
+%    \subsection*{d}
+%    Computing a probability distribution over the entire vocabulary $V$ at every training step using softmax is expensive:
+%    \begin{align*}
+%        P(c_{pos} \mid w) = \frac{e^{c_{pos} \cdot w}}{\sum_{c' \in V} e^{c' \cdot w}}
+%    \end{align*}
+%    Processing each training example requires computing the inner product of $w$ with every word in $V$ and updating all $|V|$ context vectors.
+%    If embedding dimension is $d$, then the cost per step is $O(|V|\cdot d)$, which is very expensive since $|V|$ tends to be very large.
+%    \\
+%    \\
+%    If negative sampling is used instead, each step only computes dot products and updates embeddings for $k + 1$ context words (one positive and $k$ negative samples, where $k \ll |V|$), reducing the cost per step to $O(k \cdot d)$.
 
+
+    \section*{Question 3}
+    \subsection*{a}
+    \begin{align*}
+        coffee = 30 + 2 + 40 + 28 = 100 \\
+        tea = 2 + 24 + 32 + 2 + 20 = 80 \\
+        P(beans | coffee) &= 0.3 \\
+        P(leaves | coffee) &= 0.02 \\
+        P(cup | coffee) &= 0.4 \\
+        P(engine | tea) &= 0 \\
+        P(beans | tea) &= 0.025 \\
+        P(leaves | tea) &= 0.3 \\
+        P(cup | tea) &= 0.4 \\
+        P(engine | tea) &= 0.025 \\
+    \end{align*}
+    Calculating $R_k$:
+    \begin{align*}
+        R_{beans} = \frac{0.3}{0.025} &= 12 \\
+        R_{leaves} = \frac{0.02}{0.3} &= 0.067 \\
+        R_{cup} &= 1 \\
+        R_{engine} &= 0 \\
+    \end{align*}
+    \begin{itemize}
+        \item From the value of $R_{beans} = 12 \gg1$ we can deduce that beans are much more associated with coffee than with tea.
+        \item From the value of $R_{leaves} = 0.067 \ll1$ we can deduce that beans are much more associated with tea than with coffee.
+        \item From the value of $R_{cup} = 1$ we can deduce that cup is equally associated with coffee and with tea.
+        \item From the value of $R_{engine} = 0$ we can deduce that engine is not associated with coffee at all and somehow associated with tea (otherwise this ratio would not be defined.)
+    \end{itemize}
+
+
+%    \subsection*{e}
+%    The negative vectors are helping with pushing the target words away from non-related words (in addition to pulling them using the positive context vector)
 
 %    \section*{AI Assistance Disclaimer}
 %    \begin{itemize}
