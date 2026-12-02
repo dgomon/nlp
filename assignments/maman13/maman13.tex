@@ -200,6 +200,7 @@
     \begin{equation}
         F(0) = F(a - a) \underbrace{=}_{\text{proved in b}} \frac{F(a)}{F(a)} = 1\label{eq:q3ceq1}
     \end{equation}
+    (we are allowed to divide by $F(a)$ since $F$ is strictly positive by assumption in paragraph b)
 
     Proving reciprocity:
     \begin{equation}
@@ -210,6 +211,8 @@
         F(x + y) = F(x - (-y)) = \frac{F(x)}{F(-y)} \underbrace{=}_{\text{by} \eqref{eq:q3ceq2}} F(x)F(y)\label{eq:q3ceq3}
     \end{equation}
     Proving $g$ holds Cauchy equation:
+
+    Since $F$ is continuous and positive (as given in part b), and $\log$ is continuous on $(0, \infty)$, their composition $g(x) = \log F(x)$ is continuous and thus by Cauchy's theorem has the form $g(x) = cx$ for some constant $c \in \mathbb{R}$:
     \begin{align*}
         g(x+y) \underbrace{=}_{\text{by definition of } g} \log F(x + y) \underbrace{=}_{\text{by} \eqref{eq:q3ceq3}} \log(F(x)F(y))
         \underbrace{=}_{\text{log property}} \log F(x) + \log F(y)
@@ -224,20 +227,17 @@
         F(x) = e^{cx}\label{eq:q3ceq4}
     \end{equation}
 
-    Combining the assumption in paragraph b with $\eqref{eq:q3ceq4}$ we have:
+    Combining the assumption from part b with \eqref{eq:q3ceq4}, we get:
     \begin{equation*}
-        P(k \mid i) = e^{c\cdot w_i^{T}w_k}
+        P(k \mid i) = F(w_i^T w_k) = e^{c \cdot (w_i^T w_k)}
     \end{equation*}
-    Using linearity of dot product:
-    \begin{equation*}
-        c\cdot w_i^{T}w_k = (c\cdot w_i)^{T}w_k
-    \end{equation*}
+    Using the bilinearity of the inner product, we can write $c \cdot (w_i^T w_k) = (c w_i)^T w_k$. Similarly, for the ratio expression, $c \cdot ((w_i - w_j)^T w_k) = (c w_i - c w_j)^T w_k$.
 
-    $w_i$ and $w_k$ are free parameters learned during training, such that we can define $\tilde{w}_i = c\cdot w_i$ to get:
+    Because the target word vectors $w_i$ (for all $i$) and context vectors $w_k$ are arbitrary free parameters learned during training, we can absorb the scalar $c$ directly into the learned embeddings by defining $\tilde{w}_i = c w_i$ for every word $i$ (or alternatively, scaling both target and context vectors if $c>0$). This gives:
     \begin{equation*}
-        P(k \mid i) = e^{ \tilde{w_i}^{T}w_k}
+        P(k \mid i) = e^{\tilde{w}_i^T w_k} \quad \text{and} \quad R_k = e^{(\tilde{w}_i - \tilde{w}_j)^T w_k}
     \end{equation*}
-    such that the constant $c$ can be absorbed.
+    Therefore, we can set $c = 1$ and choose $F(x) = e^x$ without loss of generality.
 
 %    \section*{Question 4}
 %    \subsection*{a}
