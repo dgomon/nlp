@@ -176,24 +176,45 @@
 %    \end{itemize}
 %    In general, when $R_k > 1$, context word $k$ is more strongly associated with the numerator word (coffee); when $R_k < 1$, it is more strongly associated with the denominator word (tea); and when $R_k \approx 1$, it does not distinguish between the two.
 
-    \subsection*{b}
-        Since the same $F$ is used to represent the individual probabilities $P(k \mid i)$ and $P(k \mid j)$ as functions of the inner products $w_i^T \tilde{w}_k$ and $w_j^T \tilde{w}_k$, we have:
-        \begin{align*}
-            P(k \mid i) = F\left(w_i^T \tilde{w}_k\right)\\
-            P(k \mid j) = F\left(w_j^T \tilde{w}_k\right)
-        \end{align*}
+%    \subsection*{b}
+%        Since the same $F$ is used to represent the individual probabilities $P(k \mid i)$ and $P(k \mid j)$ as functions of the inner products $w_i^T \tilde{w}_k$ and $w_j^T \tilde{w}_k$, we have:
+%        \begin{align*}
+%            P(k \mid i) = F\left(w_i^T \tilde{w}_k\right)\\
+%            P(k \mid j) = F\left(w_j^T \tilde{w}_k\right)
+%        \end{align*}
+%
+%        \begin{align*}
+%            \frac{F\left(w_i^T \tilde{w}_k\right)}{F\left(w_j^T \tilde{w}_k\right)}
+%                \underbrace{=}_{\text{from above}} \frac{P(k \mid i)}{P(k \mid j)}
+%                \underbrace{=}_{\text{by assumption}}  F((w_i - w_j)^{T}\tilde{w}_k)
+%                \underbrace{=}_{\text{by linearity of inner product}} F(w_i^{T}\tilde{w}_k - w_j^{T}\tilde{w}_k)
+%        \end{align*}
+%        Let $a, b \in \mathbb{R}$ (since inner products of real-valued embedding vectors span $\mathbb{R}$) s.t. $a = w_i^{T}\tilde{w}_k, b = w_j^{T}\tilde{w}_k$.
+%        Substituting in expression above we have:
+%        \begin{align*}
+%            F(a - b) = \frac{F(a)}{F(b)}
+%        \end{align*}
 
-        \begin{align*}
-            \frac{F\left(w_i^T \tilde{w}_k\right)}{F\left(w_j^T \tilde{w}_k\right)}
-                \underbrace{=}_{\text{from above}} \frac{P(k \mid i)}{P(k \mid j)}
-                \underbrace{=}_{\text{by assumption}}  F((w_i - w_j)^{T}\tilde{w}_k)
-                \underbrace{=}_{\text{by linearity of inner product}} F(w_i^{T}\tilde{w}_k - w_j^{T}\tilde{w}_k)
-        \end{align*}
-        Let $a, b \in \mathbb{R}$ (since inner products of real-valued embedding vectors span $\mathbb{R}$) s.t. $a = w_i^{T}\tilde{w}_k, b = w_j^{T}\tilde{w}_k$.
-        Substituting in expression above we have:
-        \begin{align*}
-            F(a - b) = \frac{F(a)}{F(b)}
-        \end{align*}
+    \subsection*{c}
+    Proving $F(0) = 1$:
+    \begin{equation}
+        F(0) = F(a - a) \underbrace{=}_{\text{proved in b}} \frac{F(a)}{F(a)} = 1\label{eq:q3ceq1}
+    \end{equation}
+
+    Proving reciprocity:
+    \begin{equation}
+        F(-y) = F(0 - y) = \frac{1}{F(y)}\label{eq:q3ceq2}
+    \end{equation}
+    Therefore:
+    \begin{equation}
+        F(x + y) = F(x - (-y)) = \frac{F(x)}{F(-y)} \underbrace{=}_{by \eqref{eq:q3ceq2}} F(x)F(y)\label{eq:q3ceq3}
+    \end{equation}
+    Proving $g$ holds Cauchi equation:
+    \begin{align*}
+        g(x+y) \underbrace{=}_{\text{by definition of } g} \log F(x + y) \underbrace{=}_{\text{by} \eqref{eq:q3ceq3}} \log(F(x)F(y))
+        \underbrace{=}_{\text{log property}} \log F(x) + \log F(y)
+        \underbrace{=}_{\text{by definition of } g} g(x) + g(y)
+    \end{align*}
 
 %    \subsection*{e}
 %    The negative vectors are helping with pushing the target words away from non-related words (in addition to pulling them using the positive context vector)
