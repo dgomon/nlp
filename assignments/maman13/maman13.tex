@@ -217,60 +217,76 @@
 %    \end{align*}
 
 
-    \section*{Question 4}
-    \subsection*{a}
-    The main limitation of static (context-independent) word embeddings such as Word2Vec and GloVe is that they assign a single, fixed vector representation to each word type, regardless of the surrounding linguistic context in which the word appears.
-    As a result, static embeddings cannot capture:
-    \begin{itemize}
-        \item Polysemy and homonymy (different meanings of the same word in different contexts, such as the word "play" used as a noun in theater/sports versus a verb, or "bank" as a financial institution versus a river bank).
-        \item Context-dependent syntactic and semantic nuances, since a word's grammatical role and meaning can shift depending on the sentence around it.
-    \end{itemize}
-    Contextualized embeddings (such as CoVe and ELMo) address this limitation by computing a dynamic representation for each token as a function of its entire input sequence/context, allowing the representation to vary across different contexts.
-
-    \subsection*{b}
-    \subsubsection*{Core Idea of CoVe:}
-    CoVe (Context Vectors) transfers knowledge from a supervised neural machine translation (NMT) system to downstream NLP tasks.
-    The core idea is that translating a sentence into another language requires encoding deep syntactic and semantic understanding of words within their context.
-    After pretraining an attentional sequence-to-sequence translation model, its encoder is extracted and frozen to generate contextualized word vectors for downstream models.
-    \subsubsection*{Core Idea of ELMo:}
-    ELMo (Embeddings from Language Models) learns deep contextualized word representations from an unsupervised bidirectional language model (biLM) trained on massive monolingual text corpora.
-    Rather than using only the final output layer, ELMo computes a task-specific weighted linear combination of all internal layers of the deep network to capture both low-level syntax and high-level semantics.
-
-    \begin{table}[htbp]
-        \centering
-        \renewcommand{\arraystretch}{1.4}
-        \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
-        \toprule
-         & \textbf{CoVe (McCann et al., 2017)} & \textbf{ELMo (Peters et al., 2018)} \\
-        \midrule
-        Pretraining Task \& Supervision &
-        \textbf{Supervised Machine Translation (NMT):} Trained on parallel bilingual corpora (e.g., English-to-German WMT data) to translate source sentences into a target language. &
-        \textbf{Unsupervised Language Modeling (biLM):} Trained on large unlabeled monolingual corpora (e.g., the 1B Word Benchmark) by jointly maximizing the log-likelihood of predicting the next token (forward) and previous token (backward). \\
-        \midrule
-        Network Architecture &
-        The encoder of an attentional seq2seq model: a \textbf{2-layer bidirectional LSTM (BiLSTM)} (with 300 hidden units per direction, producing 600-d output vectors). &
-        A \textbf{2-layer bidirectional LSTM (biLM)} (4096 units projected down to 512 dimensions) with a \textbf{residual connection} between the first and second LSTM layers, preceded by a character-level convolutional layer. \\
-        \midrule
-        Initial Word Representation &
-        Relies on fixed, pre-trained \textbf{word-level static embeddings} (300-d GloVe vectors) as input. Consequently, it is constrained by a fixed vocabulary. &
-        Purely \textbf{character-based input} (2048 character $n$-gram convolutional filters followed by two highway layers and a linear projection). This makes it vocabulary-free and capable of handling out-of-vocabulary (OOV) words. \\
-        \midrule
-        How Context Shapes the Representation &
-        Passes the sequence of static GloVe vectors through the frozen 2-layer MT-BiLSTM and uses \textbf{only the top (second) layer's hidden states} as the context vectors, concatenating them with the original GloVe vectors (\texttt{[GloVe(w); CoVe(w)]}). &
-        Computes hidden states across the entire sentence in both forward and backward directions, and forms the final representation as a \textbf{learned, task-specific softmax-normalized weighted sum of all layers} (token layer + both BiLSTM layers), scaled by a task parameter $\gamma$. \\
-        \bottomrule
-        \end{tabularx}
-        \caption{Key Differences Between CoVe and ELMo}
-        \label{tab:cove_vs_elmo}
-    \end{table}
-    \pagebreak
-    \subsubsection*{Other differences}
-    \begin{enumerate}
-        \item Because ELMo uses unsupervised language modeling rather than supervised translation, it is not bottlenecked by the size of parallel bilingual corpora and can leverage much larger monolingual datasets.
-        \item CoVe relies strictly on the top encoder layer, whereas ELMo exposes all internal layers—allowing downstream models to dynamically mix lower layers (which capture syntactic features like part-of-speech) and higher layers (which capture semantic features like word sense).
-        \item ELMo's character-CNN input builds morphological awareness and handles unseen words naturally, whereas CoVe depends on pre-trained word-level GloVe lookup tables.
-    \end{enumerate}
-
+%    \section*{Question 4}
+%    \subsection*{a}
+%    The main limitation of static (context-independent) word embeddings such as Word2Vec and GloVe is that they assign a single, fixed vector representation to each word type, regardless of the surrounding linguistic context in which the word appears.
+%    As a result, static embeddings cannot capture:
+%    \begin{itemize}
+%        \item Polysemy and homonymy (different meanings of the same word in different contexts, such as the word "play" used as a noun in theater/sports versus a verb, or "bank" as a financial institution versus a river bank).
+%        \item Context-dependent syntactic and semantic nuances, since a word's grammatical role and meaning can shift depending on the sentence around it.
+%    \end{itemize}
+%    Contextualized embeddings (such as CoVe and ELMo) address this limitation by computing a dynamic representation for each token as a function of its entire input sequence/context, allowing the representation to vary across different contexts.
+%
+%    \subsection*{b}
+%    \subsubsection*{Core Idea of CoVe:}
+%    CoVe (Context Vectors) transfers knowledge from a supervised neural machine translation (NMT) system to downstream NLP tasks.
+%    The core idea is that translating a sentence into another language requires encoding deep syntactic and semantic understanding of words within their context.
+%    After pretraining an attentional sequence-to-sequence translation model, its encoder is extracted and frozen to generate contextualized word vectors for downstream models.
+%    \subsubsection*{Core Idea of ELMo:}
+%    ELMo (Embeddings from Language Models) learns deep contextualized word representations from an unsupervised bidirectional language model (biLM) trained on massive monolingual text corpora.
+%    Rather than using only the final output layer, ELMo computes a task-specific weighted linear combination of all internal layers of the deep network to capture both low-level syntax and high-level semantics.
+%
+%    \begin{table}[htbp]
+%        \centering
+%        \renewcommand{\arraystretch}{1.4}
+%        \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+%        \toprule
+%         & \textbf{CoVe (McCann et al., 2017)} & \textbf{ELMo (Peters et al., 2018)} \\
+%        \midrule
+%        Pretraining Task \& Supervision &
+%        \textbf{Supervised Machine Translation (NMT):} Trained on parallel bilingual corpora (e.g., English-to-German WMT data) to translate source sentences into a target language. &
+%        \textbf{Unsupervised Language Modeling (biLM):} Trained on large unlabeled monolingual corpora (e.g., the 1B Word Benchmark) by jointly maximizing the log-likelihood of predicting the next token (forward) and previous token (backward). \\
+%        \midrule
+%        Network Architecture &
+%        The encoder of an attentional seq2seq model: a \textbf{2-layer bidirectional LSTM (BiLSTM)} (with 300 hidden units per direction, producing 600-d output vectors). &
+%        A \textbf{2-layer bidirectional LSTM (biLM)} (4096 units projected down to 512 dimensions) with a \textbf{residual connection} between the first and second LSTM layers, preceded by a character-level convolutional layer. \\
+%        \midrule
+%        Initial Word Representation &
+%        Relies on fixed, pre-trained \textbf{word-level static embeddings} (300-d GloVe vectors) as input. Consequently, it is constrained by a fixed vocabulary. &
+%        Purely \textbf{character-based input} (2048 character $n$-gram convolutional filters followed by two highway layers and a linear projection). This makes it vocabulary-free and capable of handling out-of-vocabulary (OOV) words. \\
+%        \midrule
+%        How Context Shapes the Representation &
+%        Passes the sequence of static GloVe vectors through the frozen 2-layer MT-BiLSTM and uses \textbf{only the top (second) layer's hidden states} as the context vectors, concatenating them with the original GloVe vectors (\texttt{[GloVe(w); CoVe(w)]}). &
+%        Computes hidden states across the entire sentence in both forward and backward directions, and forms the final representation as a \textbf{learned, task-specific softmax-normalized weighted sum of all layers} (token layer + both BiLSTM layers), scaled by a task parameter $\gamma$. \\
+%        \bottomrule
+%        \end{tabularx}
+%        \caption{Key Differences Between CoVe and ELMo}
+%        \label{tab:cove_vs_elmo}
+%    \end{table}
+%    \pagebreak
+%    \subsubsection*{Other differences}
+%    \begin{enumerate}
+%        \item Because ELMo uses unsupervised language modeling rather than supervised translation, it is not bottlenecked by the size of parallel bilingual corpora and can leverage much larger monolingual datasets.
+%        \item CoVe relies strictly on the top encoder layer, whereas ELMo exposes all internal layers—allowing downstream models to dynamically mix lower layers (which capture syntactic features like part-of-speech) and higher layers (which capture semantic features like word sense).
+%        \item ELMo's character-CNN input builds morphological awareness and handles unseen words naturally, whereas CoVe depends on pre-trained word-level GloVe lookup tables.
+%    \end{enumerate}
+%
+%    \subsection*{c}
+%    \subsubsection*{Reported Improvements}
+%    \textbf{CoVe:} Consistently improves validation and test performance across sentiment analysis (SST-2, SST-5, IMDb), question classification (TREC), textual entailment (SNLI), and question answering (SQuAD) compared to using static GloVe vectors (with or without character n-grams), achieving state-of-the-art results on SST and SNLI at the time.\\
+%    \textbf{ELMo:} Establishes new state-of-the-art results across six diverse NLP benchmarks—question answering (SQuAD), textual entailment (SNLI), semantic role labeling (SRL), coreference resolution, named entity recognition (NER), and sentiment analysis (SST-5)—yielding relative error reductions of 6\%–20\% over strong baselines and substantially improving sample efficiency (requiring far fewer training epochs to converge).\\
+%    \\
+%    However, the performance is not uniform and gains vary noticeably across tasks.
+%    For instance, in CoVe, adding context vectors yields a large F1 gain on SQuAD (+3.5\% over GloVe alone) and accuracy gain on SST-2 (+2.7\%), whereas gains on SNLI (+0.2\%) and IMDb (+0.6\%) are much smaller.
+%    Similarly, in ELMo, relative error reductions range from 6\% to 20\% depending on the benchmark.\\
+%    \\
+%    Possible reasons for the Differences
+%        \begin{itemize}
+%        \item \textbf{Task Nature \& Reliance on Context/Polysemy:} Tasks requiring deep syntactic parsing, disambiguating polysemous words, or resolving complex span/entity relationships (e.g., SQuAD, SRL, Coreference) benefit heavily from contextualized representations.
+%        \item Conversely, tasks where strong lexical keywords alone already provide reliable signals (e.g., long-document sentiment like IMDb) see smaller marginal gains.
+%        \item \textbf{Size and Quality of Pretraining Data:} CoVe's gains scale directly with the size and linguistic diversity of the parallel machine translation corpus (MT-Large significantly outperforms MT-Small), while ELMo’s massive monolingual training corpus (1B Word Benchmark) provides broader coverage and stronger transferability.
+%        \item \textbf{Downstream Dataset Size \& Architecture:} Tasks with smaller labeled training sets or architectures that explicitly attend to token-level representations (such as bi-attention layers in QA and NLI) leverage pretrained contextual features more effectively, particularly when combining multiple internal biLM layers rather than just the top layer.
+%    \end{itemize}
 
 
 %    \subsection*{e}
