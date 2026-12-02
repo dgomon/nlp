@@ -207,9 +207,9 @@
     \end{equation}
     Therefore:
     \begin{equation}
-        F(x + y) = F(x - (-y)) = \frac{F(x)}{F(-y)} \underbrace{=}_{by \eqref{eq:q3ceq2}} F(x)F(y)\label{eq:q3ceq3}
+        F(x + y) = F(x - (-y)) = \frac{F(x)}{F(-y)} \underbrace{=}_{\text{by} \eqref{eq:q3ceq2}} F(x)F(y)\label{eq:q3ceq3}
     \end{equation}
-    Proving $g$ holds Cauchi equation:
+    Proving $g$ holds Cauchy equation:
     \begin{align*}
         g(x+y) \underbrace{=}_{\text{by definition of } g} \log F(x + y) \underbrace{=}_{\text{by} \eqref{eq:q3ceq3}} \log(F(x)F(y))
         \underbrace{=}_{\text{log property}} \log F(x) + \log F(y)
@@ -217,7 +217,7 @@
     \end{align*}
     Since by the theorem $g$ has the form $g(x) = cx$, we have:
     \begin{align*}
-        \log F(x) \underbrace{=}_{\text{by definition of g}} g(x) \underbrace{=}_{\text{by the theorem}} cx
+        \log F(x) \underbrace{=}_{\text{by definition of }g} g(x) \underbrace{=}_{\text{by the theorem}} cx
     \end{align*}
     Exponentiating both sides we get:
     \begin{equation}
@@ -226,16 +226,16 @@
 
     Combining the assumption in paragraph b with $\eqref{eq:q3ceq4}$ we have:
     \begin{equation*}
-        P(k \mid i) = e^{c\cdot w_i^{T}w_k^{T}}
+        P(k \mid i) = e^{c\cdot w_i^{T}w_k}
     \end{equation*}
     Using linearity of dot product:
     \begin{equation*}
-        c\cdot w_i^{T}w_k^{T} = (c\cdot w_i)^{T}w_k^{T}
+        c\cdot w_i^{T}w_k = (c\cdot w_i)^{T}w_k
     \end{equation*}
 
     $w_i$ and $w_k$ are free parameters learned during training, such that we can define $\tilde{w}_i = c\cdot w_i$ to get:
     \begin{equation*}
-        P(k \mid i) = e^{ \tilde{w_i}^{T}w_k^{T}}
+        P(k \mid i) = e^{ \tilde{w_i}^{T}w_k}
     \end{equation*}
     such that the constant $c$ can be absorbed.
 
