@@ -271,6 +271,14 @@
         w_i^T w_k + b_i = \log X_{ik}\label{eq:q3deq4}
     \end{equation}
 
+    Adding a learnable context bias term $b_k$ to restore symmetry between target word $i$ and context word $k$ yields the GloVe objective form:
+    \begin{equation}
+        w_i^T w_k + b_i + b_k = \log X_{ik}\label{eq:q3deq5}
+    \end{equation}
+
+    \paragraph{Learning dense representations without a dimension per vocabulary word.}
+    Instead of representing each word as a sparse vector of length $|V|$ whose entries are raw co-occurrence counts with every word in the vocabulary, $\eqref{eq:q3deq5}$ formulates embedding learning as a low-rank factorization of the log-co-occurrence matrix. Each word is assigned a dense vector of small dimension $d \ll |V|$ along with scalar bias terms. Because the inner product $w_i^T w_k$ (together with $b_i$ and $b_k$) must approximate $\log X_{ik}$ across all observed co-occurring pairs $(i, k)$, the $d$ latent dimensions are trained to compress global co-occurrence statistics into shared semantic and syntactic features. Words that appear in similar contexts must have similar inner products with the same context vectors, so they naturally end up close to one another in the lower-dimensional space even without an explicit coordinate per vocabulary word.
+
 
 %    \section*{Question 4}
 %    \subsection*{a}
