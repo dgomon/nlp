@@ -148,52 +148,52 @@
 
 
     \section*{Question 3}
-%    \subsection*{a}
-%    \begin{align*}
-%        X_{coffee} = 30 + 2 + 40 + 28 = 100 \\
-%        X_{tea} = 2 + 24 + 32 + 2 + 20 = 80 \\
-%        P(beans | coffee) &= 0.3 \\
-%        P(leaves | coffee) &= 0.02 \\
-%        P(cup | coffee) &= 0.4 \\
-%        P(engine | coffee) &= 0 \\
-%        P(beans | tea) &= 0.025 \\
-%        P(leaves | tea) &= 0.3 \\
-%        P(cup | tea) &= 0.4 \\
-%        P(engine | tea) &= 0.025 \\
-%    \end{align*}
-%    Calculating $R_k$:
-%    \begin{align*}
-%        R_{beans} = \frac{0.3}{0.025} &= 12 \\
-%        R_{leaves} = \frac{0.02}{0.3} &\approx 0.067 \\
-%        R_{cup} &= 1 \\
-%        R_{engine} &= 0 \\
-%    \end{align*}
-%    \begin{itemize}
-%        \item From the value of $R_{\text{beans}} = 12 \gg 1$ we can deduce that beans are much more associated with coffee than with tea.
-%        \item From the value of $R_{\text{leaves}} \approx 0.067 \ll 1$ we can deduce that leaves are much more associated with tea than with coffee.
-%        \item From the value of $R_{\text{cup}} = 1$ we can deduce that cup is equally associated with coffee and with tea (does not distinguish between them).
-%        \item From the value of $R_{\text{engine}} = 0$ we can deduce that engine does not co-occur with coffee at all and appears only with tea, so it is associated more with tea than with coffee.
-%    \end{itemize}
-%    In general, when $R_k > 1$, context word $k$ is more strongly associated with the numerator word (coffee); when $R_k < 1$, it is more strongly associated with the denominator word (tea); and when $R_k \approx 1$, it does not distinguish between the two.
+    \subsection*{a}
+    \begin{align*}
+        X_{coffee} = 30 + 2 + 40 + 28 = 100 \\
+        X_{tea} = 2 + 24 + 32 + 2 + 20 = 80 \\
+        P(beans | coffee) &= 0.3 \\
+        P(leaves | coffee) &= 0.02 \\
+        P(cup | coffee) &= 0.4 \\
+        P(engine | coffee) &= 0 \\
+        P(beans | tea) &= 0.025 \\
+        P(leaves | tea) &= 0.3 \\
+        P(cup | tea) &= 0.4 \\
+        P(engine | tea) &= 0.025 \\
+    \end{align*}
+    Calculating $R_k$:
+    \begin{align*}
+        R_{beans} = \frac{0.3}{0.025} &= 12 \\
+        R_{leaves} = \frac{0.02}{0.3} &\approx 0.067 \\
+        R_{cup} &= 1 \\
+        R_{engine} &= 0 \\
+    \end{align*}
+    \begin{itemize}
+        \item From the value of $R_{\text{beans}} = 12 \gg 1$ we can deduce that beans are much more associated with coffee than with tea.
+        \item From the value of $R_{\text{leaves}} \approx 0.067 \ll 1$ we can deduce that leaves are much more associated with tea than with coffee.
+        \item From the value of $R_{\text{cup}} = 1$ we can deduce that cup is equally associated with coffee and with tea (does not distinguish between them).
+        \item From the value of $R_{\text{engine}} = 0$ we can deduce that engine does not co-occur with coffee at all and appears only with tea, so it is associated more with tea than with coffee.
+    \end{itemize}
+    In general, when $R_k > 1$, context word $k$ is more strongly associated with the numerator word (coffee); when $R_k < 1$, it is more strongly associated with the denominator word (tea); and when $R_k \approx 1$, it does not distinguish between the two.
 
-%    \subsection*{b}
-%        Since the same $F$ is used to represent the individual probabilities $P(k \mid i)$ and $P(k \mid j)$ as functions of the inner products $w_i^T \tilde{w}_k$ and $w_j^T \tilde{w}_k$, we have:
-%        \begin{align*}
-%            P(k \mid i) = F\left(w_i^T \tilde{w}_k\right)\\
-%            P(k \mid j) = F\left(w_j^T \tilde{w}_k\right)
-%        \end{align*}
-%
-%        \begin{align*}
-%            \frac{F\left(w_i^T \tilde{w}_k\right)}{F\left(w_j^T \tilde{w}_k\right)}
-%                \underbrace{=}_{\text{from above}} \frac{P(k \mid i)}{P(k \mid j)}
-%                \underbrace{=}_{\text{by assumption}}  F((w_i - w_j)^{T}\tilde{w}_k)
-%                \underbrace{=}_{\text{by linearity of inner product}} F(w_i^{T}\tilde{w}_k - w_j^{T}\tilde{w}_k)
-%        \end{align*}
-%        Let $a, b \in \mathbb{R}$ (since inner products of real-valued embedding vectors span $\mathbb{R}$) s.t. $a = w_i^{T}\tilde{w}_k, b = w_j^{T}\tilde{w}_k$.
-%        Substituting in expression above we have:
-%        \begin{align*}
-%            F(a - b) = \frac{F(a)}{F(b)}
-%        \end{align*}
+    \subsection*{b}
+        Since the same $F$ is used to represent the individual probabilities $P(k \mid i)$ and $P(k \mid j)$ as functions of the inner products $w_i^T \tilde{w}_k$ and $w_j^T \tilde{w}_k$, we have:
+        \begin{align*}
+            P(k \mid i) = F\left(w_i^T \tilde{w}_k\right)\\
+            P(k \mid j) = F\left(w_j^T \tilde{w}_k\right)
+        \end{align*}
+
+        \begin{align*}
+            \frac{F\left(w_i^T \tilde{w}_k\right)}{F\left(w_j^T \tilde{w}_k\right)}
+                \underbrace{=}_{\text{from above}} \frac{P(k \mid i)}{P(k \mid j)}
+                \underbrace{=}_{\text{by assumption}}  F((w_i - w_j)^{T}\tilde{w}_k)
+                \underbrace{=}_{\text{by linearity of inner product}} F(w_i^{T}\tilde{w}_k - w_j^{T}\tilde{w}_k)
+        \end{align*}
+        Let $a, b \in \mathbb{R}$ (since inner products of real-valued embedding vectors span $\mathbb{R}$) s.t. $a = w_i^{T}\tilde{w}_k, b = w_j^{T}\tilde{w}_k$.
+        Substituting in expression above we have:
+        \begin{align*}
+            F(a - b) = \frac{F(a)}{F(b)}
+        \end{align*}
 
     \subsection*{c}
     Proving $F(0) = 1$:
@@ -237,7 +237,40 @@
     \begin{equation*}
         P(k \mid i) = e^{\tilde{w}_i^T w_k} \quad \text{and} \quad R_k = e^{(\tilde{w}_i - \tilde{w}_j)^T w_k}
     \end{equation*}
-    Therefore, we can set $c = 1$ and choose $F(x) = e^x$ without loss of generality.
+    Therefore, we can set $c = 1$ and choose $F(x) = e^x$ without loss of generality:
+    \begin{equation}
+            P(k \mid i) = e^{\tilde{w}_i^T w_k} \quad \text{and} \quad R_k = e^{(\tilde{w}_i - \tilde{w}_j)^T w_k}\label{eq:q3ceq5}
+    \end{equation}
+
+    \subsection*{d}
+    In $\eqref{eq:q3ceq5}$ we established:
+    \begin{align*}
+        P(k \mid i) = e^{w_i^T w_k}
+    \end{align*}
+
+    Taking $\log$ from both sides we get:
+    \begin{equation}
+        \log P(k \mid i) = w_i^T w_k\label{eq:q3deq1}
+    \end{equation}
+
+    By definition of $P(k \mid i)$:
+    \begin{equation}
+        P(k \mid i) = \frac{X_{ik}}{X_i}\label{eq:q3deq2}
+    \end{equation}
+
+    Combining the above we get:
+    \begin{equation}
+        w_i^T w_k \underbrace{=}_{\eqref{eq:q3deq1}} \log P(k \mid i)
+            \underbrace{=}_{\eqref{eq:q3deq2}} \log \frac{X_{ik}}{X_i}
+            \underbrace{=}_{\log \text{ property}} \log X_{ik} - \log X_i
+        \label{eq:q3deq3}
+    \end{equation}
+
+    Defining $b_i = \log X_i$ and substituting in $\eqref{eq:q3deq3}$:
+    \begin{equation}
+        w_i^T w_k + b_i = \log X_{ik}
+    \end{equation}
+
 
 %    \section*{Question 4}
 %    \subsection*{a}
