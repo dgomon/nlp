@@ -25,126 +25,134 @@
 \begin{document}
     \maketitle
 
-%    \section*{Question 1}
-%    \subsection*{a}
-%    \begin{table}[htbp]
-%        \centering
-%        \caption{co-occurrence vectors $\pm 2$ (words with 0 counts were omitted)}
-%        \label{tab:q1a}
-%        \setlength{\tabcolsep}{3pt} % Default is 6pt; adjust to 2pt-4pt as needed
-%        \begin{tabular}{@{} l l l l l l l l l l l l l l l l @{}}
-%            \toprule
-%            & the & small & quietly & eats & hungry & often & likes & friendly & usually & playful & sometimes & cat & dog & mouse & little \\
-%            \midrule
-%            cat & 3 & 2 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-%            dog & 2 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
-%            the & 0 & 3 & 0 & 0 & 1 & 1 & 2 & 1 & 0 & 1 & 1 & 3 & 2 & 2 & 1 \\
-%            \bottomrule
-%        \end{tabular}
-%    \end{table}
-%
-%    \subsection*{b}
-%    Define: $w_1$ = ``cat'', $w_2$ = ``dog'', $w_3$ = ``the''.
-%    Calculating $l_2$-norm of each vector we get:
-%    \begin{align*}
-%        \|w_1\| &= \sqrt{9 + 4 + 5\cdot1} = 3\sqrt{2} \\
-%        \|w_2\| &= \sqrt{4 + 6\cdot1} = \sqrt{10} \\
-%        \|w_3\| &= \sqrt{9 + 6\cdot1 + 4 + 9 + 4 + 4} = 6
-%    \end{align*}
-%    Calculating cosine similarities:
-%    \begin{align*}
-%        \cos(\theta_{1,2}) &= \frac{3 \cdot 2 + 1 + 1}{3\sqrt{2}\cdot \sqrt{10}} = \frac{8}{6\sqrt{5}} \approx 0.6 \\
-%        \cos(\theta_{1,3}) &= \frac{2 \cdot 3 + 1 + 1 + 2}{3\sqrt{2}\cdot 6} = \frac{10}{18\sqrt{2}} \approx 0.39 \\
-%        \cos(\theta_{2,3}) &= \frac{2 + 1 + 1 + 1}{\sqrt{10}\cdot6} = \frac{5}{\sqrt{10}\cdot6} \approx 0.26 \\
-%    \end{align*}
-%    The pair (cat, dog) has the highest cosine similarity because their co-occurrence vectors share more similar distribution patterns.
-%    Both words frequently co-occur with the, eats, and likes, resulting in the smallest angle between their vectors and, consequently, the highest cosine similarity.
-%
-%
-%    \subsection*{c}
-%    \begin{table}[htbp]
-%        \centering
-%        \caption{co-occurrence vectors $\pm 1$}
-%        \label{tab:q1c}
-%        \setlength{\tabcolsep}{3pt} % Default is 6pt; adjust to 2pt-4pt as needed
-%        \begin{tabular}{@{} l l l l l l l l l l l l l l l l @{}}
-%            \toprule
-%            & the & small & quietly & eats & hungry & often & likes & friendly & usually & playful & sometimes & cat & dog & mouse & little \\
-%            \midrule
-%            cat & 0 & 2 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-%            dog & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
-%            the & 0 & 3 & 0 & 0 & 1 & 0 & 2 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\
-%            \bottomrule
-%        \end{tabular}
-%    \end{table}
-%    Calculating $l_2$-norm of each vector we get:
-%    \begin{align*}
-%        \|w_1\| &= \sqrt{4 + 3 \cdot 1} = \sqrt{7}\\
-%        \|w_2\| &= \sqrt{4 \cdot 1} = 2 \\
-%        \|w_3\| &= \sqrt{9 + 4 + 4 \cdot 1} = \sqrt{17}
-%    \end{align*}
-%
-%    Calculating cosine similarities:
-%    \begin{align*}
-%        \cos(\theta_{1,2}) &= \frac{0}{\sqrt{7}\cdot2} = 0 \\
-%        \cos(\theta_{1,3}) &= \frac{6+1}{\sqrt{7} \cdot \sqrt{17}} \approx 0.64 \\
-%        \cos(\theta_{2,3}) &= \frac{1+1}{2 \cdot \sqrt{17}} \approx 0.24
-%    \end{align*}
-%    The pair (cat, the) has the highest cosine similarity because their co-occurrence vectors share more overlapping context words, particularly small and hungry.
-%    In contrast, (cat, dog) have no overlapping context words within the $\pm1$ window, resulting in zero cosine similarity.
-%    This change compared to the ±2 window demonstrates that reducing the context-window size can significantly affect word similarity, as it changes the contextual relationships captured by the co-occurrence vectors.
+    \section*{Question 1}
+    \subsection*{a}
+    \begin{table}[htbp]
+        \centering
+        \caption{co-occurrence vectors $\pm 2$ (words with 0 counts were omitted)}
+        \label{tab:q1a}
+        \setlength{\tabcolsep}{3pt} % Default is 6pt; adjust to 2pt-4pt as needed
+        \begin{tabular}{@{} l l l l l l l l l l l l l l l l @{}}
+            \toprule
+            & the & small & quietly & eats & hungry & often & likes & friendly & usually & playful & sometimes & cat & dog & mouse & little \\
+            \midrule
+            cat & 3 & 2 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+            dog & 2 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+            the & 0 & 3 & 0 & 0 & 1 & 1 & 2 & 1 & 0 & 1 & 1 & 3 & 2 & 2 & 1 \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
 
-%    \section*{Question 2}
-%    \subsection*{a}
-%    The loss value is:
-%    \begin{align*}
-%        L(w, c_{pos}, c_{neg1}, c_{neg2}) &= -(\log\sigma(c_{pos}\cdot w) + \log\sigma(-c_{neg1}\cdot w) + \log\sigma(-c_{neg2}\cdot w)) \\
-%            &= -(\log\frac{1}{1+e^{-1.5}} + \log\frac{1}{1+e^{0.8}} + \log\frac{1}{1+e^{-1.2}}) \\
-%            &\approx 1.63
-%    \end{align*}
+    \subsection*{b}
+    Define: $w_1$ = ``cat'', $w_2$ = ``dog'', $w_3$ = ``the''.
+    Calculating $l_2$-norm of each vector we get:
+    \begin{align*}
+        \|w_1\| &= \sqrt{9 + 4 + 5\cdot1} = 3\sqrt{2} \\
+        \|w_2\| &= \sqrt{4 + 6\cdot1} = \sqrt{10} \\
+        \|w_3\| &= \sqrt{9 + 6\cdot1 + 4 + 9 + 4 + 4} = 6
+    \end{align*}
+    Calculating cosine similarities:
+    \begin{align*}
+        \cos(\theta_{1,2}) &= \frac{3 \cdot 2 + 1 + 1}{3\sqrt{2}\cdot \sqrt{10}} = \frac{8}{6\sqrt{5}} \approx 0.6 \\
+        \cos(\theta_{1,3}) &= \frac{2 \cdot 3 + 1 + 1 + 2}{3\sqrt{2}\cdot 6} = \frac{10}{18\sqrt{2}} \approx 0.39 \\
+        \cos(\theta_{2,3}) &= \frac{2 + 1 + 1 + 1}{\sqrt{10}\cdot6} = \frac{5}{\sqrt{10}\cdot6} \approx 0.26 \\
+    \end{align*}
+    The pair (cat, dog) has the highest cosine similarity because their co-occurrence vectors share more similar distribution patterns.
+    Both words frequently co-occur with the, eats, and likes, resulting in the smallest angle between their vectors and, consequently, the highest cosine similarity.
 
-%    \subsection*{b}
-%    $c_{neg_1}\cdot w > c_{neg_2}\cdot w$, thus $c_{neg_1}$ is more similar to $w$ than $c_{neg_2}$.
-%    The model's objective is to minimize similarity of negative words $c_{neg_i}$ to $w$, thus from model's perspective, $c_{neg_1}$ is more erroneous and thus \textbf{we expect contribution to error by $\mathbf{c_{neg_1}}$ to be larger}.
-%    Confirming by explicit calculations:\\
-%
-%    Contribution to error by word $c_{neg_i}$ is $-\log \sigma(-c_{neg_i} \cdot w)$. Calculating for $c_{neg_1}$:
-%    \begin{align*}
-%        -\log \sigma(-c_{neg_1} \cdot w) = -\log \frac{1}{1 + e^{-(-0.8)}} \approx \boxed{1.17}
-%    \end{align*}
-%
-%    Calculating for $c_{neg_2}$:
-%    \begin{align*}
-%        -\log \sigma(-c_{neg_2} \cdot w) = -\log \frac{1}{1 + e^{-1.2}} \approx 0.26
-%    \end{align*}
 
-%    \subsection*{c}
-%    The GD algorithm in each step reduces the loss function by increasing similarity between the positive context word $c_{pos}$ and the target word $w$ and decreasing the similarity between each of the negative context words $c_{neg_i}$ and $w$. Therefore, in each step, the inner product $c_{pos} \cdot w$ increases, while $c_{neg_i} \cdot w$ decreases.\\
-%
-%    The magnitude of the update to the negative embedding $c^{t}_{neg_i}$ is directly proportional to the partial derivative of the loss $\frac{\partial L}{\partial c^t_{neg_i}} = \sigma(c^t_{neg_i} \cdot w^t)w^t$:
-%    \begin{align*}
-%        c^{t+1}_{neg_i} = c^{t}_{neg_i} - \eta (\sigma(c^{t}_{neg_i} \cdot w^{t}))w^{t}
-%    \end{align*}
-%
-%    Calculating terms $\sigma(c^{t}_{neg_i} \cdot w^{t})$ for $i=1,2$ we get:
-%    \begin{align*}
-%        \sigma(c^{t}_{neg_1} \cdot w^{t}) = \frac{1}{1 + e^{-0.8}} \approx 0.69 \\
-%        \sigma(c^{t}_{neg_2} \cdot w^{t}) = \frac{1}{1 + e^{1.2}} \approx 0.23
-%    \end{align*}
-%
-%    As such, $\sigma(c^t_{neg_1} \cdot w^t) > \sigma(c^t_{neg_2} \cdot w^t)$ $(0.69 > 0.23)$.
-%    Since $c_{neg_1}$ is more erroneous than $c_{neg_2}$ (as established in last subparagraph), it gets a larger update.
+    \subsection*{c}
+    \begin{table}[htbp]
+        \centering
+        \caption{co-occurrence vectors $\pm 1$}
+        \label{tab:q1c}
+        \setlength{\tabcolsep}{3pt} % Default is 6pt; adjust to 2pt-4pt as needed
+        \begin{tabular}{@{} l l l l l l l l l l l l l l l l @{}}
+            \toprule
+            & the & small & quietly & eats & hungry & often & likes & friendly & usually & playful & sometimes & cat & dog & mouse & little \\
+            \midrule
+            cat & 0 & 2 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+            dog & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+            the & 0 & 3 & 0 & 0 & 1 & 0 & 2 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    Calculating $l_2$-norm of each vector we get:
+    \begin{align*}
+        \|w_1\| &= \sqrt{4 + 3 \cdot 1} = \sqrt{7}\\
+        \|w_2\| &= \sqrt{4 \cdot 1} = 2 \\
+        \|w_3\| &= \sqrt{9 + 4 + 4 \cdot 1} = \sqrt{17}
+    \end{align*}
 
-%    \subsection*{d}
-%    Computing a probability distribution over the entire vocabulary $V$ at every training step using softmax is expensive:
-%    \begin{align*}
-%        P(c_{pos} \mid w) = \frac{e^{c_{pos} \cdot w}}{\sum_{c' \in V} e^{c' \cdot w}}
-%    \end{align*}
-%    Processing each training example requires computing the inner product of $w$ with every word in $V$ and updating all $|V|$ context vectors.
-%    If embedding dimension is $d$, then the cost per step is $O(|V|\cdot d)$, which is very expensive since $|V|$ tends to be very large.
-%    \\
-%    \\
-%    If negative sampling is used instead, each step only computes dot products and updates embeddings for $k + 1$ context words (one positive and $k$ negative samples, where $k \ll |V|$), reducing the cost per step to $O(k \cdot d)$.
+    Calculating cosine similarities:
+    \begin{align*}
+        \cos(\theta_{1,2}) &= \frac{0}{\sqrt{7}\cdot2} = 0 \\
+        \cos(\theta_{1,3}) &= \frac{6+1}{\sqrt{7} \cdot \sqrt{17}} \approx 0.64 \\
+        \cos(\theta_{2,3}) &= \frac{1+1}{2 \cdot \sqrt{17}} \approx 0.24
+    \end{align*}
+    The pair (cat, the) has the highest cosine similarity because their co-occurrence vectors share more overlapping context words, particularly small and hungry.
+    In contrast, (cat, dog) have no overlapping context words within the $\pm1$ window, resulting in zero cosine similarity.
+    This change compared to the ±2 window demonstrates that reducing the context-window size can significantly affect word similarity, as it changes the contextual relationships captured by the co-occurrence vectors.
+
+    \section*{Question 2}
+    \subsection*{a}
+    The loss value is:
+    \begin{align*}
+        L(w, c_{pos}, c_{neg1}, c_{neg2}) &= -(\log\sigma(c_{pos}\cdot w) + \log\sigma(-c_{neg1}\cdot w) + \log\sigma(-c_{neg2}\cdot w)) \\
+            &= -(\log\frac{1}{1+e^{-1.5}} + \log\frac{1}{1+e^{0.8}} + \log\frac{1}{1+e^{-1.2}}) \\
+            &\approx 1.63
+    \end{align*}
+
+    \subsection*{b}
+    $c_{neg_1}\cdot w > c_{neg_2}\cdot w$, thus $c_{neg_1}$ is more similar to $w$ than $c_{neg_2}$.
+    The model's objective is to minimize similarity of negative words $c_{neg_i}$ to $w$, thus from model's perspective, $c_{neg_1}$ is more erroneous and thus \textbf{we expect contribution to error by $\mathbf{c_{neg_1}}$ to be larger}.
+    Confirming by explicit calculations:\\
+
+    Contribution to error by word $c_{neg_i}$ is $-\log \sigma(-c_{neg_i} \cdot w)$. Calculating for $c_{neg_1}$:
+    \begin{align*}
+        -\log \sigma(-c_{neg_1} \cdot w) = -\log \frac{1}{1 + e^{-(-0.8)}} \approx \boxed{1.17}
+    \end{align*}
+
+    Calculating for $c_{neg_2}$:
+    \begin{align*}
+        -\log \sigma(-c_{neg_2} \cdot w) = -\log \frac{1}{1 + e^{-1.2}} \approx 0.26
+    \end{align*}
+
+    \subsection*{c}
+    The GD algorithm in each step reduces the loss function by increasing similarity between the positive context word $c_{pos}$ and the target word $w$ and decreasing the similarity between each of the negative context words $c_{neg_i}$ and $w$. Therefore, in each step, the inner product $c_{pos} \cdot w$ increases, while $c_{neg_i} \cdot w$ decreases.\\
+
+    The magnitude of the update to the negative embedding $c^{t}_{neg_i}$ is directly proportional to the partial derivative of the loss $\frac{\partial L}{\partial c^t_{neg_i}} = \sigma(c^t_{neg_i} \cdot w^t)w^t$:
+    \begin{align*}
+        c^{t+1}_{neg_i} = c^{t}_{neg_i} - \eta (\sigma(c^{t}_{neg_i} \cdot w^{t}))w^{t}
+    \end{align*}
+
+    Calculating terms $\sigma(c^{t}_{neg_i} \cdot w^{t})$ for $i=1,2$ we get:
+    \begin{align*}
+        \sigma(c^{t}_{neg_1} \cdot w^{t}) = \frac{1}{1 + e^{-0.8}} \approx 0.69 \\
+        \sigma(c^{t}_{neg_2} \cdot w^{t}) = \frac{1}{1 + e^{1.2}} \approx 0.23
+    \end{align*}
+
+    As such, $\sigma(c^t_{neg_1} \cdot w^t) > \sigma(c^t_{neg_2} \cdot w^t)$ $(0.69 > 0.23)$.
+    Since $c_{neg_1}$ is more erroneous than $c_{neg_2}$ (as established in last subparagraph), it gets a larger update.
+
+    \subsection*{d}
+    Computing a probability distribution over the entire vocabulary $V$ at every training step using softmax is expensive:
+    \begin{align*}
+        P(c_{pos} \mid w) = \frac{e^{c_{pos} \cdot w}}{\sum_{c' \in V} e^{c' \cdot w}}
+    \end{align*}
+    Processing each training example requires computing the inner product of $w$ with every word in $V$ and updating all $|V|$ context vectors.
+    If embedding dimension is $d$, then the cost per step is $O(|V|\cdot d)$, which is very expensive since $|V|$ tends to be very large.
+    \\
+    \\
+    If negative sampling is used instead, each step only computes dot products and updates embeddings for $k + 1$ context words (one positive and $k$ negative samples, where $k \ll |V|$), reducing the cost per step to $O(k \cdot d)$.
+
+    \subsection*{e}
+    In SGNS, each word $i$ is associated with two distinct embedding vectors—a target vector $w_i$ and a context vector $c_i$—for several key reasons:
+    \begin{itemize}
+        \item \textbf{Asymmetric roles in a training pair:} A word appearing as the center/target word ($w$) plays a different predictive role than when it appears as a surrounding context word ($c$), and a word cannot meaningfully co-occur with itself as a distinct context sample in the same local window.
+        \item \textbf{Preventing trivial/degenerate solutions and enforcing stability:} If target and context embeddings were shared ($w_i = c_i$), the dot product $w_i \cdot w_i = \|w_i\|^2$ would always be non-negative and push identical words to have artificially high self-similarity, while positive and negative updates on the same vector for the same token could cause conflicting pulls and training instability.
+        \item \textbf{Greater expressive capacity:} Separate target and context spaces allow the model to capture richer directional/co-occurrence relationships between words during optimization, after which the two vectors are typically combined (e.g., summed or averaged) or $w$ is used downstream.
+    \end{itemize}
 
 
     \section*{Question 3}
@@ -290,87 +298,86 @@
         Advantage of GloVe:
         Because GloVe learns low-dimensional, dense vectors, it requires significantly less memory and computational power for downstream models, while simultaneously capturing richer semantic generalizations (such as synonyms and linear word analogies) that sparse, high-dimensional count vectors cannot easily represent.
 
+    \section*{Question 4}
+    \subsection*{a}
+    The main limitation of static (context-independent) word embeddings such as Word2Vec and GloVe is that they assign a single, fixed vector representation to each word type, regardless of the surrounding linguistic context in which the word appears.
+    As a result, static embeddings cannot capture:
+    \begin{itemize}
+        \item Polysemy and homonymy (different meanings of the same word in different contexts, such as the word "play" used as a noun in theater/sports versus a verb, or "bank" as a financial institution versus a river bank).
+        \item Context-dependent syntactic and semantic nuances, since a word's grammatical role and meaning can shift depending on the sentence around it.
+    \end{itemize}
+    Contextualized embeddings (such as CoVe and ELMo) address this limitation by computing a dynamic representation for each token as a function of its entire input sequence/context, allowing the representation to vary across different contexts.
 
-%    \section*{Question 4}
-%    \subsection*{a}
-%    The main limitation of static (context-independent) word embeddings such as Word2Vec and GloVe is that they assign a single, fixed vector representation to each word type, regardless of the surrounding linguistic context in which the word appears.
-%    As a result, static embeddings cannot capture:
-%    \begin{itemize}
-%        \item Polysemy and homonymy (different meanings of the same word in different contexts, such as the word "play" used as a noun in theater/sports versus a verb, or "bank" as a financial institution versus a river bank).
-%        \item Context-dependent syntactic and semantic nuances, since a word's grammatical role and meaning can shift depending on the sentence around it.
-%    \end{itemize}
-%    Contextualized embeddings (such as CoVe and ELMo) address this limitation by computing a dynamic representation for each token as a function of its entire input sequence/context, allowing the representation to vary across different contexts.
-%
-%    \subsection*{b}
-%    \subsubsection*{Core Idea of CoVe:}
-%    CoVe (Context Vectors) transfers knowledge from a supervised neural machine translation (NMT) system to downstream NLP tasks.
-%    The core idea is that translating a sentence into another language requires encoding deep syntactic and semantic understanding of words within their context.
-%    After pretraining an attentional sequence-to-sequence translation model, its encoder is extracted and frozen to generate contextualized word vectors for downstream models.
-%    \subsubsection*{Core Idea of ELMo:}
-%    ELMo (Embeddings from Language Models) learns deep contextualized word representations from an unsupervised bidirectional language model (biLM) trained on massive monolingual text corpora.
-%    Rather than using only the final output layer, ELMo computes a task-specific weighted linear combination of all internal layers of the deep network to capture both low-level syntax and high-level semantics.
-%
-%    \begin{table}[htbp]
-%        \centering
-%        \renewcommand{\arraystretch}{1.4}
-%        \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
-%        \toprule
-%         & \textbf{CoVe (McCann et al., 2017)} & \textbf{ELMo (Peters et al., 2018)} \\
-%        \midrule
-%        Pretraining Task \& Supervision &
-%        \textbf{Supervised Machine Translation (NMT):} Trained on parallel bilingual corpora (e.g., English-to-German WMT data) to translate source sentences into a target language. &
-%        \textbf{Unsupervised Language Modeling (biLM):} Trained on large unlabeled monolingual corpora (e.g., the 1B Word Benchmark) by jointly maximizing the log-likelihood of predicting the next token (forward) and previous token (backward). \\
-%        \midrule
-%        Network Architecture &
-%        The encoder of an attentional seq2seq model: a \textbf{2-layer bidirectional LSTM (BiLSTM)} (with 300 hidden units per direction, producing 600-d output vectors). &
-%        A \textbf{2-layer bidirectional LSTM (biLM)} (4096 units projected down to 512 dimensions) with a \textbf{residual connection} between the first and second LSTM layers, preceded by a character-level convolutional layer. \\
-%        \midrule
-%        Initial Word Representation &
-%        Relies on fixed, pre-trained \textbf{word-level static embeddings} (300-d GloVe vectors) as input. Consequently, it is constrained by a fixed vocabulary. &
-%        Purely \textbf{character-based input} (2048 character $n$-gram convolutional filters followed by two highway layers and a linear projection). This makes it vocabulary-free and capable of handling out-of-vocabulary (OOV) words. \\
-%        \midrule
-%        How Context Shapes the Representation &
-%        Passes the sequence of static GloVe vectors through the frozen 2-layer MT-BiLSTM and uses \textbf{only the top (second) layer's hidden states} as the context vectors, concatenating them with the original GloVe vectors (\texttt{[GloVe(w); CoVe(w)]}). &
-%        Computes hidden states across the entire sentence in both forward and backward directions, and forms the final representation as a \textbf{learned, task-specific softmax-normalized weighted sum of all layers} (token layer + both BiLSTM layers), scaled by a task parameter $\gamma$. \\
-%        \bottomrule
-%        \end{tabularx}
-%        \caption{Key Differences Between CoVe and ELMo}
-%        \label{tab:cove_vs_elmo}
-%    \end{table}
-%    \pagebreak
-%    \subsubsection*{Other differences}
-%    \begin{enumerate}
-%        \item Because ELMo uses unsupervised language modeling rather than supervised translation, it is not bottlenecked by the size of parallel bilingual corpora and can leverage much larger monolingual datasets.
-%        \item CoVe relies strictly on the top encoder layer, whereas ELMo exposes all internal layers—allowing downstream models to dynamically mix lower layers (which capture syntactic features like part-of-speech) and higher layers (which capture semantic features like word sense).
-%        \item ELMo's character-CNN input builds morphological awareness and handles unseen words naturally, whereas CoVe depends on pre-trained word-level GloVe lookup tables.
-%    \end{enumerate}
-%
-%    \subsection*{c}
-%    \subsubsection*{Reported Improvements}
-%    \textbf{CoVe:} Consistently improves validation and test performance across sentiment analysis (SST-2, SST-5, IMDb), question classification (TREC), textual entailment (SNLI), and question answering (SQuAD) compared to using static GloVe vectors (with or without character n-grams), achieving state-of-the-art results on SST and SNLI at the time.\\
-%    \textbf{ELMo:} Establishes new state-of-the-art results across six diverse NLP benchmarks—question answering (SQuAD), textual entailment (SNLI), semantic role labeling (SRL), coreference resolution, named entity recognition (NER), and sentiment analysis (SST-5)—yielding relative error reductions of 6\%–20\% over strong baselines and substantially improving sample efficiency (requiring far fewer training epochs to converge).\\
-%    \\
-%    However, the performance is not uniform and gains vary noticeably across tasks.
-%    For instance, in CoVe, adding context vectors yields a large F1 gain on SQuAD (+3.5\% over GloVe alone) and accuracy gain on SST-2 (+2.7\%), whereas gains on SNLI (+0.2\%) and IMDb (+0.6\%) are much smaller.
-%    Similarly, in ELMo, relative error reductions range from 6\% to 20\% depending on the benchmark.\\
-%    \\
-%    Possible reasons for the Differences
-%        \begin{itemize}
-%        \item \textbf{Task Nature \& Reliance on Context/Polysemy:} Tasks requiring deep syntactic parsing, disambiguating polysemous words, or resolving complex span/entity relationships (e.g., SQuAD, SRL, Coreference) benefit heavily from contextualized representations.
-%        \item Conversely, tasks where strong lexical keywords alone already provide reliable signals (e.g., long-document sentiment like IMDb) see smaller marginal gains.
-%        \item \textbf{Size and Quality of Pretraining Data:} CoVe's gains scale directly with the size and linguistic diversity of the parallel machine translation corpus (MT-Large significantly outperforms MT-Small), while ELMo’s massive monolingual training corpus (1B Word Benchmark) provides broader coverage and stronger transferability.
-%        \item \textbf{Downstream Dataset Size \& Architecture:} Tasks with smaller labeled training sets or architectures that explicitly attend to token-level representations (such as bi-attention layers in QA and NLI) leverage pretrained contextual features more effectively, particularly when combining multiple internal biLM layers rather than just the top layer.
-%    \end{itemize}
+    \subsection*{b}
+    \subsubsection*{Core Idea of CoVe:}
+    CoVe (Context Vectors) transfers knowledge from a supervised neural machine translation (NMT) system to downstream NLP tasks.
+    The core idea is that translating a sentence into another language requires encoding deep syntactic and semantic understanding of words within their context.
+    After pretraining an attentional sequence-to-sequence translation model, its encoder is extracted and frozen to generate contextualized word vectors for downstream models.
+    \subsubsection*{Core Idea of ELMo:}
+    ELMo (Embeddings from Language Models) learns deep contextualized word representations from an unsupervised bidirectional language model (biLM) trained on massive monolingual text corpora.
+    Rather than using only the final output layer, ELMo computes a task-specific weighted linear combination of all internal layers of the deep network to capture both low-level syntax and high-level semantics.
+
+    \begin{table}[htbp]
+        \centering
+        \renewcommand{\arraystretch}{1.4}
+        \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+        \toprule
+         & \textbf{CoVe (McCann et al., 2017)} & \textbf{ELMo (Peters et al., 2018)} \\
+        \midrule
+        Pretraining Task \& Supervision &
+        \textbf{Supervised Machine Translation (NMT):} Trained on parallel bilingual corpora (e.g., English-to-German WMT data) to translate source sentences into a target language. &
+        \textbf{Unsupervised Language Modeling (biLM):} Trained on large unlabeled monolingual corpora (e.g., the 1B Word Benchmark) by jointly maximizing the log-likelihood of predicting the next token (forward) and previous token (backward). \\
+        \midrule
+        Network Architecture &
+        The encoder of an attentional seq2seq model: a \textbf{2-layer bidirectional LSTM (BiLSTM)} (with 300 hidden units per direction, producing 600-d output vectors). &
+        A \textbf{2-layer bidirectional LSTM (biLM)} (4096 units projected down to 512 dimensions) with a \textbf{residual connection} between the first and second LSTM layers, preceded by a character-level convolutional layer. \\
+        \midrule
+        Initial Word Representation &
+        Relies on fixed, pre-trained \textbf{word-level static embeddings} (300-d GloVe vectors) as input. Consequently, it is constrained by a fixed vocabulary. &
+        Purely \textbf{character-based input} (2048 character $n$-gram convolutional filters followed by two highway layers and a linear projection). This makes it vocabulary-free and capable of handling out-of-vocabulary (OOV) words. \\
+        \midrule
+        How Context Shapes the Representation &
+        Passes the sequence of static GloVe vectors through the frozen 2-layer MT-BiLSTM and uses \textbf{only the top (second) layer's hidden states} as the context vectors, concatenating them with the original GloVe vectors (\texttt{[GloVe(w); CoVe(w)]}). &
+        Computes hidden states across the entire sentence in both forward and backward directions, and forms the final representation as a \textbf{learned, task-specific softmax-normalized weighted sum of all layers} (token layer + both BiLSTM layers), scaled by a task parameter $\gamma$. \\
+        \bottomrule
+        \end{tabularx}
+        \caption{Key Differences Between CoVe and ELMo}
+        \label{tab:cove_vs_elmo}
+    \end{table}
+    \pagebreak
+    \subsubsection*{Other differences}
+    \begin{enumerate}
+        \item Because ELMo uses unsupervised language modeling rather than supervised translation, it is not bottlenecked by the size of parallel bilingual corpora and can leverage much larger monolingual datasets.
+        \item CoVe relies strictly on the top encoder layer, whereas ELMo exposes all internal layers—allowing downstream models to dynamically mix lower layers (which capture syntactic features like part-of-speech) and higher layers (which capture semantic features like word sense).
+        \item ELMo's character-CNN input builds morphological awareness and handles unseen words naturally, whereas CoVe depends on pre-trained word-level GloVe lookup tables.
+    \end{enumerate}
+
+    \subsection*{c}
+    \subsubsection*{Reported Improvements}
+    \textbf{CoVe:} Consistently improves validation and test performance across sentiment analysis (SST-2, SST-5, IMDb), question classification (TREC), textual entailment (SNLI), and question answering (SQuAD) compared to using static GloVe vectors (with or without character n-grams), achieving state-of-the-art results on SST and SNLI at the time.\\
+    \textbf{ELMo:} Establishes new state-of-the-art results across six diverse NLP benchmarks—question answering (SQuAD), textual entailment (SNLI), semantic role labeling (SRL), coreference resolution, named entity recognition (NER), and sentiment analysis (SST-5)—yielding relative error reductions of 6\%–20\% over strong baselines and substantially improving sample efficiency (requiring far fewer training epochs to converge).\\
+    \\
+    However, the performance is not uniform and gains vary noticeably across tasks.
+    For instance, in CoVe, adding context vectors yields a large F1 gain on SQuAD (+3.5\% over GloVe alone) and accuracy gain on SST-2 (+2.7\%), whereas gains on SNLI (+0.2\%) and IMDb (+0.6\%) are much smaller.
+    Similarly, in ELMo, relative error reductions range from 6\% to 20\% depending on the benchmark.\\
+    \\
+    Possible reasons for the Differences
+        \begin{itemize}
+        \item \textbf{Task Nature \& Reliance on Context/Polysemy:} Tasks requiring deep syntactic parsing, disambiguating polysemous words, or resolving complex span/entity relationships (e.g., SQuAD, SRL, Coreference) benefit heavily from contextualized representations.
+        \item Conversely, tasks where strong lexical keywords alone already provide reliable signals (e.g., long-document sentiment like IMDb) see smaller marginal gains.
+        \item \textbf{Size and Quality of Pretraining Data:} CoVe's gains scale directly with the size and linguistic diversity of the parallel machine translation corpus (MT-Large significantly outperforms MT-Small), while ELMo’s massive monolingual training corpus (1B Word Benchmark) provides broader coverage and stronger transferability.
+        \item \textbf{Downstream Dataset Size \& Architecture:} Tasks with smaller labeled training sets or architectures that explicitly attend to token-level representations (such as bi-attention layers in QA and NLI) leverage pretrained contextual features more effectively, particularly when combining multiple internal biLM layers rather than just the top layer.
+    \end{itemize}
 
 
-%    \subsection*{e}
-%    The negative vectors are helping with pushing the target words away from non-related words (in addition to pulling them using the positive context vector)
+    \subsection*{e}
+    The negative vectors are helping with pushing the target words away from non-related words (in addition to pulling them using the positive context vector)
 
-%    \section*{AI Assistance Disclaimer}
-%    \begin{itemize}
-%    \item \textbf{Tool \& Model:} Google Gemini (Gemini Advanced / Gemini 2.5)
-%    \item \textbf{Scope of Use:} Applied across programming tasks and theoretical sections of this assignment.
-%    \item \textbf{Nature of Assistance:} Clarification and explanation of course concepts, Python API and library documentation lookups, and code correctness/sanity checks. No AI-generated code or text was directly copied or submitted as a whole solution; all submitted code and answers were independently implemented, reviewed, and fully understood.
-%    \item \textbf{Development History:} Complete work tracking and version history for this assignment are available at: \href{https://github.com/dgomon/nlp}{https://github.com/dgomon/nlp}
-%    \end{itemize}
+    \section*{AI Assistance Disclaimer}
+    \begin{itemize}
+    \item \textbf{Tool \& Model:} Google Gemini (Gemini Advanced / Gemini 2.5)
+    \item \textbf{Scope of Use:} Applied across programming tasks and theoretical sections of this assignment.
+    \item \textbf{Nature of Assistance:} Clarification and explanation of course concepts, Python API and library documentation lookups, and code correctness/sanity checks. No AI-generated code or text was directly copied or submitted as a whole solution; all submitted code and answers were independently implemented, reviewed, and fully understood.
+    \item \textbf{Development History:} Complete work tracking and version history for this assignment are available at: \href{https://github.com/dgomon/nlp}{https://github.com/dgomon/nlp}
+    \end{itemize}
 \end{document}
