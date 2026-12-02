@@ -147,11 +147,11 @@
     If negative sampling is used instead, each step only computes dot products and updates embeddings for $k + 1$ context words (one positive and $k$ negative samples, where $k \ll |V|$), reducing the cost per step to $O(k \cdot d)$.
 
     \subsection*{e}
-    In SGNS, each word $i$ is associated with two distinct embedding vectors—a target vector $w_i$ and a context vector $c_i$—for several key reasons:
+    Two distinct embedding vectors are needed for the following reasons:
     \begin{itemize}
-        \item \textbf{Asymmetric roles in a training pair:} A word appearing as the center/target word ($w$) plays a different predictive role than when it appears as a surrounding context word ($c$), and a word cannot meaningfully co-occur with itself as a distinct context sample in the same local window.
-        \item \textbf{Preventing trivial/degenerate solutions and enforcing stability:} If target and context embeddings were shared ($w_i = c_i$), the dot product $w_i \cdot w_i = \|w_i\|^2$ would always be non-negative and push identical words to have artificially high self-similarity, while positive and negative updates on the same vector for the same token could cause conflicting pulls and training instability.
-        \item \textbf{Greater expressive capacity:} Separate target and context spaces allow the model to capture richer directional/co-occurrence relationships between words during optimization, after which the two vectors are typically combined (e.g., summed or averaged) or $w$ is used downstream.
+        \item A word appearing as the center/target word ($w$) plays a different predictive role than when it appears as a surrounding context word ($c$), and a word cannot meaningfully co-occur with itself as a distinct context sample in the same local window.
+        \item If target and context embeddings were shared ($w_i = c_i$), the dot product $w_i \cdot w_i = \|w_i\|^2$ would always be non-negative and push identical words to have artificially high self-similarity, while positive and negative updates on the same vector for the same token could cause conflicting pulls and training instability.
+        \item Separate target and context spaces allow the model to capture richer directional/co-occurrence relationships between words during optimization, after which the two vectors are typically combined (e.g., summed or averaged) or $w$ is used downstream.
     \end{itemize}
 
 
