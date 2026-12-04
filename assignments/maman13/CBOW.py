@@ -2,7 +2,8 @@ from collections import Counter
 
 import torch
 from nltk.tokenize import word_tokenize
-from nltk.corpus import gutenberg
+from nltk.corpus import gutenberg, words, wordnet
+from pygments.lexers.asn1 import word_sequences
 
 UNK_TOKEN = "<UNK>"
 
@@ -35,13 +36,10 @@ class CBOWTrainer:
             # context (set) - > target word (str)
             # context: set, target word
 
-            current_set = set(tokens[i - self.window_size:i] + tokens[i + 1 : i + self.window_size + 1])
-            target_set = {word if word in vocab_set else UNK_TOKEN for word in current_set}
-
-            target_word = tokens[i] if tokens[i] in vocab_set else UNK_TOKEN
-
-            current_tuple = (target_set, target_word)
-            self.training_samples.append(current_tuple)
+            window_words = set(tokens[i - self.window_size:i] + tokens[i + 1 : i + self.window_size + 1])
+            context = {word if word in vocab_set else UNK_TOKEN for word in window_words}
+            target = tokens[i] if tokens[i] in vocab_set else UNK_TOKEN
+            self.training_samples.append((context, target))
 
 
 def main() -> None:
