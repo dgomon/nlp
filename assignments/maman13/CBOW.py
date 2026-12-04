@@ -19,7 +19,7 @@ class CBOWTrainer:
     def __init__(self, vocab_size=5000, window_size=2):
         self.vocab_size = vocab_size
         self.window_size = window_size
-        self.training_samples = []
+        self.training_samples: list[tuple[set[str], str]] = []
         pass
 
     def prepare_data(self, text):
@@ -27,27 +27,18 @@ class CBOWTrainer:
 
         tokens = word_tokenize(text.lower())
         counter = Counter(tokens)
-        vocab = counter.most_common(self.vocab_size - 1)    # -1 to leave room for UNK_TOKEN
-        vocab.append(UNK_TOKEN)
+        vocab_set = {token for token, _ in counter.most_common(self.vocab_size)}
 
         #create training samples
         self.training_samples = []
         for i in range(self.window_size, len(tokens) - self.window_size):
             # context (set) - > target word (str)
             # context: set, target word
+
             current_set = set(tokens[i - self.window_size:i] + tokens[i + 1 : i + self.window_size + 1])
-            target_set = set()
-            for word in current_set:
-                if vocab.count(word) > 0:
-                # if word in vocab:
-                    target_set.add(word)
-                else:
-                    target_set.add(UNK_TOKEN)
-            if vocab.count(tokens[i]) > 0:
-            # if tokens[i] in vocab:
-                target_word = tokens[i]
-            else:
-                target_word = UNK_TOKEN
+            target_set = {word if word in vocab_set else UNK_TOKEN for word in current_set}
+
+            target_word = tokens[i] if tokens[i] in vocab_set else UNK_TOKEN
 
             current_tuple = (target_set, target_word)
             self.training_samples.append(current_tuple)
