@@ -1,4 +1,5 @@
 from collections import Counter
+from itertools import chain
 
 import torch
 from nltk.tokenize import word_tokenize
@@ -24,8 +25,6 @@ class CBOWTrainer:
         pass
 
     def prepare_data(self, text):
-        #tokenize
-
         tokens = word_tokenize(text.lower())
         counter = Counter(tokens)
         vocab_set = {token for token, _ in counter.most_common(self.vocab_size)}
@@ -33,11 +32,8 @@ class CBOWTrainer:
         #create training samples
         self.training_samples = []
         for i in range(self.window_size, len(tokens) - self.window_size):
-            # context (set) - > target word (str)
-            # context: set, target word
-
-            window_words = set(tokens[i - self.window_size:i] + tokens[i + 1 : i + self.window_size + 1])
-            context = {word if word in vocab_set else UNK_TOKEN for word in window_words}
+            window_tokens = chain(tokens[i - self.window_size:i], tokens[i + 1 : i + self.window_size + 1])
+            context = {word if word in vocab_set else UNK_TOKEN for word in window_tokens}
             target = tokens[i] if tokens[i] in vocab_set else UNK_TOKEN
             self.training_samples.append((context, target))
 
