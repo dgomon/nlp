@@ -35,12 +35,18 @@ class CBOWTrainer:
         self.vocab_size = vocab_size
         self.window_size = window_size
         self.training_samples: list[tuple[set[str], str]] = []
+        self.word_to_idx = {}
         pass
 
     def prepare_data(self, text):
         tokens = word_tokenize(text.lower())
         counter = Counter(tokens)
-        vocab_set = {token for token, _ in counter.most_common(self.vocab_size)}
+
+        vocab_list = [token for token, _ in counter.most_common(self.vocab_size)]
+        for index, token in enumerate(vocab_list):
+            self.word_to_idx[index] = token
+
+        vocab_set = set(vocab_list)
 
         #create training samples
         self.training_samples = []
@@ -50,6 +56,7 @@ class CBOWTrainer:
             target = tokens[i] if tokens[i] in vocab_set else UNK_TOKEN
             self.training_samples.append((context, target))
 
+
     def fit(self, model: nn.Module, n_epochs: int = 10) -> list[float]:
         if torch.cuda.is_available():
             device = torch.device("cuda")
@@ -58,9 +65,8 @@ class CBOWTrainer:
         else:
             device = torch.device("cpu")
 
-        self.model = model.to(device)
         criterion = nn.CrossEntropyLoss()
-        optimizer = torch.optim.Adam(self.model.parameters(), lr=0.01)
+        optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 
         context_indices = torch.tensor(
             [[self.word_to_idx[w] for w in context] for context, _ in self.training_samples],
@@ -78,7 +84,7 @@ class CBOWTrainer:
         )
 
         epoch_losses: list[float] = []
-        self.model.train()
+        model.train()
 
         for _ in range(n_epochs):
             total_loss = 0.0
@@ -87,7 +93,7 @@ class CBOWTrainer:
                 batch_targets = batch_targets.to(device)
 
                 optimizer.zero_grad()
-                logits = self.model(batch_contexts)
+                logits = model(batch_contexts)
                 loss = criterion(logits, batch_targets)
                 loss.backward()
                 optimizer.step()
