@@ -101,21 +101,22 @@ class CBOWTrainer:
 
         self.loader = DataLoader(
             TensorDataset(self.context_indices, self.target_indices),
-            batch_size=10,
+            batch_size=512,
             shuffle=True,
         )
 
 
-    def fit(self, model: nn.Module, n_epochs: int = 1) -> list[float]:
+    def fit(self, model: nn.Module, n_epochs: int = 10) -> list[float]:
         criterion = nn.CrossEntropyLoss()
-        optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+        optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
 
         epoch_losses: list[float] = []
         model.to(self.device)
         self.model = model
         model.train()
 
-        for _ in range(n_epochs):
+        for epoch in range(n_epochs):
+            print("epoch: ", epoch)
             total_loss = 0.0
             for batch_contexts, batch_targets in self.loader:
                 batch_contexts = batch_contexts.to(self.device)
@@ -210,26 +211,28 @@ class CBOWTrainer:
 
 
 def main() -> None:
-    text = gutenberg.raw("carroll-alice.txt")
+    # text = gutenberg.raw("carroll-alice.txt")
 
-    # dataset = load_dataset(
-    # "Salesforce/wikitext",
-    # "wikitext-2-raw-v1",
-    # split="train"
-    # )
-    # text = "\n".join(dataset["text"])
+    dataset = load_dataset(
+    "Salesforce/wikitext",
+    "wikitext-2-raw-v1",
+    split="train"
+    )
+    text = "\n".join(dataset["text"])
 
     trainer = CBOWTrainer()
+    print("preparing data")
     trainer.prepare_data(text)
 
     # 7.
+    print("training model")
     model = CBOW(embedding_dim=100)
     loss_history = trainer.fit(model)
     plot_loss_history(loss_history)
 
     # 8.
-    word_list = ['she', 'said', 'alice']
-    # word_list = ['song','season','year','city','series','world','being','years','film','album']
+    # word_list = ['she', 'said', 'alice']
+    word_list = ['song','season','year','city','series','world','being','years','film','album']
     for word in word_list:
         similar_words = trainer.most_similar(word, k=5)
         print(f"{word}: {similar_words}")
