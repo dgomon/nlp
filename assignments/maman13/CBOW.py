@@ -48,7 +48,7 @@ def plot_loss_history(epoch_losses: list[float]) -> None:
     plt.legend()
     plt.tight_layout()
 
-    plt.show()
+    plt.show(block=False)
 
 
 class CBOWTrainer:
@@ -106,7 +106,7 @@ class CBOWTrainer:
         )
 
 
-    def fit(self, model: nn.Module, n_epochs: int = 10) -> list[float]:
+    def fit(self, model: nn.Module, n_epochs: int = 1) -> list[float]:
         criterion = nn.CrossEntropyLoss()
         optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 
@@ -222,13 +222,24 @@ def main() -> None:
     trainer = CBOWTrainer()
     trainer.prepare_data(text)
 
+    # 7.
     model = CBOW(embedding_dim=100)
     loss_history = trainer.fit(model)
-
     plot_loss_history(loss_history)
-    trainer.visualize_embeddings(n_words=200)
 
+    # 8.
+    word_list = ['she', 'said', 'alice']
+    # word_list = ['song','season','year','city','series','world','being','years','film','album']
+    for word in word_list:
+        similar_words = trainer.most_similar(word, k=5)
+        print(f"{word}: {similar_words}")
 
+    # 9.
+    trainer.visualize_embeddings(n_words=100)
+
+    # 10. todo: wording
+
+    # 11.
 
 
 if __name__ == "__main__":
