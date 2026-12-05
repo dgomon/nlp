@@ -112,6 +112,9 @@ class CBOWTrainer:
         return epoch_losses
 
 
+    # def most_similar(self, word, k=5):
+
+
 def main() -> None:
     text = gutenberg.raw("carroll-alice.txt")
     # text = "a b c d e f"
