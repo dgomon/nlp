@@ -35,16 +35,19 @@ class CBOWTrainer:
         self.vocab_size = vocab_size
         self.window_size = window_size
         self.training_samples: list[tuple[set[str], str]] = []
-        self.word_to_idx = {}
+        self.word_to_idx: dict[str, int] = {}
+        self.model: nn.Module | None = None
         pass
 
     def prepare_data(self, text):
         tokens = word_tokenize(text.lower())
         counter = Counter(tokens)
 
-        vocab_list = [token for token, _ in counter.most_common(self.vocab_size)]
+        vocab_list = [token for token, _ in counter.most_common(self.vocab_size - 1)]
+        vocab_list.append(UNK_TOKEN)
+
         for index, token in enumerate(vocab_list):
-            self.word_to_idx[index] = token
+            self.word_to_idx[token] = index
 
         vocab_set = set(vocab_list)
 
@@ -52,7 +55,8 @@ class CBOWTrainer:
         self.training_samples = []
         for i in range(self.window_size, len(tokens) - self.window_size):
             window_tokens = chain(tokens[i - self.window_size:i], tokens[i + 1 : i + self.window_size + 1])
-            context = {word if word in vocab_set else UNK_TOKEN for word in window_tokens}
+            # Using list rather than set for context to avoid ragged list if words duplicate in context
+            context = [word if word in vocab_set else UNK_TOKEN for word in window_tokens]
             target = tokens[i] if tokens[i] in vocab_set else UNK_TOKEN
             self.training_samples.append((context, target))
 
