@@ -8,6 +8,8 @@ from nltk.tokenize import word_tokenize
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 import torch.nn.functional as F
+from sklearn.manifold import TSNE
+import matplotlib.pyplot as plt
 
 UNK_TOKEN = "<UNK>"
 
@@ -83,7 +85,7 @@ class CBOWTrainer:
         )
 
 
-    def fit(self, model: nn.Module, n_epochs: int = 1) -> list[float]:
+    def fit(self, model: nn.Module, n_epochs: int = 5) -> list[float]:
         criterion = nn.CrossEntropyLoss()
         optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 
@@ -163,6 +165,29 @@ class CBOWTrainer:
         return [word for _, word in heap]
 
 
+    def visualize_embeddings(self, n_words: int = 200) -> None:
+        if self.model is None:
+            raise RuntimeError("Model must be trained before visualizing embeddings.")
+
+        items = list(self.word_to_idx.items())[:n_words]
+
+        indices = [idx for _, idx in items]
+        embeddings = self.model.embeddings.weight.detach().cpu().numpy()
+
+        perplexity = min(30, max(1, len(indices) - 1))
+        Y = TSNE(n_components=2, perplexity=perplexity, random_state=42).fit_transform(embeddings)
+
+        points = Y[indices, :]
+        plt.figure(figsize=(10, 8))
+        plt.scatter(points[:, 0], points[:, 1])
+
+        for i, (word, _) in enumerate(items):
+            plt.annotate(word, (points[i, 0], points[i, 1]), fontsize=8)
+
+        plt.tight_layout()
+        plt.show()
+
+
 def main() -> None:
     text = gutenberg.raw("carroll-alice.txt")
     # text = "a b c d e f"
@@ -172,10 +197,8 @@ def main() -> None:
 
     model = CBOW()
     trainer.fit(model)
+    trainer.visualize_embeddings()
 
-    result = trainer.most_similar("alice")
-
-    pass
 
 
 if __name__ == "__main__":
