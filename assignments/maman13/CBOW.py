@@ -1,3 +1,4 @@
+import heapq
 from collections import Counter
 from itertools import chain
 
@@ -82,7 +83,7 @@ class CBOWTrainer:
         )
 
 
-    def fit(self, model: nn.Module, n_epochs: int = 10) -> list[float]:
+    def fit(self, model: nn.Module, n_epochs: int = 1) -> list[float]:
         criterion = nn.CrossEntropyLoss()
         optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 
@@ -132,7 +133,34 @@ class CBOWTrainer:
 
         return float(score)
 
-    # def most_similar(self, word, k=5):
+
+    def most_similar(self, word: str, k: int = 5):
+        target = word.lower()
+        if target not in self.word_to_idx:
+            raise ValueError(f"Word '{word}' not in vocabulary.")
+
+        candidates = [
+            w for w in self.word_to_idx.keys()
+            if w != target and w != UNK_TOKEN
+        ]
+
+        if k <= 0:
+            return []
+
+        heap: list[tuple[float, str]] = []
+
+        # Seed the min-heap with the first k candidates
+        for candidate in candidates[:k]:
+            sim = self.similarity(target, candidate)
+            heapq.heappush(heap, (sim, candidate))
+
+        # Keep only the top k highest similarities
+        for candidate in candidates[k:]:
+            sim = self.similarity(target, candidate)
+            if sim > heap[0][0]:
+                heapq.heapreplace(heap, (sim, candidate))
+
+        return [word for _, word in heap]
 
 
 def main() -> None:
@@ -145,6 +173,7 @@ def main() -> None:
     model = CBOW()
     trainer.fit(model)
 
+    result = trainer.most_similar("alice")
 
     pass
 
