@@ -57,6 +57,9 @@ class CBOWTrainer:
         self.window_size = window_size
         self.training_samples: list[tuple[list[str], str]] = []
         self.word_to_idx: dict[str, int] = {}
+        self.context_indices: torch.Tensor | None = None
+        self.target_indices: torch.Tensor | None = None
+        self.loader: DataLoader | None = None
         self.model: nn.Module | None = None
         if torch.cuda.is_available():
             self.device = torch.device("cuda")
@@ -90,6 +93,7 @@ class CBOWTrainer:
             [[self.word_to_idx[w] for w in context] for context, _ in self.training_samples],
             dtype=torch.long,
         )
+
         self.target_indices = torch.tensor(
             [self.word_to_idx[target] for _, target in self.training_samples],
             dtype=torch.long,
