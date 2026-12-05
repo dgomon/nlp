@@ -34,7 +34,7 @@ class CBOWTrainer:
     def __init__(self, vocab_size=5000, window_size=2):
         self.vocab_size = vocab_size
         self.window_size = window_size
-        self.training_samples: list[tuple[set[str], str]] = []
+        self.training_samples: list[tuple[list[str], str]] = []
         self.word_to_idx: dict[str, int] = {}
         self.model: nn.Module | None = None
         pass
@@ -61,7 +61,7 @@ class CBOWTrainer:
             self.training_samples.append((context, target))
 
 
-    def fit(self, model: nn.Module, n_epochs: int = 10) -> list[float]:
+    def fit(self, model: nn.Module, n_epochs: int = 5) -> list[float]:
         if torch.cuda.is_available():
             device = torch.device("cuda")
         elif torch.backends.mps.is_available():
@@ -88,6 +88,8 @@ class CBOWTrainer:
         )
 
         epoch_losses: list[float] = []
+        model.to(device)
+        self.model = model
         model.train()
 
         for _ in range(n_epochs):
