@@ -1,6 +1,7 @@
 import heapq
 from collections import Counter
 from itertools import chain
+from datasets import load_dataset
 
 import torch
 from nltk.corpus import gutenberg
@@ -32,6 +33,22 @@ class CBOW(torch.nn.Module):
         hidden = embedded.mean(dim=1)              # (batch_size, embedding_dim)
         logits = self.linear(hidden)               # (batch_size, vocab_size)
         return logits
+
+
+def plot_loss_history(epoch_losses: list[float]) -> None:
+    epochs = range(1, len(epoch_losses) + 1)
+
+    plt.figure(figsize=(8, 5))
+    plt.plot(epochs, epoch_losses, marker="o", linewidth=2, label="Average Training Loss")
+    plt.title("CBOW Training Loss per Epoch")
+    plt.xlabel("Epoch")
+    plt.ylabel("Average Loss (Cross-Entropy)")
+    plt.xticks(list(epochs))
+    plt.grid(True, linestyle="--", alpha=0.5)
+    plt.legend()
+    plt.tight_layout()
+
+    plt.show()
 
 
 class CBOWTrainer:
@@ -85,7 +102,7 @@ class CBOWTrainer:
         )
 
 
-    def fit(self, model: nn.Module, n_epochs: int = 5) -> list[float]:
+    def fit(self, model: nn.Module, n_epochs: int = 10) -> list[float]:
         criterion = nn.CrossEntropyLoss()
         optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 
@@ -190,14 +207,23 @@ class CBOWTrainer:
 
 def main() -> None:
     text = gutenberg.raw("carroll-alice.txt")
-    # text = "a b c d e f"
+
+    # dataset = load_dataset(
+    # "Salesforce/wikitext",
+    # "wikitext-2-raw-v1",
+    # split="train"
+    # )
+    # text = "\n".join(dataset["text"])
 
     trainer = CBOWTrainer()
     trainer.prepare_data(text)
 
-    model = CBOW()
-    trainer.fit(model)
-    trainer.visualize_embeddings()
+    model = CBOW(embedding_dim=100)
+    loss_history = trainer.fit(model)
+
+    plot_loss_history(loss_history)
+    trainer.visualize_embeddings(n_words=200)
+
 
 
 
