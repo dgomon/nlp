@@ -1,7 +1,7 @@
 # ==============================================================================
 # Configuration Parameters
 # ==============================================================================
-NAME       := Maman13
+NAME       := CBOW
 ASSIGNMENT := maman13
 
 .PHONY: all latex notebook quarto merge clean

@@ -4,7 +4,6 @@ from itertools import chain
 from datasets import load_dataset
 
 import torch
-from nltk.corpus import gutenberg
 from nltk.tokenize import word_tokenize
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
@@ -33,22 +32,6 @@ class CBOW(torch.nn.Module):
         hidden = embedded.mean(dim=1)              # (batch_size, embedding_dim)
         logits = self.linear(hidden)               # (batch_size, vocab_size)
         return logits
-
-
-def plot_loss_history(epoch_losses: list[float]) -> None:
-    epochs = range(1, len(epoch_losses) + 1)
-
-    plt.figure(figsize=(8, 5))
-    plt.plot(epochs, epoch_losses, marker="o", linewidth=2, label="Average Training Loss")
-    plt.title("CBOW Training Loss per Epoch")
-    plt.xlabel("Epoch")
-    plt.ylabel("Average Loss (Cross-Entropy)")
-    plt.xticks(list(epochs))
-    plt.grid(True, linestyle="--", alpha=0.5)
-    plt.legend()
-    plt.tight_layout()
-
-    plt.show(block=False)
 
 
 class CBOWTrainer:
@@ -208,6 +191,22 @@ class CBOWTrainer:
 
         plt.tight_layout()
         plt.show()
+
+
+def plot_loss_history(epoch_losses: list[float]) -> None:
+    epochs = range(1, len(epoch_losses) + 1)
+
+    plt.figure(figsize=(8, 5))
+    plt.plot(epochs, epoch_losses, marker="o", linewidth=2, label="Average Training Loss")
+    plt.title("CBOW Training Loss per Epoch")
+    plt.xlabel("Epoch")
+    plt.ylabel("Average Loss (Cross-Entropy)")
+    plt.xticks(list(epochs))
+    plt.grid(True, linestyle="--", alpha=0.5)
+    plt.legend()
+    plt.tight_layout()
+
+    plt.show(block=False)
 
 
 def main() -> None:
