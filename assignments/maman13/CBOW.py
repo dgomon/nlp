@@ -91,7 +91,7 @@ class CBOWTrainer:
 
     def fit(self, model: nn.Module, n_epochs: int = 10) -> list[float]:
         criterion = nn.CrossEntropyLoss()
-        optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+        optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 
         epoch_losses: list[float] = []
         model.to(self.device)
@@ -167,7 +167,7 @@ class CBOWTrainer:
             if sim > heap[0][0]:
                 heapq.heapreplace(heap, (sim, candidate))
 
-        return [word for _, word in heap]
+        return [word for _, word in sorted(heap, reverse=True)]
 
 
     def visualize_embeddings(self, n_words: int = 200) -> None:
@@ -212,6 +212,7 @@ def plot_loss_history(epoch_losses: list[float]) -> None:
 def main() -> None:
     # text = gutenberg.raw("carroll-alice.txt")
 
+    # 7.
     dataset = load_dataset(
     "Salesforce/wikitext",
     "wikitext-2-raw-v1",
@@ -223,7 +224,6 @@ def main() -> None:
     print("preparing data")
     trainer.prepare_data(text)
 
-    # 7.
     print("training model")
     model = CBOW(embedding_dim=100)
     loss_history = trainer.fit(model)
