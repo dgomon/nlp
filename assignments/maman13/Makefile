@@ -14,10 +14,10 @@ latex:
 notebook:
 	jupyter nbconvert --to notebook --execute ./$(NAME).ipynb --inplace
 
-quarto: notebook
+quarto:
 	quarto render $(NAME).ipynb --metadata-file pdf-style.yml --to pdf
 
-merge: latex quarto notebook
+merge:
 	python3 -c "\
 	from pypdf import PdfWriter; \
 	merger = PdfWriter(); \
@@ -26,7 +26,7 @@ merge: latex quarto notebook
 	merger.write('merged.pdf'); \
 	merger.close()"
 
-zip: merge
+zip:
 	zip $(ASSIGNMENT).zip $(NAME).ipynb ./merged.pdf
 
 clean:
