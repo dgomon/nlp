@@ -74,6 +74,15 @@
         \item Multi-Document Question Answering: Low-temperature sampling or beam search: favors grounded, consistent answers that synthesize multiple documents and include accurate source references without drifting into unsupported claims.
     \end{itemize}
 
+    \subsection*{d}
+    \begin{itemize}
+        \item Text Summarization: Yes, a general pre-trained model can summarize standard texts like news articles without dedicated fine-tuning, though domain-specific fine-tuning is helpful for specialized domains (such as legal or medical) to capture domain terminology, structure, and key details accurately.
+        \item Natural Language Inference: Yes, a pre-trained model can classify entailment, contradiction, or neutral relationships without dedicated fine-tuning (for example via prompting), though dedicated fine-tuning generally improves consistency and calibration on edge cases.
+        \item Grammatical Error Correction: Yes, capable pre-trained models can correct grammar and spelling errors without dedicated fine-tuning via instructions, though fine-tuning helps ensure clean edits that preserve the original meaning without unnecessary rephrasing.
+        \item Image Captioning: Yes for general images when using a pre-trained vision-language model without task-specific fine-tuning, whereas specialized domains like radiology typically require domain-specific fine-tuning or adaptation to handle specialized visual findings and clinical terminology.
+        \item Multi-Document Question Answering: Yes if the model's context window can hold the relevant documents and perform in-context reasoning without fine-tuning, though synthesizing information across multiple sources and reliably citing the exact sources can be limited without fine-tuning or supporting retrieval/attribution mechanisms.
+    \end{itemize}
+
 
 
     \section*{AI Assistance Disclaimer}
