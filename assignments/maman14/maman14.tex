@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage[margin=0.75in]{geometry}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsopn}
+\usepackage{amstext}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{bm}
+\usepackage[utf8]{inputenc}
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+\numberwithin{equation}{section}
+
+
+\title{Natural Language Processing \\ \large Maman 14}
+\author{Dmitri Gomon}
+\date{December 2026}
+\renewcommand{\theequation}{\arabic{equation}}
+
+\begin{document}
+    \maketitle
+
+    \section*{Question 1}
+    \subsection*{a}
+    \begin{enumerate}
+        \item Text Summarization: This model takes as input a series of tokens and generates an output series of tokens in the same language. Thus both decoder and encoder-decoder models can be used for the task. However, since the summary is expected to be much shorter than the input, then the encoder-decoder model is a more natural choice.
+        \item Natural Language Inference: Encoder is the natural architecture because the model acts as a classifier mapping the input text into one of three class labels (entailment, contradiction, or neutral)
+        \item Grammatical Error Correction: Both encoder-decoder and decoder architectures are suitable because the task transforms an input token sequence into a revised output token sequence. Encoder-decoder is a natural choice for sequence-to-sequence rewriting where the output sequence may differ in length or structure from the input, while a decoder can also iteratively generate the corrected tokens.
+        \item Image Captioning: Encoder-decoder is suitable because the task maps from a visual representation to a sequence of text tokens. Encoder-decoder is a natural fit because it maps between different kinds of representations/tokens—from visual input to a generated sequence of words.
+        \item Multi-Document Question Answering: Both decoder and encoder-decoder architectures are suitable because the task requires generating a sequence of words as an answer across multiple documents rather than merely outputting a class label. Either a decoder (iteratively generating the answer tokens from the combined input sequence) or an encoder-decoder (mapping the input sequence to an output answer sequence) can be used.
+    \end{enumerate}
+
+
+
+
+
+
+
+
+    \section*{AI Assistance Disclaimer}
+    \begin{itemize}
+    \item \textbf{Tool \& Model:} Google Gemini (Gemini Advanced / Gemini 2.5)
+    \item \textbf{Scope of Use:} Applied across programming tasks and theoretical sections of this assignment.
+    \item \textbf{Nature of Assistance:} Clarification and explanation of course concepts, Python API and library documentation lookups, and code correctness/sanity checks. No AI-generated code or text was directly copied or submitted as a whole solution; all submitted code and answers were independently implemented, reviewed, and fully understood.
+    \item \textbf{Development History:} Complete work tracking and version history for this assignment are available at: \href{https://github.com/dgomon/nlp}{https://github.com/dgomon/nlp}
+    \end{itemize}
+\end{document}
