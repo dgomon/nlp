@@ -35,9 +35,36 @@
         \item Multi-Document Question Answering: Both decoder and encoder-decoder architectures are suitable because the task requires generating a sequence of words as an answer across multiple documents rather than merely outputting a class label. Either a decoder (iteratively generating the answer tokens from the combined input sequence) or an encoder-decoder (mapping the input sequence to an output answer sequence) can be used.
     \end{enumerate}
 
-
-
-
+    \subsection*{b}
+    \begin{enumerate}
+        \item Text Summarization:
+        \begin{itemize}
+            \item Input: A sequence of tokens representing the source article/text
+            \item Output: A shorter sequence of tokens forming a concise factual summary of the main points.
+        \end{itemize}
+        \item Natural Language Inference
+        \begin{itemize}
+            \item Input: Two text sequences formatted into a single token sequence (e.g., separated by special delimiter)
+            \item Output: A probability distribution over three classes (entailment, contradiction, neutral), consisting of three values in [0, 1] summing to 1 (or the predicted class label corresponding to the highest probability).
+        \end{itemize}
+        \item Grammatical Error Correction:
+        \begin{itemize}
+            \item Input: A sequence of tokens representing a sentence/text that may contain grammatical or spelling errors.
+            \item Output: A revised sequence of tokens representing a grammatically corrected version while preserving the original meaning.
+        \end{itemize}
+        \item Image Captioning:
+        \begin{itemize}
+            \item Input: An image represented as a pixel array/tensor (e.g., height $\times$ width $\times$ channels).
+            \item Output: A sequence of tokens forming a short descriptive sentence about the image content.
+            \item Stages \& Architectures: Involves (1) a vision encoder that extracts visual representations/patch embeddings from the pixel matrix, and (2) a language decoder (autoregressive decoder or encoder-decoder conditioned via cross-attention or projection/prefix tokens) that generates the caption token by token.
+        \end{itemize}
+        \item Multi-Document Question Answering:
+        \begin{itemize}
+            \item Input: A question token sequence together with a collection of multiple documents (formatted as concatenated/labeled passages or retrieved chunks).
+            \item Output: A sequence of tokens providing a reasoned answer synthesized from the sources, including references/attributions to the supporting.
+            \item Stages \& Architectures: Because multiple documents can be long or noisy, may use multi-stage pipeline: (1) retrieval / chunking / filtering (e.g., an embedding retriever or cross-encoder/reranker to select relevant passages from the document set) using a bi-encoder/retriever or encoder architecture, followed by (2) answer generation \& attribution using a reader/generator model (encoder-decoder or decoder-only) over the selected context.
+        \end{itemize}
+    \end{enumerate}
 
 
 
