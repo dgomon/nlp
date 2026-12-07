@@ -88,39 +88,39 @@
     \subsection*{a}
     First let us calculate cross entropy losses for steps [1..4] using the following formula for step $t$:
     \begin{align*}
-        L_{CE}(\hat{\bm{y}_t}, \bm{y}_t) = -\log \hat{\bm{y}_t}[w_{t+1}]
+        L_{CE}(\hat{\bm{y}_t}, \bm{y}_t) = -\ln \hat{\bm{y}_t}[w_{t+1}]
     \end{align*}
     \begin{enumerate}
         \item $t=1$: F $=$ "", such that $\hat{\bm{y}}_1 = P(\cdot \mid \text{BOS}) = [0.5, 0.2, 0.2, 0.1]$.
         The entry from $\hat{\bm{y}}_1$ corresponding to the first token in training sequence, A, has the value $0.5$.
         Therefore:
         \begin{align*}
-            L_{CE}(\hat{\bm{y}_1}, \bm{y}_1) = -\log \hat{\bm{y}_1}[w_{2}] = -\log 0.5 \approx -0.69
+            L_{CE}(\hat{\bm{y}_1}, \bm{y}_1) = -\ln \hat{\bm{y}_1}[w_{2}] = -\ln 0.5 \approx 0.69
         \end{align*}
         \item $t=2$: F $=$ "A", such that $\hat{\bm{y}}_2 = P(\cdot \mid \text{A}) = [0.1, 0.6, 0.2, 0.1]$.
         The entry from $\hat{\bm{y}}_2$ corresponding to the second token in training sequence, B, has the value $0.6$.
         Therefore:
         \begin{align*}
-            L_{CE}(\hat{\bm{y}_2}, \bm{y}_2) = -\log \hat{\bm{y}_2}[w_{3}] = -\log 0.6 \approx -0.51
+            L_{CE}(\hat{\bm{y}_2}, \bm{y}_2) = -\ln \hat{\bm{y}_2}[w_{3}] = -\ln 0.6 \approx 0.51
         \end{align*}
         \item $t=3$: F $=$ "AB", such that $\hat{\bm{y}}_3 = P(\cdot \mid \text{AB}) = [0.2, 0.4, 0.1, 0.3]$.
         The entry from $\hat{\bm{y}}_3$ corresponding to the third token in training sequence, B, has the value $0.4$.
         Therefore:
         \begin{align*}
-            L_{CE}(\hat{\bm{y}_3}, \bm{y}_3) = -\log \hat{\bm{y}_3}[w_{4}] = -\log 0.4 \approx -0.92
+            L_{CE}(\hat{\bm{y}_3}, \bm{y}_3) = -\ln \hat{\bm{y}_3}[w_{4}] = -\ln 0.4 \approx 0.92
         \end{align*}
         \item $t=4$: F $=$ "ABB", such that $\hat{\bm{y}}_4 = P(\cdot \mid \text{ABB}) = [0.1, 0.2, 0.2, 0.5]$.
         The entry from $\hat{\bm{y}}_4$ corresponding to the fourth token in training sequence, D, has the value $0.5$.
         Therefore:
         \begin{align*}
-            L_{CE}(\hat{\bm{y}_4}, \bm{y}_4) = -\log \hat{\bm{y}_3}[w_{4}] = -\log 0.5 \approx -0.69
+            L_{CE}(\hat{\bm{y}_4}, \bm{y}_4) = \ln \hat{\bm{y}_3}[w_{4}] = -\ln 0.5 \approx 0.69
         \end{align*}
     \end{enumerate}
     Calculating the average cross-entropy loss:
     \begin{align*}
-        L_{CE}(\text{batch of length } T) &= \frac{1}{T}\sum_{t=1}^{T}-\log\hat{\bm{y}}_{t}[w_{t+1}] \\
-            &= -\frac{1}{4}(0.69 + 0.51 + 0.92 + 0.69) \\
-            &= \boxed{2.81}
+        L_{CE}(\text{batch of length } T) &= \frac{1}{T}\sum_{t=1}^{T}-\ln\hat{\bm{y}}_{t}[w_{t+1}] \\
+            &\approx \frac{1}{4}(0.69 + 0.51 + 0.92 + 0.69) \\
+            &\approx \boxed{0.7}
     \end{align*}
 
 
