@@ -66,6 +66,13 @@
         \end{itemize}
     \end{enumerate}
 
+    \subsection*{c}
+    \begin{itemize}
+        \item Text Summarization: Beam search or low-temperature sampling. Keeps the summary focused on the central facts of the article and fluent while reducing repetitive loops or ungrounded phrasing compared to high-temperature sampling.
+        \item Grammatical Error Correction: Greedy decoding or very low-temperature sampling. Keeps edits close to the original sentence and preserves its meaning, while allowing minimal variation when more than one grammatical fix is valid.
+        \item Image Captioning: Beam search or low-temperature sampling. produces a concise, accurate description of visible image content and avoids rambling or unsupported details while allowing minor phrasing variation.
+        \item Multi-Document Question Answering: Low-temperature sampling or beam search: favors grounded, consistent answers that synthesize multiple documents and include accurate source references without drifting into unsupported claims.
+    \end{itemize}
 
 
 
