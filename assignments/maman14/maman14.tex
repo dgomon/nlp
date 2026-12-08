@@ -216,9 +216,12 @@
 %    At step $1$, beam search keeps $\{A, B\}$ and drops $C$ because $P(C) = 0.2$ is not in the top $2$. At step $2$, the highest-scoring continuation from $\{A, B\}$ is $BX$ with probability $P(B, X) = 0.4 \cdot 0.4 = 0.16$. However, the globally optimal sequence is $CX$, with probability $P(C, X) = 0.2 \cdot 1.0 = 0.20$.
 
     \subsection*{c}
-    In every step $t \in [1..T]$ we will build a heap $h_t$ that will store $k$ sequences with the highest probabilities, using sequences from heap $h_{t-1}$ as an input.
 
-    For each sequence $s$ in $h_{t-1}$ and for each token $v \in V$ we calculate probability $P(v, s) = P(v \mid s)\cdot P(s)$ and compare this probability with the lowest at the heap. If the current heap $h_t$ has reached its capacity $k$ and $P(v, s)$ is higher than the topmost (lowest) probability at the heap, we replace the lowest probability from the heap with $P(v, s)$.
+    (For brevity, I omit discussion of complexity during initialization steps)
+
+    In every step $t \in [1..T]$ we will build a min-heap $h_t$ that will store $k$ sequences with the highest probabilities, using sequences from heap $h_{t-1}$ as an input.
+
+    For each sequence $s$ in $h_{t-1}$ and for each token $v \in V$ we calculate probability $P(s, v) = P(v \mid s)\cdot P(s)$ and compare this probability with the lowest at the heap. If the current heap $h_t$ has reached its capacity $k$ and $P(s, v)$ is higher than the topmost (lowest) probability at the heap, we replace the lowest probability from the heap with $P(s, v)$.
     We top size of heap to $k$, thus complexity of inserting to $h_t$ is $O(\log k)$. \\
     We calculate probability of next word from $V$ for each sequence from $h_{t-1}$, such that complexity of step $t$ is $O(|V|k \log k )$.
     We rebuild the heap $T$ times, raising the runtime complexity to $O(T|V| k \log k)$.
