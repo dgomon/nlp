@@ -136,6 +136,23 @@
         \text{Perplexity} = e^{0.7} \approx 2.01
     \end{align*}
 
+    \subsection*{b}
+    For minimum perplexity, we will require to maximize probabilities used in denominators of perplexity calculation, essentially making derivation of each token deterministic:
+    \begin{itemize}
+        \item $P(A \mid BOS) = 1$
+        \item $P(B \mid A) = 1$
+        \item $P(B \mid AB) = 1$
+        \item $P(D \mid ABB) = 1$
+    \end{itemize}
+    such that
+    \begin{align*}
+        \text{Perplexity}_{min} = 1
+    \end{align*}
+    For maximum perplexity, we will require at least one of the probabilities to go to $0$, such that the overall expression goes to infinity. For example, if $P(A \mid BOS \rightarrow 0)$:
+    \begin{align*}
+        \lim_{P(A \mid BOS) \rightarrow 0}\sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } = \infty
+    \end{align*}
+
     \section*{AI Assistance Disclaimer}
     \begin{itemize}
     \item \textbf{Tool \& Model:} Google Gemini (Gemini Advanced / Gemini 2.5)
