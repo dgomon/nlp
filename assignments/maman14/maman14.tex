@@ -153,6 +153,15 @@
     \begin{align*}
         \lim_{P(A \mid BOS) \rightarrow 0^{+}}\sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } = \infty
     \end{align*}
+    such that
+    \begin{align*}
+        \text{Perplexity}_{\max} = \infty
+    \end{align*}
+
+    \subsection*{c}
+    No, we cannot deduce that from perplexity alone.
+    Even on the same test set, lower perplexity only shows that model $M$ assigns higher probability to the tokens in that specific evaluation set; it does not guarantee better generalization to other domains or test sets, nor does it necessarily mean $M$ outperforms $N$ on downstream tasks or real-world usage without considering task metrics and statistical significance.
+
 
     \section*{AI Assistance Disclaimer}
     \begin{itemize}
