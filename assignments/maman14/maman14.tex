@@ -165,18 +165,24 @@
 
     \section*{Question 3}
     \subsection*{a}
-    In the fist step, we choose $x_1 = \argmax_{x}P(x \mid x_{<1}) = \argmax_{x}P(x \mid BOS) = \argmax_{x}P(0.5, 0.3, 0.3) = A$.
-
-    In the second step, we choose $x_2 = \argmax_{x}P(x \mid A) =  \argmax_{x}P(0.5, 0.3, 0.3) = X$.
-
-    such that the chose sequence is $AX$.
-
-    Calculating probability:
+    In the first step, we choose:
     \begin{align*}
-        P(AX) = P(A) \cdot P(X | A) = 0.5 \cdot 0.5 = 0.25
+        x_1 = \arg\max_{x \in \{A, B, C\}} P(x) = A,
     \end{align*}
-    Greedy decoding strategy doesn't guarantee finding sequence with overall maximum probability because at step $i$ it selects token with highest probability at that step only, however the tokens following the selected may diludge the probability of that specific token.
+    since $P(A) = 0.5$, $P(B) = 0.3$, and $P(C) = 0.2$.
 
+    In the second step, conditioned on $x_1 = A$, we choose:
+    \begin{align*}
+        x_2 = \arg\max_{x \in \{X, Y, Z\}} P(x \mid A) = X,
+    \end{align*}
+    since $P(X \mid A) = 0.5$, $P(Y \mid A) = 0.3$, and $P(Z \mid A) = 0.2$. Thus, the selected sequence is $AX$.
+
+    Computing the sequence probability:
+    \begin{align*}
+        P(A, X) = P(A) \cdot P(X \mid A) = 0.5 \cdot 0.5 = 0.25.
+    \end{align*}
+
+    Greedy decoding does not guarantee finding the sequence with the highest overall probability because it makes locally optimal choices at each time step without accounting for future conditional probabilities. A high probability at an early step can lock in a prefix whose continuations have relatively low conditional probability, whereas a lower-probability initial token can be followed by a high-probability continuation that yields a higher joint probability overall.
 
     \section*{AI Assistance Disclaimer}
     \begin{itemize}
