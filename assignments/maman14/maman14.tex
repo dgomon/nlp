@@ -218,11 +218,13 @@
     \subsection*{c}
     In every step $t \in [1..T]$ we will build a heap $h_t$ that will store $k$ paths with the lowest costs, using paths from heap $h_{t-1}$ as an input.
 
-    For each sequence $s$ in $h_{t-1}$ and for each token $v \in V$ we calculate probability $P(s \mid v)$ and compare this probability with the highest at the heap. If the size of the current heap $h_t$  $>k$ and the probability $P(s \mid v)$ is lower than the topmost probability at the heap, we replace the highest probability from the heap with $(s \mid v)$. We top size of heap to $k$, thus complexity of inserting to $h_t$ is $O(\log k)$. \\
+    For each sequence $s$ in $h_{t-1}$ and for each token $v \in V$ we calculate probability $P(v \mid s)$ and compare this probability with the lowest at the heap. If the size of the current heap $h_t$  $>k$ and the probability $P(v \mid s)$ is higher than the topmost (lowest) probability at the heap, we replace the lowest probability from the heap with $P(v \mid s)$. We top size of heap to $k$, thus complexity of inserting to $h_t$ is $O(\log k)$. \\
     We calculate probability of next word from $V$ for each sequence from $h_{t-1}$, such that complexity of step $t$ is $O(|V|k \log k )$.
-    We rebuild the heap $T$ times, raising the runtime complexity to $O(T|V| k \log k)$. Since at each step the algorithm keeps a heap of size $k$, the memory complexity is $O(k)$.
+    We rebuild the heap $T$ times, raising the runtime complexity to $O(T|V| k \log k)$.
+    Since at each step the algorithm keeps a heap of size $k$, the memory complexity is $O(k)$.
 
-    When using greedy decoding, in step $t$ the algorithm calculates probabilities $P(v \mid w_{<t})$ for every $v \in V$, such that the algorithm runtime complexity is $O(TV)$. Greedy decoding does not keep additional memory structures, such that the memory complexity is $O(1)$.
+    When using greedy decoding, in step $t$ the algorithm calculates probabilities $P(v \mid w_{<t})$ for every $v \in V$, such that the algorithm runtime complexity is $O(TV)$.
+    Greedy decoding does not keep additional memory structures, such that the memory complexity is $O(1)$.
 
 
 
