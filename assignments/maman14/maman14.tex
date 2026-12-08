@@ -167,13 +167,13 @@
     \subsection*{a}
     In the first step, we choose:
     \begin{align*}
-        x_1 = \arg\max_{x \in \{A, B, C\}} P(x) = A,
+        x_1 = \argmax_{x \in \{A, B, C\}} P(x) = A,
     \end{align*}
     since $P(A) = 0.5$, $P(B) = 0.3$, and $P(C) = 0.2$.
 
     In the second step, conditioned on $x_1 = A$, we choose:
     \begin{align*}
-        x_2 = \arg\max_{x \in \{X, Y, Z\}} P(x \mid A) = X,
+        x_2 = \argmax_{x \in \{X, Y, Z\}} P(x \mid A) = X,
     \end{align*}
     since $P(X \mid A) = 0.5$, $P(Y \mid A) = 0.3$, and $P(Z \mid A) = 0.2$. Thus, the selected sequence is $AX$.
 
@@ -183,6 +183,36 @@
     \end{align*}
 
     Greedy decoding does not guarantee finding the sequence with the highest overall probability because it makes locally optimal choices at each time step without accounting for future conditional probabilities. A high probability at an early step can lock in a prefix whose continuations have relatively low conditional probability, whereas a lower-probability initial token can be followed by a high-probability continuation that yields a higher joint probability overall.
+
+    \subsection*{b}
+    In the first step we initialize the beam $b_1$ with $k=2$ tokens having the highest initial probability: $A$, $B$:
+    \begin{align*}
+        P(A) = 0.5\\
+        P(B) = 0.3
+    \end{align*}
+
+    In the second step, conditioned on $b_1 = \{A, B\}$, we choose:
+    \begin{align*}
+        b_2 &= {\argmax_{x \in \{X, Y, Z\}} P(x \mid b_1)} = {AX, BX} \\
+        P(AB) &= 0.5\cdot 0.5 = 0.25\\
+        P(BB) &= 0.3\cdot 0.9 = 0.27
+    \end{align*}
+    The final beam $b_2$ contains sequences $AB, P(AB) = 0.25$, $BB, P(BB) = 0.27$, such that the final chose sequences with the overall highest probability is $BB$. \\
+
+    If $k$ is too narrow, then the beam search may not find the optimal sequence. For example, given $k=2$ and the following probabilities:
+    \begin{align*}
+        P(A) = 0.4, P(B) = 0.4, P(C) = 0.2 \\
+        \begin{array}{c|c|c|c}
+            & X & Y & Z \\
+            \hline
+            A & 0.33 & 0.33 & 0.34 \\
+            \hline
+            B & 0.4 & 0.3 & 0.3 \\
+            \hline
+            C & 1 & 0 & 0
+        \end{array}
+    \end{align*}
+    The optimal sequence is $CX, p(CX) = 0.2$, however the beam search will choose $BX, P(BX) = 0.16$.
 
     \section*{AI Assistance Disclaimer}
     \begin{itemize}
