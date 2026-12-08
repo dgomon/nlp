@@ -84,83 +84,98 @@
 %    \end{itemize}
 
 
-    \section*{Question 2}
+%    \section*{Question 2}
+%    \subsection*{a}
+%    First let us calculate cross entropy losses for steps [1..4] using the following formula for step $t$:
+%    \begin{align*}
+%        L_{CE}(\hat{\bm{y}_t}, \bm{y}_t) = -\ln \hat{\bm{y}_t}[w_{t+1}]
+%    \end{align*}
+%    \begin{enumerate}
+%        \item $t=1$: F $=$ "", such that $\hat{\bm{y}}_1 = P(\cdot \mid \text{BOS}) = [0.5, 0.2, 0.2, 0.1]$.
+%        The entry from $\hat{\bm{y}}_1$ corresponding to the first token in training sequence, A, has the value $0.5$.
+%        Therefore:
+%        \begin{align*}
+%            L_{CE}(\hat{\bm{y}_1}, \bm{y}_1) = -\ln \hat{\bm{y}_1}[w_{2}] = -\ln 0.5 \approx 0.69
+%        \end{align*}
+%        \item $t=2$: F $=$ "A", such that $\hat{\bm{y}}_2 = P(\cdot \mid \text{A}) = [0.1, 0.6, 0.2, 0.1]$.
+%        The entry from $\hat{\bm{y}}_2$ corresponding to the second token in training sequence, B, has the value $0.6$.
+%        Therefore:
+%        \begin{align*}
+%            L_{CE}(\hat{\bm{y}_2}, \bm{y}_2) = -\ln \hat{\bm{y}_2}[w_{3}] = -\ln 0.6 \approx 0.51
+%        \end{align*}
+%        \item $t=3$: F $=$ "AB", such that $\hat{\bm{y}}_3 = P(\cdot \mid \text{AB}) = [0.2, 0.4, 0.1, 0.3]$.
+%        The entry from $\hat{\bm{y}}_3$ corresponding to the third token in training sequence, B, has the value $0.4$.
+%        Therefore:
+%        \begin{align*}
+%            L_{CE}(\hat{\bm{y}_3}, \bm{y}_3) = -\ln \hat{\bm{y}_3}[w_{4}] = -\ln 0.4 \approx 0.92
+%        \end{align*}
+%        \item $t=4$: F $=$ "ABB", such that $\hat{\bm{y}}_4 = P(\cdot \mid \text{ABB}) = [0.1, 0.2, 0.2, 0.5]$.
+%        The entry from $\hat{\bm{y}}_4$ corresponding to the fourth token in training sequence, D, has the value $0.5$.
+%        Therefore:
+%        \begin{align*}
+%            L_{CE}(\hat{\bm{y}_4}, \bm{y}_4) = \ln \hat{\bm{y}_4}[w_{5}] = -\ln 0.5 \approx 0.69
+%        \end{align*}
+%    \end{enumerate}
+%    Calculating the average cross-entropy loss:
+%    \begin{align*}
+%        L_{CE}(\text{batch of length } T) &= \frac{1}{T}\sum_{t=1}^{T}-\ln\hat{\bm{y}}_{t}[w_{t+1}] \\
+%            &\approx \frac{1}{4}(0.69 + 0.51 + 0.92 + 0.69) \\
+%            &\approx \boxed{0.7}
+%    \end{align*}
+%
+%    Calculating perplexity:
+%    \begin{align*}
+%        \text{Perplexity}_{\theta}(w_{1:T}) &= \sqrt[T]{\prod_{i=1}^{T}\frac{1}{P_{\theta}(w_i \mid w_{< i})}} \\
+%            &= \sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } \\
+%            &= \sqrt[4]{\frac{1}{ 0.5} \cdot \frac{1}{0.6} \cdot \frac{1}{0.4} \cdot \frac{1}{ 0.5} }
+%            \approx \boxed{2.02}
+%    \end{align*}
+%
+%    Verifying correctness using the formula Perplexity $=e^{L_{CE}}$:
+%    \begin{align*}
+%        \text{Perplexity} = e^{0.7} \approx 2.01
+%    \end{align*}
+%
+%    \subsection*{b}
+%    For minimum perplexity, we need to maximize probabilities used in denominators of perplexity calculation, essentially making derivation of each token deterministic:
+%    \begin{itemize}
+%        \item $P(A \mid BOS) = 1$
+%        \item $P(B \mid A) = 1$
+%        \item $P(B \mid AB) = 1$
+%        \item $P(D \mid ABB) = 1$
+%    \end{itemize}
+%    such that
+%    \begin{align*}
+%        \text{Perplexity}_{\min} = 1
+%    \end{align*}
+%    For maximum perplexity, we will require at least one of the probabilities to approach $0$, such that the overall expression goes to infinity.
+%    For example, if $P(A \mid BOS) \rightarrow 0$:
+%    \begin{align*}
+%        \lim_{P(A \mid BOS) \rightarrow 0^{+}}\sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } = \infty
+%    \end{align*}
+%    such that
+%    \begin{align*}
+%        \text{Perplexity}_{\max} = \infty
+%    \end{align*}
+%
+%    \subsection*{c}
+%    No, we cannot deduce that from perplexity alone.
+%    Even on the same test set, lower perplexity only shows that model $M$ assigns higher probability to the tokens in that specific evaluation set; it does not guarantee better generalization to other domains or test sets, nor does it necessarily mean $M$ outperforms $N$ on downstream tasks or real-world usage without considering task metrics and statistical significance.
+
+
+    \section*{Question 3}
     \subsection*{a}
-    First let us calculate cross entropy losses for steps [1..4] using the following formula for step $t$:
-    \begin{align*}
-        L_{CE}(\hat{\bm{y}_t}, \bm{y}_t) = -\ln \hat{\bm{y}_t}[w_{t+1}]
-    \end{align*}
-    \begin{enumerate}
-        \item $t=1$: F $=$ "", such that $\hat{\bm{y}}_1 = P(\cdot \mid \text{BOS}) = [0.5, 0.2, 0.2, 0.1]$.
-        The entry from $\hat{\bm{y}}_1$ corresponding to the first token in training sequence, A, has the value $0.5$.
-        Therefore:
-        \begin{align*}
-            L_{CE}(\hat{\bm{y}_1}, \bm{y}_1) = -\ln \hat{\bm{y}_1}[w_{2}] = -\ln 0.5 \approx 0.69
-        \end{align*}
-        \item $t=2$: F $=$ "A", such that $\hat{\bm{y}}_2 = P(\cdot \mid \text{A}) = [0.1, 0.6, 0.2, 0.1]$.
-        The entry from $\hat{\bm{y}}_2$ corresponding to the second token in training sequence, B, has the value $0.6$.
-        Therefore:
-        \begin{align*}
-            L_{CE}(\hat{\bm{y}_2}, \bm{y}_2) = -\ln \hat{\bm{y}_2}[w_{3}] = -\ln 0.6 \approx 0.51
-        \end{align*}
-        \item $t=3$: F $=$ "AB", such that $\hat{\bm{y}}_3 = P(\cdot \mid \text{AB}) = [0.2, 0.4, 0.1, 0.3]$.
-        The entry from $\hat{\bm{y}}_3$ corresponding to the third token in training sequence, B, has the value $0.4$.
-        Therefore:
-        \begin{align*}
-            L_{CE}(\hat{\bm{y}_3}, \bm{y}_3) = -\ln \hat{\bm{y}_3}[w_{4}] = -\ln 0.4 \approx 0.92
-        \end{align*}
-        \item $t=4$: F $=$ "ABB", such that $\hat{\bm{y}}_4 = P(\cdot \mid \text{ABB}) = [0.1, 0.2, 0.2, 0.5]$.
-        The entry from $\hat{\bm{y}}_4$ corresponding to the fourth token in training sequence, D, has the value $0.5$.
-        Therefore:
-        \begin{align*}
-            L_{CE}(\hat{\bm{y}_4}, \bm{y}_4) = \ln \hat{\bm{y}_4}[w_{5}] = -\ln 0.5 \approx 0.69
-        \end{align*}
-    \end{enumerate}
-    Calculating the average cross-entropy loss:
-    \begin{align*}
-        L_{CE}(\text{batch of length } T) &= \frac{1}{T}\sum_{t=1}^{T}-\ln\hat{\bm{y}}_{t}[w_{t+1}] \\
-            &\approx \frac{1}{4}(0.69 + 0.51 + 0.92 + 0.69) \\
-            &\approx \boxed{0.7}
-    \end{align*}
+    In the fist step, we choose $x_1 = \argmax_{x}P(x \mid x_{<1}) = \argmax_{x}P(x \mid BOS) = \argmax_{x}P(0.5, 0.3, 0.3) = A$.
 
-    Calculating perplexity:
-    \begin{align*}
-        \text{Perplexity}_{\theta}(w_{1:T}) &= \sqrt[T]{\prod_{i=1}^{T}\frac{1}{P_{\theta}(w_i \mid w_{< i})}} \\
-            &= \sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } \\
-            &= \sqrt[4]{\frac{1}{ 0.5} \cdot \frac{1}{0.6} \cdot \frac{1}{0.4} \cdot \frac{1}{ 0.5} }
-            \approx \boxed{2.02}
-    \end{align*}
+    In the second step, we choose $x_2 = \argmax_{x}P(x \mid A) =  \argmax_{x}P(0.5, 0.3, 0.3) = X$.
 
-    Verifying correctness using the formula Perplexity $=e^{L_{CE}}$:
-    \begin{align*}
-        \text{Perplexity} = e^{0.7} \approx 2.01
-    \end{align*}
+    such that the chose sequence is $AX$.
 
-    \subsection*{b}
-    For minimum perplexity, we need to maximize probabilities used in denominators of perplexity calculation, essentially making derivation of each token deterministic:
-    \begin{itemize}
-        \item $P(A \mid BOS) = 1$
-        \item $P(B \mid A) = 1$
-        \item $P(B \mid AB) = 1$
-        \item $P(D \mid ABB) = 1$
-    \end{itemize}
-    such that
+    Calculating probability:
     \begin{align*}
-        \text{Perplexity}_{\min} = 1
+        P(AX) = P(A) \cdot P(X | A) = 0.5 \cdot 0.5 = 0.25
     \end{align*}
-    For maximum perplexity, we will require at least one of the probabilities to approach $0$, such that the overall expression goes to infinity.
-    For example, if $P(A \mid BOS) \rightarrow 0$:
-    \begin{align*}
-        \lim_{P(A \mid BOS) \rightarrow 0^{+}}\sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } = \infty
-    \end{align*}
-    such that
-    \begin{align*}
-        \text{Perplexity}_{\max} = \infty
-    \end{align*}
-
-    \subsection*{c}
-    No, we cannot deduce that from perplexity alone.
-    Even on the same test set, lower perplexity only shows that model $M$ assigns higher probability to the tokens in that specific evaluation set; it does not guarantee better generalization to other domains or test sets, nor does it necessarily mean $M$ outperforms $N$ on downstream tasks or real-world usage without considering task metrics and statistical significance.
+    Greedy decoding strategy doesn't guarantee finding sequence with overall maximum probability because at step $i$ it selects token with highest probability at that step only, however the tokens following the selected may diludge the probability of that specific token.
 
 
     \section*{AI Assistance Disclaimer}
