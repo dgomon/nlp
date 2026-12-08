@@ -216,18 +216,14 @@
 %    At step $1$, beam search keeps $\{A, B\}$ and drops $C$ because $P(C) = 0.2$ is not in the top $2$. At step $2$, the highest-scoring continuation from $\{A, B\}$ is $BX$ with probability $P(B, X) = 0.4 \cdot 0.4 = 0.16$. However, the globally optimal sequence is $CX$, with probability $P(C, X) = 0.2 \cdot 1.0 = 0.20$.
 
     \subsection*{c}
-    In every step $t \in [1..T]$ we will build a heap $h_t$ that will store $k$ paths with the lowest costs, using paths from heap $h_{t-1}$ as an input.
+    In every step $t \in [1..T]$ we will build a heap $h_t$ that will store $k$ sequences with the highest probabilities, using sequences from heap $h_{t-1}$ as an input.
 
-    For each sequence $s$ in $h_{t-1}$ and for each token $v \in V$ we calculate probability $P(v \mid s)$ and compare this probability with the lowest at the heap. If the size of the current heap $h_t$  $>k$ and the probability $P(v \mid s)$ is higher than the topmost (lowest) probability at the heap, we replace the lowest probability from the heap with $P(v \mid s)$. We top size of heap to $k$, thus complexity of inserting to $h_t$ is $O(\log k)$. \\
+    For each sequence $s$ in $h_{t-1}$ and for each token $v \in V$ we calculate probability $P(v, s) = P(v \mid s)\cdot P(s)$ and compare this probability with the lowest at the heap. If the current heap $h_t$ has reached its capacity $k$ and $P(v, s)$ is higher than the topmost (lowest) probability at the heap, we replace the lowest probability from the heap with $P(v, s)$.
+    We top size of heap to $k$, thus complexity of inserting to $h_t$ is $O(\log k)$. \\
     We calculate probability of next word from $V$ for each sequence from $h_{t-1}$, such that complexity of step $t$ is $O(|V|k \log k )$.
     We rebuild the heap $T$ times, raising the runtime complexity to $O(T|V| k \log k)$.
-    Since at each step the algorithm keeps a heap of size $k$, the memory complexity is $O(k)$.
 
-    When using greedy decoding, in step $t$ the algorithm calculates probabilities $P(v \mid w_{<t})$ for every $v \in V$, such that the algorithm runtime complexity is $O(TV)$.
-    Greedy decoding does not keep additional memory structures, such that the memory complexity is $O(1)$.
-
-
-
+    When using greedy decoding, in step $t$ the algorithm calculates probabilities $P(v \mid w_{<t})$ for every $v \in V$, such that the algorithm runtime complexity is $O(T|V|)$.
 
     \section*{AI Assistance Disclaimer}
     \begin{itemize}
