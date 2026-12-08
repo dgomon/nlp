@@ -185,35 +185,35 @@
     Greedy decoding does not guarantee finding the sequence with the highest overall probability because it makes locally optimal choices at each time step without accounting for future conditional probabilities. A high probability at an early step can lock in a prefix whose continuations have relatively low conditional probability, whereas a lower-probability initial token can be followed by a high-probability continuation that yields a higher joint probability overall.
 
     \subsection*{b}
-    In the first step we initialize the beam $b_1$ with $k=2$ tokens having the highest initial probability: $A$, $B$:
+    In the first step, we keep the top $k = 2$ partial sequences (tokens) with the highest probabilities:
     \begin{align*}
-        P(A) = 0.5\\
-        P(B) = 0.3
+        P(A) &= 0.5, \\
+        P(B) &= 0.3.
     \end{align*}
+    So the beam after step $1$ is $\{A, B\}$.
 
-    In the second step, conditioned on $b_1 = \{A, B\}$, we choose:
+    In the second step, we expand each sequence in $\{A, B\}$ with tokens from $\{X, Y, Z\}$, compute the cumulative probabilities of the top-$2$ candidates, and keep the highest-scoring ones:
     \begin{align*}
-        b_2 &= {\argmax_{x \in \{X, Y, Z\}} P(x \mid b_1)} = {AX, BX} \\
-        P(AB) &= 0.5\cdot 0.5 = 0.25\\
-        P(BB) &= 0.3\cdot 0.9 = 0.27
+        P(A, X) &= P(A) \cdot P(X \mid A) = 0.5 \cdot 0.5 = 0.25, \\
+        P(B, X) &= P(B) \cdot P(X \mid B) = 0.3 \cdot 0.9 = 0.27.
     \end{align*}
-    The final beam $b_2$ contains sequences $AB, P(AB) = 0.25$, $BB, P(BB) = 0.27$, such that the final chose sequences with the overall highest probability is $BB$. \\
+    Thus, the beam after step $2$ contains $AX$ (probability $0.25$) and $BX$ (probability $0.27$), and the selected sequence with the highest cumulative probability is $BX$ with probability $0.27$.
 
-    If $k$ is too narrow, then the beam search may not find the optimal sequence. For example, given $k=2$ and the following probabilities:
-    \begin{align*}
-        P(A) = 0.4, P(B) = 0.4, P(C) = 0.2 \\
-        \begin{array}{c|c|c|c}
-            & X & Y & Z \\
-            \hline
-            A & 0.33 & 0.33 & 0.34 \\
-            \hline
-            B & 0.4 & 0.3 & 0.3 \\
-            \hline
-            C & 1 & 0 & 0
-        \end{array}
-    \end{align*}
-    The optimal sequence is $CX, p(CX) = 0.2$, however the beam search will choose $BX, P(BX) = 0.16$.
+    Beam search does not guarantee finding the globally highest-probability sequence for arbitrary $k$ because it prunes low-scoring prefixes early and never expands discarded branches. For example, with $k = 2$ and initial probabilities $P(A) = 0.4$, $P(B) = 0.4$, and $P(C) = 0.2$, along with second-step conditional probabilities:
 
+    \[
+    \begin{array}{c|c|c|c}
+        & X & Y & Z \\
+        \hline
+        A & 0.33 & 0.33 & 0.34 \\
+        \hline
+        B & 0.40 & 0.30 & 0.30 \\
+        \hline
+        C & 1.00 & 0.00 & 0.00
+    \end{array}
+    \]
+
+    At step $1$, beam search keeps $\{A, B\}$ and drops $C$ because $P(C) = 0.2$ is not in the top $2$. At step $2$, the highest-scoring continuation from $\{A, B\}$ is $BX$ with probability $P(B, X) = 0.4 \cdot 0.4 = 0.16$. However, the globally optimal sequence is $CX$, with probability $P(C, X) = 0.2 \cdot 1.0 = 0.20$.
     \section*{AI Assistance Disclaimer}
     \begin{itemize}
     \item \textbf{Tool \& Model:} Google Gemini (Gemini Advanced / Gemini 2.5)
