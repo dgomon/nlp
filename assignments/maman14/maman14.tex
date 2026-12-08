@@ -123,7 +123,18 @@
             &\approx \boxed{0.7}
     \end{align*}
 
+    Calculating perplexity:
+    \begin{align*}
+        \text{Perplexity}_{\theta}(w_{1:T}) &= \sqrt[T]{\prod_{i=1}^{T}\frac{1}{P_{\theta}(w_i \mid w_{< i})}} \\
+            &= \sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } \\
+            &= \sqrt[4]{\frac{1}{ 0.5} \cdot \frac{1}{0.6} \cdot \frac{1}{0.4} \cdot \frac{1}{ 0.5} }
+            \approx \boxed{2.02}
+    \end{align*}
 
+    Verifying correctness using the formula Perplexity $=e^{L_{CE}}$:
+    \begin{align*}
+        \text{Perplexity} = e^{0.7} \approx 2.01
+    \end{align*}
 
     \section*{AI Assistance Disclaimer}
     \begin{itemize}
