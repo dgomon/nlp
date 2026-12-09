@@ -35,8 +35,11 @@ from datasets import get_dataset_config_names
 from datasets import load_dataset
 
 max_new_tokens = 120
+n_articles = 3
 
-def summarize_with_model(checkpoint: str, text: str) -> str:
+prompt = "Summarize the following text in 2 concise sentences:\n\n"
+
+def summarize_with_model(checkpoint: str, prompt: str, articles: list[str]) -> list[str]:
     generator = pipeline(
         task="text-generation",
         model=checkpoint,
@@ -44,38 +47,51 @@ def summarize_with_model(checkpoint: str, text: str) -> str:
         device=device,
     )
 
-    messages = [
-        {
-            "role": "user",
-            "content": f"Summarize the following text in 2 concise sentences:\n\n{text}",
-        }
-    ]
+    result = []
+    for article in articles:
+        messages = [
+            {
+                "role": "user",
+                # "content": f"Summarize the following text in 2 concise sentences:\n\n{articles}",
+                "content": f"{prompt}{article}",
+            }
+        ]
 
-    outputs = generator(
-        messages,
-        max_new_tokens=max_new_tokens,
-        do_sample=False,
-        return_full_text=False,
-    )
+        outputs = generator(
+            messages,
+            max_new_tokens=max_new_tokens,
+            do_sample=False,
+            return_full_text=False,
+        )
+
+        result.append(outputs[0]["generated_text"])
 
     # Clean up memory between models on unified-memory machines
     del generator
     if device == "mps":
         torch.mps.empty_cache()
 
-    return outputs[0]["generated_text"].strip()
+    return result
 
 configs = get_dataset_config_names("abisee/cnn_dailymail")
 print(configs)
 
-dataset = load_dataset("abisee/cnn_dailymail", '3.0.0', split="train")
-for idx in range(10):
-    article = dataset[idx]["article"]
-    for model in MODELS:
-        summary = summarize_with_model(model, article)
-        print(summary)
+dataset = load_dataset("abisee/cnn_dailymail", '3.0.0', split="test")
+articles = dataset[:n_articles]["article"]
+highlights = dataset[:n_articles]["highlights"]
+result = {}
+for model in MODELS:
+    summaries = summarize_with_model(model, prompt, articles)
+    result[model] = summaries
 
-pass
+for idx, (article, ref_summary) in enumerate(zip(articles, highlights), start=1):
+    print("=" * 80)
+    print(f"Article {idx}")
+    print("-" * 80)
+    print(f"[Reference Summary]\n{ref_summary}\n")
+
+    for model_name, summaries in result.items():
+        print(f"[{model_name}]\n{summaries[idx - 1]}\n")
 
 
 # if __name__ == "__main__":
