@@ -27,18 +27,14 @@ MODELS = [
     "HuggingFaceTB/SmolLM2-360M-Instruct", # SmolLM2 family (~362M params, faster download than 1.7B)
 ]
 
-sample_article = (
-    "Researchers at the University of Cambridge have developed a new low-cost "
-    "catalyst that converts carbon dioxide and plastic waste into sustainable "
-    "fuels using only solar energy. Unlike traditional recycling methods that "
-    "require high temperatures and fossil-fuel-powered reactors, the solar-driven "
-    "system operates at room temperature and pressure. In laboratory tests, the "
-    "integrated reactor simultaneously transformed PET plastic bottles into "
-    "glycolic acid—a chemical widely used in cosmetics—while reducing greenhouse "
-    "gas emissions into synthesis gas. The team plans to scale the prototype "
-    "over the next five years for industrial wastewater and municipal recycling plants."
-)
 
+# ==============================================================================
+# Section B
+# ==============================================================================
+from datasets import get_dataset_config_names
+from datasets import load_dataset
+
+max_new_tokens = 120
 
 def summarize_with_model(checkpoint: str, text: str) -> str:
     generator = pipeline(
@@ -57,7 +53,7 @@ def summarize_with_model(checkpoint: str, text: str) -> str:
 
     outputs = generator(
         messages,
-        max_new_tokens=120,
+        max_new_tokens=max_new_tokens,
         do_sample=False,
         return_full_text=False,
     )
@@ -69,10 +65,22 @@ def summarize_with_model(checkpoint: str, text: str) -> str:
 
     return outputs[0]["generated_text"].strip()
 
+configs = get_dataset_config_names("abisee/cnn_dailymail")
+print(configs)
 
-if __name__ == "__main__":
-    for model_id in MODELS:
-        print(f"=== {model_id} ===")
-        summary = summarize_with_model(model_id, sample_article)
+dataset = load_dataset("abisee/cnn_dailymail", '3.0.0', split="train")
+for idx in range(10):
+    article = dataset[idx]["article"]
+    for model in MODELS:
+        summary = summarize_with_model(model, article)
         print(summary)
-        print()
+
+pass
+
+
+# if __name__ == "__main__":
+#     for model_id in MODELS:
+#         print(f"=== {model_id} ===")
+#         summary = summarize_with_model(model_id, sample_article)
+#         print(summary)
+#         print()
