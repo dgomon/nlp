@@ -104,12 +104,19 @@ METRICS = ["rouge1", "rouge2", "rougeL"]
 scorer = rouge_scorer.RougeScorer(METRICS, use_stemmer=True)
 
 scores = {}
-for model, preds in results.items():
+for model, result in results.items():
     model_scores = []
-    for ref, pred in zip(highlights, preds):
+    for ref, pred in zip(highlights, result["summaries"]):
         model_scores.append(scorer.score(ref, pred))
     scores[model] = model_scores
 
 pass
+
+
+for (model, model_scores) in scores.items():
+    print("model: ", model)
+    # calc rouge average per model
+    rouge1_avg =
+
 
 # B.4
