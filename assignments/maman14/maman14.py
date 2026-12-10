@@ -68,8 +68,8 @@ def summarize_with_model(checkpoint: str, prompt: str, max_new_tokens: int, arti
             do_sample=False,
             return_full_text=False,
         )
-
         result.append(outputs[0]["generated_text"])
+
     total_seconds = time.perf_counter() - total_start
 
     # Clean up memory between models on unified-memory machines
@@ -219,7 +219,6 @@ for row in rows:
 # ==============================================================================
 # Section D
 # ==============================================================================
-# D.1 — Inference without pipeline (AutoTokenizer + AutoModelForCausalLM.generate)
 
 target_model = selected_model
 target_prompt = prompt_1
@@ -285,3 +284,57 @@ print(f"[Reference Summary]\n{highlights[sample_idx]}\n")
 print(f"[AutoModel + Tokenizer generate() | {direct_elapsed:.4f}s]\n{direct_summary}\n")
 print(f"[pipeline() | {pipe_elapsed:.4f}s]\n{pipeline_summary}\n")
 print(f"Exact match: {direct_summary == pipeline_summary}")
+
+
+# ==============================================================================
+# Section E
+# ==============================================================================
+# E.1
+BASE_MODEL = "Qwen/Qwen2.5-1.5B"
+zero_shot_prompt = "Summarize the following text:\n"
+
+
+def generate_base_summaries(
+    checkpoint: str,
+    prompt: str,
+    max_new_tokens: int,
+    articles: list[str],
+) -> list[str]:
+    generator = pipeline(
+        task="text-generation",
+        model=checkpoint,
+        dtype=dtype,
+        device=device,
+    )
+
+    summaries: list[str] = []
+    for article in articles:
+        formatted_input = f"{prompt}{article}\n\nSummary:"
+        outputs = generator(
+            formatted_input,
+            max_new_tokens=max_new_tokens,
+            do_sample=False,
+            return_full_text=False,
+        )
+        summaries.append(outputs[0]["generated_text"].strip())
+
+    del generator
+    if device == "mps":
+        torch.mps.empty_cache()
+
+    return summaries
+
+
+zero_shot_summaries = generate_base_summaries(
+    checkpoint=BASE_MODEL,
+    prompt=zero_shot_prompt,
+    max_new_tokens=max_new_tokens,
+    articles=articles,
+)
+
+for idx, (ref_summary, pred_summary) in enumerate(zip(highlights, zero_shot_summaries)):
+    print("=" * 80)
+    print(f"Article {idx}")
+    print("-" * 80)
+    print(f"[Reference Summary]\n{ref_summary}\n")
+    print(f"[{BASE_MODEL} - Zero-Shot]\n{pred_summary}\n")
