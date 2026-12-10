@@ -154,8 +154,8 @@ for row in rows:
 
 model = MODELS[0]
 prompts = [
-    "Create brief summary of the following article:\n",
-    "Generate highlights for these news:\n"
+    "Create brief summary of the following article: ",
+    "Generate highlights for these news: "
 ]
 
 # C.2
@@ -172,3 +172,47 @@ for idx, (article, ref_summary) in enumerate(zip(articles, highlights)):
 
     for prompt, model_results in results.items():
         print(f"[{prompt}]\n{model_results["summaries"][idx]}\n")
+
+# C.3
+
+scores = {}
+
+for prompt, result in results.items():
+    prompt_scores = []
+    for ref, pred in zip(highlights, result["summaries"]):
+        prompt_scores.append(scorer.score(ref, pred))
+    scores[prompt] = prompt_scores
+
+rows = []
+for prompt, prompt_scores in scores.items():
+    rouge1_avg = fmean(item["rouge1"].fmeasure for item in prompt_scores)
+    rouge2_avg = fmean(item["rouge2"].fmeasure for item in prompt_scores)
+    rougeL_avg = fmean(item["rougeL"].fmeasure for item in prompt_scores)
+    avg_inference_sec = results[prompt]["duration"] / len(articles)
+
+    rows.append((
+        prompt,
+        f"{rouge1_avg:.4f}",
+        f"{rouge2_avg:.4f}",
+        f"{rougeL_avg:.4f}",
+        f"{avg_inference_sec:.4f}s",
+    ))
+
+headers = ("Prompt", "ROUGE-1 Avg", "ROUGE-2 Avg", "ROUGE-L Avg", "Avg Inference Time")
+col_widths = [
+    max(len(headers[i]), max(len(row[i]) for row in rows))
+    for i in range(len(headers))
+]
+
+def format_row(values: tuple[str, ...]) -> str:
+    return " | ".join(val.ljust(col_widths[i]) for i, val in enumerate(values))
+
+separator = "-+-".join("-" * width for width in col_widths)
+
+print(format_row(headers))
+print(separator)
+for row in rows:
+    print(format_row(row))
+
+# C.4
+# TODO
