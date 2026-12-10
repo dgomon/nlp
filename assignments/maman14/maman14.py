@@ -1,4 +1,6 @@
 from statistics import fmean
+from rouge_score import rouge_scorer
+
 
 import torch
 from transformers import pipeline
@@ -41,7 +43,7 @@ from datasets import load_dataset
 max_new_tokens = 120
 n_articles = 3
 
-prompt = "Summarize the following text in 2 concise sentences:\n\n"
+prompt_1 = "Summarize the following text in 2 concise sentences:\n"
 
 def summarize_with_model(checkpoint: str, prompt: str, max_new_tokens: int, articles: list[str]) -> tuple[list[str], float]:
     generator = pipeline(
@@ -86,7 +88,7 @@ articles = dataset[:n_articles]["article"]
 highlights = dataset[:n_articles]["highlights"]
 results = {}
 for model in MODELS:
-    model_results, duration = summarize_with_model(model, prompt, 120, articles)
+    model_results, duration = summarize_with_model(model, prompt_1, max_new_tokens, articles)
     results[model] = {"summaries": model_results, "duration": duration}
 
 # B.2
@@ -100,8 +102,6 @@ for idx, (article, ref_summary) in enumerate(zip(articles, highlights)):
         print(f"[{model_name}]\n{model_results["summaries"][idx]}\n")
 
 # B.3
-from rouge_score import rouge_scorer
-
 METRICS = ["rouge1", "rouge2", "rougeL"]
 scorer = rouge_scorer.RougeScorer(METRICS, use_stemmer=True)
 
@@ -144,3 +144,31 @@ print(format_row(headers))
 print(separator)
 for row in rows:
     print(format_row(row))
+
+# TODO: analysis
+
+# ==============================================================================
+# Section C
+# ==============================================================================
+# C.1
+
+model = MODELS[0]
+prompts = [
+    "Create brief summary of the following article:\n",
+    "Generate highlights for these news:\n"
+]
+
+# C.2
+results = {}
+for prompt in prompts:
+    model_results, duration = summarize_with_model(model, prompt, max_new_tokens, articles)
+    results[prompt] = {"summaries": model_results, "duration": duration}
+
+for idx, (article, ref_summary) in enumerate(zip(articles, highlights)):
+    print("=" * 80)
+    print(f"Article {idx}")
+    print("-" * 80)
+    print(f"[Reference Summary]\n{ref_summary}\n")
+
+    for prompt, model_results in results.items():
+        print(f"[{prompt}]\n{model_results["summaries"][idx]}\n")
