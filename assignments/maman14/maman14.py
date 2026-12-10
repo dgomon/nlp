@@ -221,7 +221,7 @@ for row in rows:
 # ==============================================================================
 # D.1 — Inference without pipeline (AutoTokenizer + AutoModelForCausalLM.generate)
 
-target_model = selected_model  # e.g., MODELS[0]
+target_model = selected_model
 target_prompt = prompt_1
 sample_idx = 0
 sample_article = articles[sample_idx]
@@ -270,7 +270,6 @@ if device == "mps":
 elif device == "cuda":
     torch.cuda.empty_cache()
 
-# Baseline pipeline output on the exact same article and prompt
 pipe_summaries, pipe_elapsed = summarize_with_model(
     checkpoint=target_model,
     prompt=target_prompt,
