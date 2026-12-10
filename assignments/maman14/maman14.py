@@ -51,7 +51,6 @@ def summarize_with_model(
     articles: list[str],
     use_chat_template: bool = True,
     prompt_suffix: str = "",
-    strip_output: bool = False,
 ) -> tuple[list[str], float]:
     generator = pipeline(
         task="text-generation",
@@ -74,7 +73,7 @@ def summarize_with_model(
         )
 
         generated = outputs[0]["generated_text"]
-        result.append(generated.strip() if strip_output else generated)
+        result.append(generated.strip())
 
     total_seconds = time.perf_counter() - total_start
 
@@ -91,205 +90,205 @@ print(configs)
 dataset = load_dataset("abisee/cnn_dailymail", '3.0.0', split="test")
 articles = dataset[:n_articles]["article"]
 highlights = dataset[:n_articles]["highlights"]
-results = {}
-for model in MODELS:
-    model_results, duration = summarize_with_model(model, prompt_1, max_new_tokens, articles)
-    results[model] = {"summaries": model_results, "duration": duration}
-
-# B.2
-for idx, (article, ref_summary) in enumerate(zip(articles, highlights)):
-    print("=" * 80)
-    print(f"Article {idx}")
-    print("-" * 80)
-    print(f"[Reference Summary]\n{ref_summary}\n")
-
-    for model_name, model_results in results.items():
-        print(f"[{model_name}]\n{model_results["summaries"][idx]}\n")
-
-# B.3
-METRICS = ["rouge1", "rouge2", "rougeL"]
-scorer = rouge_scorer.RougeScorer(METRICS, use_stemmer=True)
-
-scores: dict[str, list[dict[str, rouge_scorer.scoring.Score]]] = {}
-
-for model, result in results.items():
-    model_scores = []
-    for ref, pred in zip(highlights, result["summaries"]):
-        model_scores.append(scorer.score(ref, pred))
-    scores[model] = model_scores
-
-# B.4
-rows = []
-for model, model_scores in scores.items():
-    rouge1_avg = fmean(item["rouge1"].fmeasure for item in model_scores)
-    rouge2_avg = fmean(item["rouge2"].fmeasure for item in model_scores)
-    rougeL_avg = fmean(item["rougeL"].fmeasure for item in model_scores)
-    avg_inference_sec = results[model]["duration"] / len(articles)
-
-    rows.append((
-        model,
-        f"{rouge1_avg:.4f}",
-        f"{rouge2_avg:.4f}",
-        f"{rougeL_avg:.4f}",
-        f"{avg_inference_sec:.4f}s",
-    ))
-
-headers = ("Model", "ROUGE-1 Avg", "ROUGE-2 Avg", "ROUGE-L Avg", "Avg Inference Time")
-col_widths = [
-    max(len(headers[i]), max(len(row[i]) for row in rows))
-    for i in range(len(headers))
-]
-
-def format_row(values: tuple[str, ...]) -> str:
-    return " | ".join(val.ljust(col_widths[i]) for i, val in enumerate(values))
-
-separator = "-+-".join("-" * width for width in col_widths)
-
-print(format_row(headers))
-print(separator)
-for row in rows:
-    print(format_row(row))
-
-# TODO: analysis
-
-# ==============================================================================
-# Section C
-# ==============================================================================
-# C.1
-
-selected_model = MODELS[0]
-prompts = [
-    "Create brief summary of the following article: ",
-    "Generate highlights for these news: "
-]
-
-# C.2
-results = {}
-for prompt in prompts:
-    model_results, duration = summarize_with_model(selected_model, prompt, max_new_tokens, articles)
-    results[prompt] = {"summaries": model_results, "duration": duration}
-
-for idx, (article, ref_summary) in enumerate(zip(articles, highlights)):
-    print("=" * 80)
-    print(f"Article {idx}")
-    print("-" * 80)
-    print(f"[Reference Summary]\n{ref_summary}\n")
-
-    for prompt, model_results in results.items():
-        print(f"[{prompt}]\n{model_results["summaries"][idx]}\n")
-
-# C.3
-
-scores = {}
-
-for prompt, result in results.items():
-    prompt_scores = []
-    for ref, pred in zip(highlights, result["summaries"]):
-        prompt_scores.append(scorer.score(ref, pred))
-    scores[prompt] = prompt_scores
-
-rows = []
-for prompt, prompt_scores in scores.items():
-    rouge1_avg = fmean(item["rouge1"].fmeasure for item in prompt_scores)
-    rouge2_avg = fmean(item["rouge2"].fmeasure for item in prompt_scores)
-    rougeL_avg = fmean(item["rougeL"].fmeasure for item in prompt_scores)
-    avg_inference_sec = results[prompt]["duration"] / len(articles)
-
-    rows.append((
-        prompt,
-        f"{rouge1_avg:.4f}",
-        f"{rouge2_avg:.4f}",
-        f"{rougeL_avg:.4f}",
-        f"{avg_inference_sec:.4f}s",
-    ))
-
-headers = ("Prompt", "ROUGE-1 Avg", "ROUGE-2 Avg", "ROUGE-L Avg", "Avg Inference Time")
-col_widths = [
-    max(len(headers[i]), max(len(row[i]) for row in rows))
-    for i in range(len(headers))
-]
-
-def format_row(values: tuple[str, ...]) -> str:
-    return " | ".join(val.ljust(col_widths[i]) for i, val in enumerate(values))
-
-separator = "-+-".join("-" * width for width in col_widths)
-
-print(format_row(headers))
-print(separator)
-for row in rows:
-    print(format_row(row))
-
-# C.4
-# TODO
-
-# ==============================================================================
-# Section D
-# ==============================================================================
-
-target_model = selected_model
-target_prompt = prompt_1
-sample_idx = 0
-sample_article = articles[sample_idx]
-
-tokenizer = AutoTokenizer.from_pretrained(target_model)
-model = AutoModelForCausalLM.from_pretrained(target_model, dtype=dtype).to(device)
-model.eval()
-
-# Ensure pad_token_id is set cleanly for generation
-if tokenizer.pad_token_id is None and tokenizer.eos_token_id is not None:
-    tokenizer.pad_token_id = tokenizer.eos_token_id
-
-messages = [
-    {
-        "role": "user",
-        "content": f"{target_prompt}{sample_article}",
-    }
-]
-
-formatted_text = tokenizer.apply_chat_template(
-    messages,
-    tokenize=False,
-    add_generation_prompt=True,
-)
-
-inputs = tokenizer(formatted_text, return_tensors="pt").to(device)
-input_len = inputs["input_ids"].shape[1]
-
-start_time = time.perf_counter()
-with torch.inference_mode():
-    output_ids = model.generate(
-        **inputs,
-        max_new_tokens=max_new_tokens,
-        do_sample=False,
-        pad_token_id=tokenizer.pad_token_id,
-    )
-direct_elapsed = time.perf_counter() - start_time
-
-generated_ids = output_ids[0][input_len:]
-direct_summary = tokenizer.decode(generated_ids, skip_special_tokens=True)
-
-# Clean up direct model before running pipeline comparison
-del model
-if device == "mps":
-    torch.mps.empty_cache()
-elif device == "cuda":
-    torch.cuda.empty_cache()
-
-pipe_summaries, pipe_elapsed = summarize_with_model(
-    checkpoint=target_model,
-    prompt=target_prompt,
-    max_new_tokens=max_new_tokens,
-    articles=[sample_article],
-)
-pipeline_summary = pipe_summaries[0]
-
-print("=" * 80)
-print(f"Model: {target_model} | Article index: {sample_idx}")
-print("-" * 80)
-print(f"[Reference Summary]\n{highlights[sample_idx]}\n")
-print(f"[AutoModel + Tokenizer generate() | {direct_elapsed:.4f}s]\n{direct_summary}\n")
-print(f"[pipeline() | {pipe_elapsed:.4f}s]\n{pipeline_summary}\n")
-print(f"Exact match: {direct_summary == pipeline_summary}")
+# results = {}
+# for model in MODELS:
+#     model_results, duration = summarize_with_model(model, prompt_1, max_new_tokens, articles)
+#     results[model] = {"summaries": model_results, "duration": duration}
+#
+# # B.2
+# for idx, (article, ref_summary) in enumerate(zip(articles, highlights)):
+#     print("=" * 80)
+#     print(f"Article {idx}")
+#     print("-" * 80)
+#     print(f"[Reference Summary]\n{ref_summary}\n")
+#
+#     for model_name, model_results in results.items():
+#         print(f"[{model_name}]\n{model_results["summaries"][idx]}\n")
+#
+# # B.3
+# METRICS = ["rouge1", "rouge2", "rougeL"]
+# scorer = rouge_scorer.RougeScorer(METRICS, use_stemmer=True)
+#
+# scores: dict[str, list[dict[str, rouge_scorer.scoring.Score]]] = {}
+#
+# for model, result in results.items():
+#     model_scores = []
+#     for ref, pred in zip(highlights, result["summaries"]):
+#         model_scores.append(scorer.score(ref, pred))
+#     scores[model] = model_scores
+#
+# # B.4
+# rows = []
+# for model, model_scores in scores.items():
+#     rouge1_avg = fmean(item["rouge1"].fmeasure for item in model_scores)
+#     rouge2_avg = fmean(item["rouge2"].fmeasure for item in model_scores)
+#     rougeL_avg = fmean(item["rougeL"].fmeasure for item in model_scores)
+#     avg_inference_sec = results[model]["duration"] / len(articles)
+#
+#     rows.append((
+#         model,
+#         f"{rouge1_avg:.4f}",
+#         f"{rouge2_avg:.4f}",
+#         f"{rougeL_avg:.4f}",
+#         f"{avg_inference_sec:.4f}s",
+#     ))
+#
+# headers = ("Model", "ROUGE-1 Avg", "ROUGE-2 Avg", "ROUGE-L Avg", "Avg Inference Time")
+# col_widths = [
+#     max(len(headers[i]), max(len(row[i]) for row in rows))
+#     for i in range(len(headers))
+# ]
+#
+# def format_row(values: tuple[str, ...]) -> str:
+#     return " | ".join(val.ljust(col_widths[i]) for i, val in enumerate(values))
+#
+# separator = "-+-".join("-" * width for width in col_widths)
+#
+# print(format_row(headers))
+# print(separator)
+# for row in rows:
+#     print(format_row(row))
+#
+# # TODO: analysis
+#
+# # ==============================================================================
+# # Section C
+# # ==============================================================================
+# # C.1
+#
+# selected_model = MODELS[0]
+# prompts = [
+#     "Create brief summary of the following article: ",
+#     "Generate highlights for these news: "
+# ]
+#
+# # C.2
+# results = {}
+# for prompt in prompts:
+#     model_results, duration = summarize_with_model(selected_model, prompt, max_new_tokens, articles)
+#     results[prompt] = {"summaries": model_results, "duration": duration}
+#
+# for idx, (article, ref_summary) in enumerate(zip(articles, highlights)):
+#     print("=" * 80)
+#     print(f"Article {idx}")
+#     print("-" * 80)
+#     print(f"[Reference Summary]\n{ref_summary}\n")
+#
+#     for prompt, model_results in results.items():
+#         print(f"[{prompt}]\n{model_results["summaries"][idx]}\n")
+#
+# # C.3
+#
+# scores = {}
+#
+# for prompt, result in results.items():
+#     prompt_scores = []
+#     for ref, pred in zip(highlights, result["summaries"]):
+#         prompt_scores.append(scorer.score(ref, pred))
+#     scores[prompt] = prompt_scores
+#
+# rows = []
+# for prompt, prompt_scores in scores.items():
+#     rouge1_avg = fmean(item["rouge1"].fmeasure for item in prompt_scores)
+#     rouge2_avg = fmean(item["rouge2"].fmeasure for item in prompt_scores)
+#     rougeL_avg = fmean(item["rougeL"].fmeasure for item in prompt_scores)
+#     avg_inference_sec = results[prompt]["duration"] / len(articles)
+#
+#     rows.append((
+#         prompt,
+#         f"{rouge1_avg:.4f}",
+#         f"{rouge2_avg:.4f}",
+#         f"{rougeL_avg:.4f}",
+#         f"{avg_inference_sec:.4f}s",
+#     ))
+#
+# headers = ("Prompt", "ROUGE-1 Avg", "ROUGE-2 Avg", "ROUGE-L Avg", "Avg Inference Time")
+# col_widths = [
+#     max(len(headers[i]), max(len(row[i]) for row in rows))
+#     for i in range(len(headers))
+# ]
+#
+# def format_row(values: tuple[str, ...]) -> str:
+#     return " | ".join(val.ljust(col_widths[i]) for i, val in enumerate(values))
+#
+# separator = "-+-".join("-" * width for width in col_widths)
+#
+# print(format_row(headers))
+# print(separator)
+# for row in rows:
+#     print(format_row(row))
+#
+# # C.4
+# # TODO
+#
+# # ==============================================================================
+# # Section D
+# # ==============================================================================
+#
+# target_model = selected_model
+# target_prompt = prompt_1
+# sample_idx = 0
+# sample_article = articles[sample_idx]
+#
+# tokenizer = AutoTokenizer.from_pretrained(target_model)
+# model = AutoModelForCausalLM.from_pretrained(target_model, dtype=dtype).to(device)
+# model.eval()
+#
+# # Ensure pad_token_id is set cleanly for generation
+# if tokenizer.pad_token_id is None and tokenizer.eos_token_id is not None:
+#     tokenizer.pad_token_id = tokenizer.eos_token_id
+#
+# messages = [
+#     {
+#         "role": "user",
+#         "content": f"{target_prompt}{sample_article}",
+#     }
+# ]
+#
+# formatted_text = tokenizer.apply_chat_template(
+#     messages,
+#     tokenize=False,
+#     add_generation_prompt=True,
+# )
+#
+# inputs = tokenizer(formatted_text, return_tensors="pt").to(device)
+# input_len = inputs["input_ids"].shape[1]
+#
+# start_time = time.perf_counter()
+# with torch.inference_mode():
+#     output_ids = model.generate(
+#         **inputs,
+#         max_new_tokens=max_new_tokens,
+#         do_sample=False,
+#         pad_token_id=tokenizer.pad_token_id,
+#     )
+# direct_elapsed = time.perf_counter() - start_time
+#
+# generated_ids = output_ids[0][input_len:]
+# direct_summary = tokenizer.decode(generated_ids, skip_special_tokens=True)
+#
+# # Clean up direct model before running pipeline comparison
+# del model
+# if device == "mps":
+#     torch.mps.empty_cache()
+# elif device == "cuda":
+#     torch.cuda.empty_cache()
+#
+# pipe_summaries, pipe_elapsed = summarize_with_model(
+#     checkpoint=target_model,
+#     prompt=target_prompt,
+#     max_new_tokens=max_new_tokens,
+#     articles=[sample_article],
+# )
+# pipeline_summary = pipe_summaries[0]
+#
+# print("=" * 80)
+# print(f"Model: {target_model} | Article index: {sample_idx}")
+# print("-" * 80)
+# print(f"[Reference Summary]\n{highlights[sample_idx]}\n")
+# print(f"[AutoModel + Tokenizer generate() | {direct_elapsed:.4f}s]\n{direct_summary}\n")
+# print(f"[pipeline() | {pipe_elapsed:.4f}s]\n{pipeline_summary}\n")
+# print(f"Exact match: {direct_summary == pipeline_summary}")
 
 
 # ==============================================================================
@@ -306,7 +305,6 @@ zero_shot_summaries, zero_shot_duration = summarize_with_model(
     articles=articles,
     use_chat_template=False,
     prompt_suffix="\n\nSummary:",
-    strip_output=True,
 )
 
 for idx, (ref_summary, pred_summary) in enumerate(zip(highlights, zero_shot_summaries)):
