@@ -1,8 +1,6 @@
-from turtledemo.clock import current_day
-
 import torch
-from torch.fx.traceback import current_meta
 from transformers import pipeline
+import time
 
 
 # ==============================================================================
@@ -43,7 +41,7 @@ n_articles = 3
 
 prompt = "Summarize the following text in 2 concise sentences:\n\n"
 
-def summarize_with_model(checkpoint: str, prompt: str, max_new_tokens: int, articles: list[str]) -> list[str]:
+def summarize_with_model(checkpoint: str, prompt: str, max_new_tokens: int, articles: list[str]) -> tuple[list[str], float]:
     generator = pipeline(
         task="text-generation",
         model=checkpoint,
@@ -52,11 +50,11 @@ def summarize_with_model(checkpoint: str, prompt: str, max_new_tokens: int, arti
     )
 
     result = []
+    total_start: float = time.perf_counter()
     for article in articles:
         messages = [
             {
                 "role": "user",
-                # "content": f"Summarize the following text in 2 concise sentences:\n\n{articles}",
                 "content": f"{prompt}{article}",
             }
         ]
@@ -69,13 +67,14 @@ def summarize_with_model(checkpoint: str, prompt: str, max_new_tokens: int, arti
         )
 
         result.append(outputs[0]["generated_text"])
+    total_seconds = time.perf_counter() - total_start
 
     # Clean up memory between models on unified-memory machines
     del generator
     if device == "mps":
         torch.mps.empty_cache()
 
-    return result
+    return result, total_seconds
 
 configs = get_dataset_config_names("abisee/cnn_dailymail")
 print(configs)
@@ -83,22 +82,20 @@ print(configs)
 dataset = load_dataset("abisee/cnn_dailymail", '3.0.0', split="test")
 articles = dataset[:n_articles]["article"]
 highlights = dataset[:n_articles]["highlights"]
-result = {}
+results = {}
 for model in MODELS:
-    summaries = summarize_with_model(model, prompt, 120, articles)
-    result[model] = summaries
+    model_results, duration = summarize_with_model(model, prompt, 120, articles)
+    results[model] = {"summaries": model_results, "duration": duration}
 
 # B.2
-
-for idx, (article, ref_summary) in enumerate(zip(articles, highlights), start=1):
+for idx, (article, ref_summary) in enumerate(zip(articles, highlights)):
     print("=" * 80)
     print(f"Article {idx}")
     print("-" * 80)
     print(f"[Reference Summary]\n{ref_summary}\n")
 
-    for model_name, summaries in result.items():
-        print(f"[{model_name}]\n{summaries[idx - 1]}\n")
-
+    for model_name, model_results in results.items():
+        print(f"[{model_name}]\n{model_results["summaries"][idx]}\n")
 
 # B.3
 from rouge_score import rouge_scorer
@@ -107,10 +104,12 @@ METRICS = ["rouge1", "rouge2", "rougeL"]
 scorer = rouge_scorer.RougeScorer(METRICS, use_stemmer=True)
 
 scores = {}
-for model, preds in result.items():
+for model, preds in results.items():
     model_scores = []
     for ref, pred in zip(highlights, preds):
         model_scores.append(scorer.score(ref, pred))
     scores[model] = model_scores
 
 pass
+
+# B.4
