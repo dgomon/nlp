@@ -1,9 +1,13 @@
 fontsize: 9pt
 format:
   pdf:
+    code-overflow: wrap
     include-in-header:
       text: |
         \usepackage{nopageno}
+          \usepackage{fvextra}
+          \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+          \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere}
     title-block-style: none
     papersize: a4
     geometry:
