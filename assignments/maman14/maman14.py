@@ -1,3 +1,5 @@
+from statistics import fmean
+
 import torch
 from transformers import pipeline
 import time
@@ -103,20 +105,42 @@ from rouge_score import rouge_scorer
 METRICS = ["rouge1", "rouge2", "rougeL"]
 scorer = rouge_scorer.RougeScorer(METRICS, use_stemmer=True)
 
-scores = {}
+scores: dict[str, list[dict[str, rouge_scorer.scoring.Score]]] = {}
+
 for model, result in results.items():
     model_scores = []
     for ref, pred in zip(highlights, result["summaries"]):
         model_scores.append(scorer.score(ref, pred))
     scores[model] = model_scores
 
-pass
-
-
-for (model, model_scores) in scores.items():
-    print("model: ", model)
-    # calc rouge average per model
-    rouge1_avg =
-
-
 # B.4
+rows = []
+for model, model_scores in scores.items():
+    rouge1_avg = fmean(item["rouge1"].fmeasure for item in model_scores)
+    rouge2_avg = fmean(item["rouge2"].fmeasure for item in model_scores)
+    rougeL_avg = fmean(item["rougeL"].fmeasure for item in model_scores)
+    avg_inference_sec = results[model]["duration"] / len(articles)
+
+    rows.append((
+        model,
+        f"{rouge1_avg:.4f}",
+        f"{rouge2_avg:.4f}",
+        f"{rougeL_avg:.4f}",
+        f"{avg_inference_sec:.4f}s",
+    ))
+
+headers = ("Model", "ROUGE-1 Avg", "ROUGE-2 Avg", "ROUGE-L Avg", "Avg Inference Time")
+col_widths = [
+    max(len(headers[i]), max(len(row[i]) for row in rows))
+    for i in range(len(headers))
+]
+
+def format_row(values: tuple[str, ...]) -> str:
+    return " | ".join(val.ljust(col_widths[i]) for i, val in enumerate(values))
+
+separator = "-+-".join("-" * width for width in col_widths)
+
+print(format_row(headers))
+print(separator)
+for row in rows:
+    print(format_row(row))
