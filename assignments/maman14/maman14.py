@@ -5,6 +5,8 @@ import torch
 from rouge_score import rouge_scorer
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers import pipeline
+from datasets import get_dataset_config_names
+from datasets import load_dataset
 
 # ==============================================================================
 # Configuration
@@ -36,8 +38,6 @@ MODELS = [
 # Section B
 # ==============================================================================
 # B.1
-from datasets import get_dataset_config_names
-from datasets import load_dataset
 
 max_new_tokens = 120
 n_articles = 3
@@ -51,6 +51,7 @@ def summarize_with_model(
     articles: list[str],
     use_chat_template: bool = True,
     prompt_suffix: str = "",
+    demos: list[tuple[str, str]] | None = None,
 ) -> tuple[list[str], float]:
     generator = pipeline(
         task="text-generation",
@@ -58,12 +59,31 @@ def summarize_with_model(
         dtype=dtype,
         device=device,
     )
+    max_context_tokens = (
+        getattr(generator.model.config, "max_position_embeddings", None)
+        if demos
+        else None
+    )
 
     result: list[str] = []
     total_start: float = time.perf_counter()
+
     for article in articles:
-        content = f"{prompt}{article}{prompt_suffix}"
-        model_input = [{"role": "user", "content": content}] if use_chat_template else content
+        if demos:
+            formatted_prompt = build_few_shot_prompt(prompt, demos, article)
+            if max_context_tokens is not None:
+                input_tokens = len(
+                    generator.tokenizer.encode(formatted_prompt, add_special_tokens=True)
+                )
+                if input_tokens + max_new_tokens > max_context_tokens:
+                    raise ValueError(
+                        f"Prompt ({input_tokens} tokens) + max_new_tokens ({max_new_tokens}) "
+                        f"exceeds {checkpoint} context window ({max_context_tokens})."
+                    )
+            model_input = formatted_prompt
+        else:
+            content = f"{prompt}{article}{prompt_suffix}"
+            model_input = [{"role": "user", "content": content}] if use_chat_template else content
 
         outputs = generator(
             model_input,
@@ -81,9 +101,10 @@ def summarize_with_model(
     del generator
     if device == "mps":
         torch.mps.empty_cache()
+    elif device == "cuda":
+        torch.cuda.empty_cache()
 
     return result, total_seconds
-
 configs = get_dataset_config_names("abisee/cnn_dailymail")
 print(configs)
 
@@ -313,3 +334,52 @@ for idx, (ref_summary, pred_summary) in enumerate(zip(highlights, zero_shot_summ
     print("-" * 80)
     print(f"[Reference Summary]\n{ref_summary}\n")
     print(f"[{BASE_MODEL} - Zero-Shot]\n{pred_summary}\n")
+
+
+# E.2
+SHOT_COUNTS = [1, 3, 5]
+max_shots = max(SHOT_COUNTS)
+
+train_dataset = load_dataset("abisee/cnn_dailymail", "3.0.0", split="train")
+demonstrations = [
+    (item["article"], item["highlights"])
+    for item in train_dataset.select(range(max_shots))
+]
+
+
+def build_few_shot_prompt(
+    instruction: str,
+    demos: list[tuple[str, str]],
+    target_article: str,
+) -> str:
+    parts = [instruction.rstrip()]
+    for demo_article, demo_summary in demos:
+        parts.append(f"Article:\n{demo_article.strip()}\n\nSummary:\n{demo_summary.strip()}")
+    parts.append(f"Article:\n{target_article.strip()}\n\nSummary:")
+    return "\n\n---\n\n".join(parts)
+
+
+few_shot_results: dict[int, dict[str, object]] = {}
+for k in SHOT_COUNTS:
+    k_demos = demonstrations[:k]
+    k_summaries, k_duration = summarize_with_model(
+        checkpoint=BASE_MODEL,
+        prompt=zero_shot_prompt,
+        max_new_tokens=max_new_tokens,
+        articles=articles,
+        use_chat_template=False,
+        demos=k_demos,
+    )
+    few_shot_results[k] = {
+        "summaries": k_summaries,
+        "duration": k_duration,
+    }
+
+for idx, ref_summary in enumerate(highlights):
+     print("=" * 80)
+     print(f"Article {idx}")
+     print("-" * 80)
+     print(f"[Reference Summary]\n{ref_summary}\n")
+     for k in SHOT_COUNTS:
+         pred_summary = few_shot_results[k]["summaries"][idx]
+         print(f"[{BASE_MODEL} - {k}-Shot]\n{pred_summary}\n")
