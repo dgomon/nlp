@@ -102,14 +102,15 @@ for idx, (article, ref_summary) in enumerate(zip(articles, highlights), start=1)
 
 # B.3
 from rouge_score import rouge_scorer
-scorer = rouge_scorer.RougeScorer(["rouge1", "rouge2", "rougeL"], use_stemmer=True)
+
+METRICS = ["rouge1", "rouge2", "rougeL"]
+scorer = rouge_scorer.RougeScorer(METRICS, use_stemmer=True)
 
 scores = {}
-for model in result.keys():
-    pred_list = result[model]
-    current_model_scores = []
-    for ref, pred in zip(highlights, pred_list):
-        current_model_scores.append(scorer.score(ref, pred))
-    scores[model] = current_model_scores
+for model, preds in result.items():
+    model_scores = []
+    for ref, pred in zip(highlights, preds):
+        model_scores.append(scorer.score(ref, pred))
+    scores[model] = model_scores
 
 pass
