@@ -44,7 +44,15 @@ n_articles = 3
 
 prompt_1 = "Summarize the following text in 2 concise sentences:\n"
 
-def summarize_with_model(checkpoint: str, prompt: str, max_new_tokens: int, articles: list[str]) -> tuple[list[str], float]:
+def summarize_with_model(
+    checkpoint: str,
+    prompt: str,
+    max_new_tokens: int,
+    articles: list[str],
+    use_chat_template: bool = True,
+    prompt_suffix: str = "",
+    strip_output: bool = False,
+) -> tuple[list[str], float]:
     generator = pipeline(
         task="text-generation",
         model=checkpoint,
@@ -52,23 +60,21 @@ def summarize_with_model(checkpoint: str, prompt: str, max_new_tokens: int, arti
         device=device,
     )
 
-    result = []
+    result: list[str] = []
     total_start: float = time.perf_counter()
     for article in articles:
-        messages = [
-            {
-                "role": "user",
-                "content": f"{prompt}{article}",
-            }
-        ]
+        content = f"{prompt}{article}{prompt_suffix}"
+        model_input = [{"role": "user", "content": content}] if use_chat_template else content
 
         outputs = generator(
-            messages,
+            model_input,
             max_new_tokens=max_new_tokens,
             do_sample=False,
             return_full_text=False,
         )
-        result.append(outputs[0]["generated_text"])
+
+        generated = outputs[0]["generated_text"]
+        result.append(generated.strip() if strip_output else generated)
 
     total_seconds = time.perf_counter() - total_start
 
@@ -293,43 +299,14 @@ print(f"Exact match: {direct_summary == pipeline_summary}")
 BASE_MODEL = "Qwen/Qwen2.5-1.5B"
 zero_shot_prompt = "Summarize the following text:\n"
 
-
-def generate_base_summaries(
-    checkpoint: str,
-    prompt: str,
-    max_new_tokens: int,
-    articles: list[str],
-) -> list[str]:
-    generator = pipeline(
-        task="text-generation",
-        model=checkpoint,
-        dtype=dtype,
-        device=device,
-    )
-
-    summaries: list[str] = []
-    for article in articles:
-        formatted_input = f"{prompt}{article}\n\nSummary:"
-        outputs = generator(
-            formatted_input,
-            max_new_tokens=max_new_tokens,
-            do_sample=False,
-            return_full_text=False,
-        )
-        summaries.append(outputs[0]["generated_text"].strip())
-
-    del generator
-    if device == "mps":
-        torch.mps.empty_cache()
-
-    return summaries
-
-
-zero_shot_summaries = generate_base_summaries(
+zero_shot_summaries, zero_shot_duration = summarize_with_model(
     checkpoint=BASE_MODEL,
     prompt=zero_shot_prompt,
     max_new_tokens=max_new_tokens,
     articles=articles,
+    use_chat_template=False,
+    prompt_suffix="\n\nSummary:",
+    strip_output=True,
 )
 
 for idx, (ref_summary, pred_summary) in enumerate(zip(highlights, zero_shot_summaries)):
