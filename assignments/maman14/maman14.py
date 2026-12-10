@@ -1,11 +1,10 @@
+import time
 from statistics import fmean
-from rouge_score import rouge_scorer
-
 
 import torch
+from rouge_score import rouge_scorer
+from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers import pipeline
-import time
-
 
 # ==============================================================================
 # Configuration
@@ -152,7 +151,7 @@ for row in rows:
 # ==============================================================================
 # C.1
 
-model = MODELS[0]
+selected_model = MODELS[0]
 prompts = [
     "Create brief summary of the following article: ",
     "Generate highlights for these news: "
@@ -161,7 +160,7 @@ prompts = [
 # C.2
 results = {}
 for prompt in prompts:
-    model_results, duration = summarize_with_model(model, prompt, max_new_tokens, articles)
+    model_results, duration = summarize_with_model(selected_model, prompt, max_new_tokens, articles)
     results[prompt] = {"summaries": model_results, "duration": duration}
 
 for idx, (article, ref_summary) in enumerate(zip(articles, highlights)):
@@ -216,3 +215,74 @@ for row in rows:
 
 # C.4
 # TODO
+
+# ==============================================================================
+# Section D
+# ==============================================================================
+# D.1 — Inference without pipeline (AutoTokenizer + AutoModelForCausalLM.generate)
+
+target_model = selected_model  # e.g., MODELS[0]
+target_prompt = prompt_1
+sample_idx = 0
+sample_article = articles[sample_idx]
+
+tokenizer = AutoTokenizer.from_pretrained(target_model)
+model = AutoModelForCausalLM.from_pretrained(target_model, dtype=dtype).to(device)
+model.eval()
+
+# Ensure pad_token_id is set cleanly for generation
+if tokenizer.pad_token_id is None and tokenizer.eos_token_id is not None:
+    tokenizer.pad_token_id = tokenizer.eos_token_id
+
+messages = [
+    {
+        "role": "user",
+        "content": f"{target_prompt}{sample_article}",
+    }
+]
+
+formatted_text = tokenizer.apply_chat_template(
+    messages,
+    tokenize=False,
+    add_generation_prompt=True,
+)
+
+inputs = tokenizer(formatted_text, return_tensors="pt").to(device)
+input_len = inputs["input_ids"].shape[1]
+
+start_time = time.perf_counter()
+with torch.inference_mode():
+    output_ids = model.generate(
+        **inputs,
+        max_new_tokens=max_new_tokens,
+        do_sample=False,
+        pad_token_id=tokenizer.pad_token_id,
+    )
+direct_elapsed = time.perf_counter() - start_time
+
+generated_ids = output_ids[0][input_len:]
+direct_summary = tokenizer.decode(generated_ids, skip_special_tokens=True)
+
+# Clean up direct model before running pipeline comparison
+del model
+if device == "mps":
+    torch.mps.empty_cache()
+elif device == "cuda":
+    torch.cuda.empty_cache()
+
+# Baseline pipeline output on the exact same article and prompt
+pipe_summaries, pipe_elapsed = summarize_with_model(
+    checkpoint=target_model,
+    prompt=target_prompt,
+    max_new_tokens=max_new_tokens,
+    articles=[sample_article],
+)
+pipeline_summary = pipe_summaries[0]
+
+print("=" * 80)
+print(f"Model: {target_model} | Article index: {sample_idx}")
+print("-" * 80)
+print(f"[Reference Summary]\n{highlights[sample_idx]}\n")
+print(f"[AutoModel + Tokenizer generate() | {direct_elapsed:.4f}s]\n{direct_summary}\n")
+print(f"[pipeline() | {pipe_elapsed:.4f}s]\n{pipeline_summary}\n")
+print(f"Exact match: {direct_summary == pipeline_summary}")
