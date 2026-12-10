@@ -31,6 +31,7 @@ MODELS = [
 # ==============================================================================
 # Section B
 # ==============================================================================
+# B.1
 from datasets import get_dataset_config_names
 from datasets import load_dataset
 
@@ -39,7 +40,7 @@ n_articles = 3
 
 prompt = "Summarize the following text in 2 concise sentences:\n\n"
 
-def summarize_with_model(checkpoint: str, prompt: str, articles: list[str]) -> list[str]:
+def summarize_with_model(checkpoint: str, prompt: str, max_new_tokens: int, articles: list[str]) -> list[str]:
     generator = pipeline(
         task="text-generation",
         model=checkpoint,
@@ -81,8 +82,10 @@ articles = dataset[:n_articles]["article"]
 highlights = dataset[:n_articles]["highlights"]
 result = {}
 for model in MODELS:
-    summaries = summarize_with_model(model, prompt, articles)
+    summaries = summarize_with_model(model, prompt, 120, articles)
     result[model] = summaries
+
+# B.2
 
 for idx, (article, ref_summary) in enumerate(zip(articles, highlights), start=1):
     print("=" * 80)
@@ -94,9 +97,4 @@ for idx, (article, ref_summary) in enumerate(zip(articles, highlights), start=1)
         print(f"[{model_name}]\n{summaries[idx - 1]}\n")
 
 
-# if __name__ == "__main__":
-#     for model_id in MODELS:
-#         print(f"=== {model_id} ===")
-#         summary = summarize_with_model(model_id, sample_article)
-#         print(summary)
-#         print()
+# B.3
