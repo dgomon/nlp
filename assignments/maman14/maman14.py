@@ -42,7 +42,7 @@ MODELS = [
 max_new_tokens = 120
 n_articles = 3
 
-prompt_1 = "Summarize the following text in 2 concise sentences:\n"
+prompt_1 = "Create a short factual summary of the following article:\n"
 
 def summarize_with_model(
     checkpoint: str,
@@ -179,10 +179,10 @@ for row in rows:
 
 selected_model = MODELS[0]
 prompts = [
-    "Create brief summary of the following article: ",
-    "Generate highlights for these news: "
+    prompt_1,  # e.g., "Create a short factual summary of the following article:\n"
+    "Extract the 3 key highlights from this news report, matching CNN/DailyMail highlight style:\n",
+    "In one single, objective sentence (under 30 words), state the core news event described in the text below:\n",
 ]
-
 # C.2
 results = {}
 for prompt in prompts:
