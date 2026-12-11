@@ -6,7 +6,7 @@ ASSIGNMENT := maman14
 
 .PHONY: all latex notebook quarto merge clean
 
-all: latex notebook quarto
+all: latex notebook quarto zip
 
 latex:
 	pdflatex -interaction=nonstopmode ./$(ASSIGNMENT).tex
