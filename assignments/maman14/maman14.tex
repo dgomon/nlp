@@ -25,195 +25,195 @@
 \begin{document}
     \maketitle
 
-%    \section*{Question 1}
-%    \subsection*{a}
-%    \begin{enumerate}
-%        \item Text Summarization: This model takes as input a series of tokens and generates an output series of tokens in the same language. Thus both decoder and encoder-decoder models can be used for the task. However, since the summary is expected to be much shorter than the input, then the encoder-decoder model is a more natural choice.
-%        \item Natural Language Inference: Encoder is the natural architecture because the model acts as a classifier mapping the input text into one of three class labels (entailment, contradiction, or neutral)
-%        \item Grammatical Error Correction: Both encoder-decoder and decoder architectures are suitable because the task transforms an input token sequence into a revised output token sequence. Encoder-decoder is a natural choice for sequence-to-sequence rewriting where the output sequence may differ in length or structure from the input, while a decoder can also iteratively generate the corrected tokens.
-%        \item Image Captioning: Encoder-decoder is suitable because the task maps from a visual representation to a sequence of text tokens. Encoder-decoder is a natural fit because it maps between different kinds of representations/tokens—from visual input to a generated sequence of words.
-%        \item Multi-Document Question Answering: Both decoder and encoder-decoder architectures are suitable because the task requires generating a sequence of words as an answer across multiple documents rather than merely outputting a class label. Either a decoder (iteratively generating the answer tokens from the combined input sequence) or an encoder-decoder (mapping the input sequence to an output answer sequence) can be used.
-%    \end{enumerate}
-%
-%    \subsection*{b}
-%    \begin{enumerate}
-%        \item Text Summarization:
-%        \begin{itemize}
-%            \item Input: A sequence of tokens representing the source article/text
-%            \item Output: A shorter sequence of tokens forming a concise factual summary of the main points.
-%        \end{itemize}
-%        \item Natural Language Inference
-%        \begin{itemize}
-%            \item Input: Two text sequences formatted into a single token sequence (e.g., separated by special delimiter)
-%            \item Output: A probability distribution over three classes (entailment, contradiction, neutral), consisting of three values in [0, 1] summing to 1 (or the predicted class label corresponding to the highest probability).
-%        \end{itemize}
-%        \item Grammatical Error Correction:
-%        \begin{itemize}
-%            \item Input: A sequence of tokens representing a sentence/text that may contain grammatical or spelling errors.
-%            \item Output: A revised sequence of tokens representing a grammatically corrected version while preserving the original meaning.
-%        \end{itemize}
-%        \item Image Captioning:
-%        \begin{itemize}
-%            \item Input: An image represented as a pixel array/tensor (e.g., height $\times$ width $\times$ channels).
-%            \item Output: A sequence of tokens forming a short descriptive sentence about the image content.
-%            \item Stages \& Architectures: Involves (1) a vision encoder that extracts visual representations/patch embeddings from the pixel matrix, and (2) a language decoder (autoregressive decoder or encoder-decoder conditioned via cross-attention or projection/prefix tokens) that generates the caption token by token.
-%        \end{itemize}
-%        \item Multi-Document Question Answering:
-%        \begin{itemize}
-%            \item Input: A question token sequence together with a collection of multiple documents (formatted as concatenated/labeled passages or retrieved chunks).
-%            \item Output: A sequence of tokens providing a reasoned answer synthesized from the sources, including references/attributions to the supporting.
-%            \item Stages \& Architectures: Because multiple documents can be long or noisy, may use multi-stage pipeline: (1) retrieval / chunking / filtering (e.g., an embedding retriever or cross-encoder/reranker to select relevant passages from the document set) using a bi-encoder/retriever or encoder architecture, followed by (2) answer generation \& attribution using a reader/generator model (encoder-decoder or decoder-only) over the selected context.
-%        \end{itemize}
-%    \end{enumerate}
-%
-%    \subsection*{c}
-%    \begin{itemize}
-%        \item Text Summarization: Beam search or low-temperature sampling. Keeps the summary focused on the central facts of the article and fluent while reducing repetitive loops or ungrounded phrasing compared to high-temperature sampling.
-%        \item Grammatical Error Correction: Greedy decoding or very low-temperature sampling. Keeps edits close to the original sentence and preserves its meaning, while allowing minimal variation when more than one grammatical fix is valid.
-%        \item Image Captioning: Beam search or low-temperature sampling. produces a concise, accurate description of visible image content and avoids rambling or unsupported details while allowing minor phrasing variation.
-%        \item Multi-Document Question Answering: Low-temperature sampling or beam search: favors grounded, consistent answers that synthesize multiple documents and include accurate source references without drifting into unsupported claims.
-%    \end{itemize}
-%
-%    \subsection*{d}
-%    \begin{itemize}
-%        \item Text Summarization: Yes, a general pre-trained model can summarize standard texts like news articles without dedicated fine-tuning, though domain-specific fine-tuning is helpful for specialized domains (such as legal or medical) to capture domain terminology, structure, and key details accurately.
-%        \item Natural Language Inference: Yes, a pre-trained model can classify entailment, contradiction, or neutral relationships without dedicated fine-tuning (for example via prompting), though dedicated fine-tuning generally improves consistency and calibration on edge cases.
-%        \item Grammatical Error Correction: Yes, capable pre-trained models can correct grammar and spelling errors without dedicated fine-tuning via instructions, though fine-tuning helps ensure clean edits that preserve the original meaning without unnecessary rephrasing.
-%        \item Image Captioning: Yes for general images when using a pre-trained vision-language model without task-specific fine-tuning, whereas specialized domains like radiology typically require domain-specific fine-tuning or adaptation to handle specialized visual findings and clinical terminology.
-%        \item Multi-Document Question Answering: Yes if the model's context window can hold the relevant documents and perform in-context reasoning without fine-tuning, though synthesizing information across multiple sources and reliably citing the exact sources can be limited without fine-tuning or supporting retrieval/attribution mechanisms.
-%    \end{itemize}
+    \section*{Question 1}
+    \subsection*{a}
+    \begin{enumerate}
+        \item Text Summarization: This model takes as input a series of tokens and generates an output series of tokens in the same language. Thus both decoder and encoder-decoder models can be used for the task. However, since the summary is expected to be much shorter than the input, then the encoder-decoder model is a more natural choice.
+        \item Natural Language Inference: Encoder is the natural architecture because the model acts as a classifier mapping the input text into one of three class labels (entailment, contradiction, or neutral)
+        \item Grammatical Error Correction: Both encoder-decoder and decoder architectures are suitable because the task transforms an input token sequence into a revised output token sequence. Encoder-decoder is a natural choice for sequence-to-sequence rewriting where the output sequence may differ in length or structure from the input, while a decoder can also iteratively generate the corrected tokens.
+        \item Image Captioning: Encoder-decoder is suitable because the task maps from a visual representation to a sequence of text tokens. Encoder-decoder is a natural fit because it maps between different kinds of representations/tokens—from visual input to a generated sequence of words.
+        \item Multi-Document Question Answering: Both decoder and encoder-decoder architectures are suitable because the task requires generating a sequence of words as an answer across multiple documents rather than merely outputting a class label. Either a decoder (iteratively generating the answer tokens from the combined input sequence) or an encoder-decoder (mapping the input sequence to an output answer sequence) can be used.
+    \end{enumerate}
+
+    \subsection*{b}
+    \begin{enumerate}
+        \item Text Summarization:
+        \begin{itemize}
+            \item Input: A sequence of tokens representing the source article/text
+            \item Output: A shorter sequence of tokens forming a concise factual summary of the main points.
+        \end{itemize}
+        \item Natural Language Inference
+        \begin{itemize}
+            \item Input: Two text sequences formatted into a single token sequence (e.g., separated by special delimiter)
+            \item Output: A probability distribution over three classes (entailment, contradiction, neutral), consisting of three values in [0, 1] summing to 1 (or the predicted class label corresponding to the highest probability).
+        \end{itemize}
+        \item Grammatical Error Correction:
+        \begin{itemize}
+            \item Input: A sequence of tokens representing a sentence/text that may contain grammatical or spelling errors.
+            \item Output: A revised sequence of tokens representing a grammatically corrected version while preserving the original meaning.
+        \end{itemize}
+        \item Image Captioning:
+        \begin{itemize}
+            \item Input: An image represented as a pixel array/tensor (e.g., height $\times$ width $\times$ channels).
+            \item Output: A sequence of tokens forming a short descriptive sentence about the image content.
+            \item Stages \& Architectures: Involves (1) a vision encoder that extracts visual representations/patch embeddings from the pixel matrix, and (2) a language decoder (autoregressive decoder or encoder-decoder conditioned via cross-attention or projection/prefix tokens) that generates the caption token by token.
+        \end{itemize}
+        \item Multi-Document Question Answering:
+        \begin{itemize}
+            \item Input: A question token sequence together with a collection of multiple documents (formatted as concatenated/labeled passages or retrieved chunks).
+            \item Output: A sequence of tokens providing a reasoned answer synthesized from the sources, including references/attributions to the supporting.
+            \item Stages \& Architectures: Because multiple documents can be long or noisy, may use multi-stage pipeline: (1) retrieval / chunking / filtering (e.g., an embedding retriever or cross-encoder/reranker to select relevant passages from the document set) using a bi-encoder/retriever or encoder architecture, followed by (2) answer generation \& attribution using a reader/generator model (encoder-decoder or decoder-only) over the selected context.
+        \end{itemize}
+    \end{enumerate}
+
+    \subsection*{c}
+    \begin{itemize}
+        \item Text Summarization: Beam search or low-temperature sampling. Keeps the summary focused on the central facts of the article and fluent while reducing repetitive loops or ungrounded phrasing compared to high-temperature sampling.
+        \item Grammatical Error Correction: Greedy decoding or very low-temperature sampling. Keeps edits close to the original sentence and preserves its meaning, while allowing minimal variation when more than one grammatical fix is valid.
+        \item Image Captioning: Beam search or low-temperature sampling. produces a concise, accurate description of visible image content and avoids rambling or unsupported details while allowing minor phrasing variation.
+        \item Multi-Document Question Answering: Low-temperature sampling or beam search: favors grounded, consistent answers that synthesize multiple documents and include accurate source references without drifting into unsupported claims.
+    \end{itemize}
+
+    \subsection*{d}
+    \begin{itemize}
+        \item Text Summarization: Yes, a general pre-trained model can summarize standard texts like news articles without dedicated fine-tuning, though domain-specific fine-tuning is helpful for specialized domains (such as legal or medical) to capture domain terminology, structure, and key details accurately.
+        \item Natural Language Inference: Yes, a pre-trained model can classify entailment, contradiction, or neutral relationships without dedicated fine-tuning (for example via prompting), though dedicated fine-tuning generally improves consistency and calibration on edge cases.
+        \item Grammatical Error Correction: Yes, capable pre-trained models can correct grammar and spelling errors without dedicated fine-tuning via instructions, though fine-tuning helps ensure clean edits that preserve the original meaning without unnecessary rephrasing.
+        \item Image Captioning: Yes for general images when using a pre-trained vision-language model without task-specific fine-tuning, whereas specialized domains like radiology typically require domain-specific fine-tuning or adaptation to handle specialized visual findings and clinical terminology.
+        \item Multi-Document Question Answering: Yes if the model's context window can hold the relevant documents and perform in-context reasoning without fine-tuning, though synthesizing information across multiple sources and reliably citing the exact sources can be limited without fine-tuning or supporting retrieval/attribution mechanisms.
+    \end{itemize}
 
 
-%    \section*{Question 2}
-%    \subsection*{a}
-%    First let us calculate cross entropy losses for steps [1..4] using the following formula for step $t$:
-%    \begin{align*}
-%        L_{CE}(\hat{\bm{y}_t}, \bm{y}_t) = -\ln \hat{\bm{y}_t}[w_{t+1}]
-%    \end{align*}
-%    \begin{enumerate}
-%        \item $t=1$: F $=$ "", such that $\hat{\bm{y}}_1 = P(\cdot \mid \text{BOS}) = [0.5, 0.2, 0.2, 0.1]$.
-%        The entry from $\hat{\bm{y}}_1$ corresponding to the first token in training sequence, A, has the value $0.5$.
-%        Therefore:
-%        \begin{align*}
-%            L_{CE}(\hat{\bm{y}_1}, \bm{y}_1) = -\ln \hat{\bm{y}_1}[w_{2}] = -\ln 0.5 \approx 0.69
-%        \end{align*}
-%        \item $t=2$: F $=$ "A", such that $\hat{\bm{y}}_2 = P(\cdot \mid \text{A}) = [0.1, 0.6, 0.2, 0.1]$.
-%        The entry from $\hat{\bm{y}}_2$ corresponding to the second token in training sequence, B, has the value $0.6$.
-%        Therefore:
-%        \begin{align*}
-%            L_{CE}(\hat{\bm{y}_2}, \bm{y}_2) = -\ln \hat{\bm{y}_2}[w_{3}] = -\ln 0.6 \approx 0.51
-%        \end{align*}
-%        \item $t=3$: F $=$ "AB", such that $\hat{\bm{y}}_3 = P(\cdot \mid \text{AB}) = [0.2, 0.4, 0.1, 0.3]$.
-%        The entry from $\hat{\bm{y}}_3$ corresponding to the third token in training sequence, B, has the value $0.4$.
-%        Therefore:
-%        \begin{align*}
-%            L_{CE}(\hat{\bm{y}_3}, \bm{y}_3) = -\ln \hat{\bm{y}_3}[w_{4}] = -\ln 0.4 \approx 0.92
-%        \end{align*}
-%        \item $t=4$: F $=$ "ABB", such that $\hat{\bm{y}}_4 = P(\cdot \mid \text{ABB}) = [0.1, 0.2, 0.2, 0.5]$.
-%        The entry from $\hat{\bm{y}}_4$ corresponding to the fourth token in training sequence, D, has the value $0.5$.
-%        Therefore:
-%        \begin{align*}
-%            L_{CE}(\hat{\bm{y}_4}, \bm{y}_4) = \ln \hat{\bm{y}_4}[w_{5}] = -\ln 0.5 \approx 0.69
-%        \end{align*}
-%    \end{enumerate}
-%    Calculating the average cross-entropy loss:
-%    \begin{align*}
-%        L_{CE}(\text{batch of length } T) &= \frac{1}{T}\sum_{t=1}^{T}-\ln\hat{\bm{y}}_{t}[w_{t+1}] \\
-%            &\approx \frac{1}{4}(0.69 + 0.51 + 0.92 + 0.69) \\
-%            &\approx \boxed{0.7}
-%    \end{align*}
-%
-%    Calculating perplexity:
-%    \begin{align*}
-%        \text{Perplexity}_{\theta}(w_{1:T}) &= \sqrt[T]{\prod_{i=1}^{T}\frac{1}{P_{\theta}(w_i \mid w_{< i})}} \\
-%            &= \sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } \\
-%            &= \sqrt[4]{\frac{1}{ 0.5} \cdot \frac{1}{0.6} \cdot \frac{1}{0.4} \cdot \frac{1}{ 0.5} }
-%            \approx \boxed{2.02}
-%    \end{align*}
-%
-%    Verifying correctness using the formula Perplexity $=e^{L_{CE}}$:
-%    \begin{align*}
-%        \text{Perplexity} = e^{0.7} \approx 2.01
-%    \end{align*}
-%
-%    \subsection*{b}
-%    For minimum perplexity, we need to maximize probabilities used in denominators of perplexity calculation, essentially making derivation of each token deterministic:
-%    \begin{itemize}
-%        \item $P(A \mid BOS) = 1$
-%        \item $P(B \mid A) = 1$
-%        \item $P(B \mid AB) = 1$
-%        \item $P(D \mid ABB) = 1$
-%    \end{itemize}
-%    such that
-%    \begin{align*}
-%        \text{Perplexity}_{\min} = 1
-%    \end{align*}
-%    For maximum perplexity, we will require at least one of the probabilities to approach $0$, such that the overall expression goes to infinity.
-%    For example, if $P(A \mid BOS) \rightarrow 0$:
-%    \begin{align*}
-%        \lim_{P(A \mid BOS) \rightarrow 0^{+}}\sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } = \infty
-%    \end{align*}
-%    such that
-%    \begin{align*}
-%        \text{Perplexity}_{\max} = \infty
-%    \end{align*}
-%
-%    \subsection*{c}
-%    No, we cannot deduce that from perplexity alone.
-%    Even on the same test set, lower perplexity only shows that model $M$ assigns higher probability to the tokens in that specific evaluation set; it does not guarantee better generalization to other domains or test sets, nor does it necessarily mean $M$ outperforms $N$ on downstream tasks or real-world usage without considering task metrics and statistical significance.
+    \section*{Question 2}
+    \subsection*{a}
+    First let us calculate cross entropy losses for steps [1..4] using the following formula for step $t$:
+    \begin{align*}
+        L_{CE}(\hat{\bm{y}_t}, \bm{y}_t) = -\ln \hat{\bm{y}_t}[w_{t+1}]
+    \end{align*}
+    \begin{enumerate}
+        \item $t=1$: F $=$ "", such that $\hat{\bm{y}}_1 = P(\cdot \mid \text{BOS}) = [0.5, 0.2, 0.2, 0.1]$.
+        The entry from $\hat{\bm{y}}_1$ corresponding to the first token in training sequence, A, has the value $0.5$.
+        Therefore:
+        \begin{align*}
+            L_{CE}(\hat{\bm{y}_1}, \bm{y}_1) = -\ln \hat{\bm{y}_1}[w_{2}] = -\ln 0.5 \approx 0.69
+        \end{align*}
+        \item $t=2$: F $=$ "A", such that $\hat{\bm{y}}_2 = P(\cdot \mid \text{A}) = [0.1, 0.6, 0.2, 0.1]$.
+        The entry from $\hat{\bm{y}}_2$ corresponding to the second token in training sequence, B, has the value $0.6$.
+        Therefore:
+        \begin{align*}
+            L_{CE}(\hat{\bm{y}_2}, \bm{y}_2) = -\ln \hat{\bm{y}_2}[w_{3}] = -\ln 0.6 \approx 0.51
+        \end{align*}
+        \item $t=3$: F $=$ "AB", such that $\hat{\bm{y}}_3 = P(\cdot \mid \text{AB}) = [0.2, 0.4, 0.1, 0.3]$.
+        The entry from $\hat{\bm{y}}_3$ corresponding to the third token in training sequence, B, has the value $0.4$.
+        Therefore:
+        \begin{align*}
+            L_{CE}(\hat{\bm{y}_3}, \bm{y}_3) = -\ln \hat{\bm{y}_3}[w_{4}] = -\ln 0.4 \approx 0.92
+        \end{align*}
+        \item $t=4$: F $=$ "ABB", such that $\hat{\bm{y}}_4 = P(\cdot \mid \text{ABB}) = [0.1, 0.2, 0.2, 0.5]$.
+        The entry from $\hat{\bm{y}}_4$ corresponding to the fourth token in training sequence, D, has the value $0.5$.
+        Therefore:
+        \begin{align*}
+            L_{CE}(\hat{\bm{y}_4}, \bm{y}_4) = \ln \hat{\bm{y}_4}[w_{5}] = -\ln 0.5 \approx 0.69
+        \end{align*}
+    \end{enumerate}
+    Calculating the average cross-entropy loss:
+    \begin{align*}
+        L_{CE}(\text{batch of length } T) &= \frac{1}{T}\sum_{t=1}^{T}-\ln\hat{\bm{y}}_{t}[w_{t+1}] \\
+            &\approx \frac{1}{4}(0.69 + 0.51 + 0.92 + 0.69) \\
+            &\approx \boxed{0.7}
+    \end{align*}
+
+    Calculating perplexity:
+    \begin{align*}
+        \text{Perplexity}_{\theta}(w_{1:T}) &= \sqrt[T]{\prod_{i=1}^{T}\frac{1}{P_{\theta}(w_i \mid w_{< i})}} \\
+            &= \sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } \\
+            &= \sqrt[4]{\frac{1}{ 0.5} \cdot \frac{1}{0.6} \cdot \frac{1}{0.4} \cdot \frac{1}{ 0.5} }
+            \approx \boxed{2.02}
+    \end{align*}
+
+    Verifying correctness using the formula Perplexity $=e^{L_{CE}}$:
+    \begin{align*}
+        \text{Perplexity} = e^{0.7} \approx 2.01
+    \end{align*}
+
+    \subsection*{b}
+    For minimum perplexity, we need to maximize probabilities used in denominators of perplexity calculation, essentially making derivation of each token deterministic:
+    \begin{itemize}
+        \item $P(A \mid BOS) = 1$
+        \item $P(B \mid A) = 1$
+        \item $P(B \mid AB) = 1$
+        \item $P(D \mid ABB) = 1$
+    \end{itemize}
+    such that
+    \begin{align*}
+        \text{Perplexity}_{\min} = 1
+    \end{align*}
+    For maximum perplexity, we will require at least one of the probabilities to approach $0$, such that the overall expression goes to infinity.
+    For example, if $P(A \mid BOS) \rightarrow 0$:
+    \begin{align*}
+        \lim_{P(A \mid BOS) \rightarrow 0^{+}}\sqrt[4]{\frac{1}{ P(A \mid BOS)} \cdot \frac{1}{P(B \mid A)} \cdot \frac{1}{P(B \mid AB)} \cdot \frac{1}{P(D \mid ABB)} } = \infty
+    \end{align*}
+    such that
+    \begin{align*}
+        \text{Perplexity}_{\max} = \infty
+    \end{align*}
+
+    \subsection*{c}
+    No, we cannot deduce that from perplexity alone.
+    Even on the same test set, lower perplexity only shows that model $M$ assigns higher probability to the tokens in that specific evaluation set; it does not guarantee better generalization to other domains or test sets, nor does it necessarily mean $M$ outperforms $N$ on downstream tasks or real-world usage without considering task metrics and statistical significance.
 
 
     \section*{Question 3}
-%    \subsection*{a}
-%    In the first step, we choose:
-%    \begin{align*}
-%        x_1 = \argmax_{x \in \{A, B, C\}} P(x) = A,
-%    \end{align*}
-%    since $P(A) = 0.5$, $P(B) = 0.3$, and $P(C) = 0.2$.
-%
-%    In the second step, conditioned on $x_1 = A$, we choose:
-%    \begin{align*}
-%        x_2 = \argmax_{x \in \{X, Y, Z\}} P(x \mid A) = X,
-%    \end{align*}
-%    since $P(X \mid A) = 0.5$, $P(Y \mid A) = 0.3$, and $P(Z \mid A) = 0.2$. Thus, the selected sequence is $AX$.
-%
-%    Computing the sequence probability:
-%    \begin{align*}
-%        P(A, X) = P(A) \cdot P(X \mid A) = 0.5 \cdot 0.5 = 0.25.
-%    \end{align*}
-%
-%    Greedy decoding does not guarantee finding the sequence with the highest overall probability because it makes locally optimal choices at each time step without accounting for future conditional probabilities. A high probability at an early step can lock in a prefix whose continuations have relatively low conditional probability, whereas a lower-probability initial token can be followed by a high-probability continuation that yields a higher joint probability overall.
-%
-%    \subsection*{b}
-%    In the first step, we keep the top $k = 2$ partial sequences (tokens) with the highest probabilities:
-%    \begin{align*}
-%        P(A) &= 0.5, \\
-%        P(B) &= 0.3.
-%    \end{align*}
-%    So the beam after step $1$ is $\{A, B\}$.
-%
-%    In the second step, we expand each sequence in $\{A, B\}$ with tokens from $\{X, Y, Z\}$, compute the cumulative probabilities of the top-$2$ candidates, and keep the highest-scoring ones:
-%    \begin{align*}
-%        P(A, X) &= P(A) \cdot P(X \mid A) = 0.5 \cdot 0.5 = 0.25, \\
-%        P(B, X) &= P(B) \cdot P(X \mid B) = 0.3 \cdot 0.9 = 0.27.
-%    \end{align*}
-%    Thus, the beam after step $2$ contains $AX$ (probability $0.25$) and $BX$ (probability $0.27$), and the selected sequence with the highest cumulative probability is $BX$ with probability $0.27$.
-%
-%    Beam search does not guarantee finding the globally highest-probability sequence for arbitrary $k$ because it prunes low-scoring prefixes early and never expands discarded branches. For example, with $k = 2$ and initial probabilities $P(A) = 0.4$, $P(B) = 0.4$, and $P(C) = 0.2$, along with second-step conditional probabilities:
-%
-%    \[
-%    \begin{array}{c|c|c|c}
-%        & X & Y & Z \\
-%        \hline
-%        A & 0.33 & 0.33 & 0.34 \\
-%        \hline
-%        B & 0.40 & 0.30 & 0.30 \\
-%        \hline
-%        C & 1.00 & 0.00 & 0.00
-%    \end{array}
-%    \]
-%
-%    At step $1$, beam search keeps $\{A, B\}$ and drops $C$ because $P(C) = 0.2$ is not in the top $2$. At step $2$, the highest-scoring continuation from $\{A, B\}$ is $BX$ with probability $P(B, X) = 0.4 \cdot 0.4 = 0.16$. However, the globally optimal sequence is $CX$, with probability $P(C, X) = 0.2 \cdot 1.0 = 0.20$.
+    \subsection*{a}
+    In the first step, we choose:
+    \begin{align*}
+        x_1 = \argmax_{x \in \{A, B, C\}} P(x) = A,
+    \end{align*}
+    since $P(A) = 0.5$, $P(B) = 0.3$, and $P(C) = 0.2$.
+
+    In the second step, conditioned on $x_1 = A$, we choose:
+    \begin{align*}
+        x_2 = \argmax_{x \in \{X, Y, Z\}} P(x \mid A) = X,
+    \end{align*}
+    since $P(X \mid A) = 0.5$, $P(Y \mid A) = 0.3$, and $P(Z \mid A) = 0.2$. Thus, the selected sequence is $AX$.
+
+    Computing the sequence probability:
+    \begin{align*}
+        P(A, X) = P(A) \cdot P(X \mid A) = 0.5 \cdot 0.5 = 0.25.
+    \end{align*}
+
+    Greedy decoding does not guarantee finding the sequence with the highest overall probability because it makes locally optimal choices at each time step without accounting for future conditional probabilities. A high probability at an early step can lock in a prefix whose continuations have relatively low conditional probability, whereas a lower-probability initial token can be followed by a high-probability continuation that yields a higher joint probability overall.
+
+    \subsection*{b}
+    In the first step, we keep the top $k = 2$ partial sequences (tokens) with the highest probabilities:
+    \begin{align*}
+        P(A) &= 0.5, \\
+        P(B) &= 0.3.
+    \end{align*}
+    So the beam after step $1$ is $\{A, B\}$.
+
+    In the second step, we expand each sequence in $\{A, B\}$ with tokens from $\{X, Y, Z\}$, compute the cumulative probabilities of the top-$2$ candidates, and keep the highest-scoring ones:
+    \begin{align*}
+        P(A, X) &= P(A) \cdot P(X \mid A) = 0.5 \cdot 0.5 = 0.25, \\
+        P(B, X) &= P(B) \cdot P(X \mid B) = 0.3 \cdot 0.9 = 0.27.
+    \end{align*}
+    Thus, the beam after step $2$ contains $AX$ (probability $0.25$) and $BX$ (probability $0.27$), and the selected sequence with the highest cumulative probability is $BX$ with probability $0.27$.
+
+    Beam search does not guarantee finding the globally highest-probability sequence for arbitrary $k$ because it prunes low-scoring prefixes early and never expands discarded branches. For example, with $k = 2$ and initial probabilities $P(A) = 0.4$, $P(B) = 0.4$, and $P(C) = 0.2$, along with second-step conditional probabilities:
+
+    \[
+    \begin{array}{c|c|c|c}
+        & X & Y & Z \\
+        \hline
+        A & 0.33 & 0.33 & 0.34 \\
+        \hline
+        B & 0.40 & 0.30 & 0.30 \\
+        \hline
+        C & 1.00 & 0.00 & 0.00
+    \end{array}
+    \]
+
+    At step $1$, beam search keeps $\{A, B\}$ and drops $C$ because $P(C) = 0.2$ is not in the top $2$. At step $2$, the highest-scoring continuation from $\{A, B\}$ is $BX$ with probability $P(B, X) = 0.4 \cdot 0.4 = 0.16$. However, the globally optimal sequence is $CX$, with probability $P(C, X) = 0.2 \cdot 1.0 = 0.20$.
 
     \subsection*{c}
     (For brevity, we omit the separate initialization step at $t = 1$, where only $|V|$ single-token candidates are evaluated in $O(|V|\log k)$ time.)
